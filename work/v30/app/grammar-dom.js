@@ -1,0 +1,1 @@
+    const grammarScreens=["grammarScreen","grammarTensesScreen","grammarLearnScreen","grammarLessonScreen","grammarSelectionScreen","grammarModesScreen","grammarExerciseScreen","grammarResultScreen","grammarPaperScreen"].map(id=>document.getElementById(id));

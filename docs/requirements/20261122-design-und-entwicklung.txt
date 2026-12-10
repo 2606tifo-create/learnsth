@@ -1,0 +1,153 @@
+Learnsth. Design Anforderungen und entwickkungaanforferungen 
+
+Design
+
+
+1. Jeder Start oder weiter Button ist genau auf der selben Stelle 
+2. alle rundungek sind gleich  
+3. Wenn man etwas auswählt darf dass nicht den Rand der Webseite überschneiden 
+4. alles was man auswählen kann soll wenn man es auswählt gleich aussehen 
+5. Zone und zurück Button sind wenn sie da sind immer an der gleichen Stelle 
+6. die Höhe der Website darf im Gross Bild auf dem Handy nicht zu hoch sein da es sonst die notch des Handys überschneidet 
+7. Informationen können oben stehen das ist egal aber Sache  zum aktuellen ausser denn zurück Button beenden oder so sollen eher da Soden so der rauen auf dem Handy an besten hi kommt auf dem Tablette ist es egal .
+8. wenn man etwas auklappt dann soll es immer gleich aussehen
+9. es soll alles  einheitlich sein wie so viel wie es geht 
+
+
+
+Entwicklungsanforderungenn
+
+
+1. Gruppierungen ähnlichen Themen soll immer gemacht werden 
+2. wenn es eine Theorie zu dieser  thema gibt soll es auch immer Aufgaben geben 
+3. das System um Aufgaben zu finden soll immer gleich sein 
+4. Aufgaben die wir schon ähnlcuv erstellt haben sollen geliche machen also Aufgaben Type sollen gleich sein 
+5. jede Erklärung bei jedem Thema soll immer übersichtlich und so wenig Text sein wie es geht es soll auch immer 1 bis 2 Beispiele enthalten 
+6. Wenn du ein Thema hast wozu wir noch keine Aufgaben gemacht haben dann sollst du mich fragen wie diese Aufgaben aussehen sollen 
+7. Einheitliche Abstände: Zwischen Buttons, Texten und anderen Elementen sollen immer dieselben Abstandsregeln gelten.
+8. Responsive Design: Alle Funktionen müssen auf Smartphones, Tablets und PCs funktionieren – auch im Querformat.
+9. Theorie und Aufgaben gehören zusammen.
+10. Wenn learnsth beispielsweise eine Erklärung zum Satz des Pythagoras anbietet, muss es auch passende Übungen dazu geben.
+11. Alle Lernbereiche sollen einheitlich funktionieren.
+12. Wenn Schüler einmal verstanden haben, wie sie Aufgaben finden, sollen sie dieses System auch bei anderen Fächern verwenden können.
+13. Neue Aufgabentypen werden mit dir abgestimmt.
+14. Wenn Codex beispielsweise erstmals Übungen zur Prozentrechnung erstellt und es dafür noch kein passendes Aufgabenformat gibt, soll er dich zuerst fragen.
+15. Einheitliches Feedback: Richtige und falsche Antworten sollen in vergleichbaren Aufgabentypen immer nach denselben Regeln angezeigt werden.
+16. wenn du fragen hast bei der Entwicklung dann machst du als erstes die Sachen die du kannst und wenn du damit fertig bis dann fragst du mich alles was du nicht weisst auf einmal damit ich es aufeinaml beantworten kann weil ich werde nicht mehrere Stunden am PC Belieben und du sollst zur jeder Frage vllt eine Idee dazu geben wenn die etwas einfällt 
+17. dieser guide ist dann für das spätere designen wenn ich dir dann die ganzen Sachen gebe die wir machen und was wird sehr viel sein daran werde wir mehrere Wochen arbeiten an diesem Arbeitsschritt und danach wird optimiert ich möchte auch immer wieder so alle 2 Tage bis 1 Tag die Webseite zum ausprobieren haben.
+18. der Fortschritts Balken soll immer gleich sein 
+19. es darf nicht kosten die Programmierung ausser mein Chat gpt abo
+20. das auswahl system soll immer gleich aufgebaut sein
+21. nimm an allen aufgaben die wir programmiert haben bei dieser version ein beispiel nehemn
+22. es soll immer randomisierte aufgabe geben und aufgaben die immer gleich sind 
+23. Alles, was dieselbe Funktion erfüllt, soll möglichst gleich aussehen, sich gleich bedienen lassen und technisch nach denselben Regeln funktionieren.
+24. Einheitliche Ladeanzeigen: Ladeanimationen und Ladezustände sollen überall gleich aussehen.
+25. Keine Layoutsprünge: Elemente dürfen beim Anzeigen von Lösungen oder Fehlermeldungen nicht plötzlich ihre Position verändern.
+26. Einheitliche Schriftgrößen: Überschriften, Erklärungen und andere vergleichbare Texte sollen dieselben Schriftgrößen verwenden.
+27. Einheitliche Icons: Gleiche Funktionen sollen dieselben Symbole verwenden.
+28. Einheitliche Animationen: Aufklappbewegungen, Übergänge und andere Animationen sollen gleichmäßig sein.
+29. Bildschirmdrehung: Beim Wechsel zwischen Hoch- und Querformat darf die aktuelle Aufgabe nicht verloren geh
+30. Einheitliche Abschlussansichten: Ergebnisse und Statistiken sollen bei vergleichbaren Übungen gleich dargestellt werden.
+31. Einheitliche Wiederholungen: Wiederholungsfunktionen sollen nach denselben Regeln funktionieren.
+32. Aufgabentypen dokumentieren: Alle bereits entwickelten Aufgabentypen sollen in einer Übersicht erfasst werden, damit Codex sie wiederverwenden kann.
+33. falls es diesen Aufgaben typ noch nicht gibt sollen fragen dazu gefragt werden wie das dann funktionieren soll und wie es aussehen soll wichtig : du sollst als erstes die Aufgaben machen wozu du keinen fragen hast und dann fragst du mit im Chat mit einem Fragenkatalog den ich dann beantworten werde 
+34. Einheitliche Modulstruktur: Neue Lernbereiche sollen nach derselben technischen Grundstruktur aufgebaut werden.
+35. Keine unnötigen globalen Variablen: Funktionen sollen möglichst unabhängig voneinander sein.
+36. Keine unnötigen Codeverdopplungen: Bereits vorhandene Komponenten sollen wiederverwendet werden.
+37. Automatische Regressionstests: Neue Änderungen sollen darauf geprüft werden, ob bestehende Funktionen weiterhin funktionieren.
+38. Keine stillschweigenden Datenmigrationen: Änderungen an gespeicherten Datenformaten benötigen deine ausdrückliche Genehmigung.
+39. Wiederherstellungspunkte: Vor größeren Änderungen soll ein überprüfbarer Sicherungsstand erstellt werden.
+40. Einheitliche Dokumentation: Codex soll wichtige Architekturentscheidungen und neue Schnittstellen dokumentieren.
+41. Keine eigenständige Veröffentlichung: Neue Versionen werden ausschließlich von dir veröffentlicht.
+42. Unabhängige Lernbereiche: Änderungen an einem Fach sollen möglichst keine anderen Fächer beeinflussen.
+43. Deaktivierte Buttons: Müssen überall gleich aussehen.
+44. Keine unbeabsichtigten Klicks: Buttons dürfen nicht plötzlich unter dem Finger ihre Position verändern.
+45. Einheitliche Scrollpositionen: Beim Öffnen eines neuen Themas soll die Ansicht an einer sinnvollen Stelle beginnen.
+46. Keine unnötigen Bestätigungen: Für gewöhnliche Aktionen sollen keine zusätzlichen Klicks erforderlich sein.
+47. Änderungen rückgängig machen: Wo sinnvoll, sollen versehentliche Aktionen rückgängig gemacht werden.
+48. Fehler erklären: Bei geeigneten Aufgaben soll erklärt werden, warum eine Antwort falsch ist.
+49. Aufgaben fortsetzen: Wenn man eine Übung verlässt, soll man sie nach Möglichkeit später fortsetzen können.
+50. Lerninhalte fachlich prüfen: Neue Aufgaben sollen vor der Freigabe auf richtige Lösungen und eindeutige Formulierungen getestet werden.
+51. Keine unmöglichen Zufallsaufgaben: Zufällig generierte Aufgaben müssen lösbar und zur gewählten Schwierigkeit passend sein.
+52. Lernfortschritt nicht verfälschen: Ein Wechsel zwischen normaler und zufälliger Aufgabenreihenfolge darf die Statistik nicht beschädigen.
+53. Gezielte Fehlerwiederholung: Schüler können auf Wunsch besonders die Aufgaben wiederholen, die sie falsch beantwortet haben.
+54. Fehler einzelner Lernbereiche isolieren: Ein Fehler in Musik soll möglichst nicht Mathematik beeinträchtigen.
+55. Keine unnötigen Hintergrundprozesse: Nicht verwendete Funktionen sollen möglichst keine Rechenleistung verbrauchen.
+56. Automatische Qualitätskontrollen: Codex soll nach Möglichkeit Formatierung, Codequalität und Modulabhängigkeiten automatisch prüfen.
+57. Sichere Aktualisierungen: Neue Versionen dürfen vorhandene Lernstände und Offline-Daten nicht unbemerkt beschädigen.
+58. Bestehende Standards einhalten: Neue Funktionen müssen sich an bestehende Standards anpassen. Falls eine Ausnahme sinnvoll ist, soll Codex diese begründen.
+59. Klare visuelle Hierarchie: Die wichtigsten Elemente sollen sofort erkennbar sein. Weniger wichtige Informationen stehen optisch im Hintergrund.
+60. Selbsterklärende Bedienung: Nutzer sollen möglichst ohne Anleitung verstehen, wie eine Funktion bedient wird.
+61. Keine unnötigen Klicks: Häufig verwendete Funktionen sollen mit möglichst wenigen Schritten erreichbar sein.
+62. Erweiterte Einstellungen verstecken: Selten benötigte Einstellungen sollen standardmäßig eingeklappt sein.
+63. Sinnvolle Standardeinstellungen: Schüler sollen direkt mit dem Lernen beginnen können, ohne zuerst zahlreiche Einstellungen vorzunehmen.
+64. Ganze Auswahlkarten anklickbar: Bei einer auswählbaren Karte soll möglichst die gesamte Fläche reagieren, nicht nur der Text.
+65. Sofortige Rückmeldung: Jede Benutzeraktion soll eine erkennbare Reaktion auslösen.
+66. Keine überraschenden Aktionen: Ein Klick darf nicht unbeabsichtigt eine andere Funktion auslösen als erwartet.
+67. Einheitliche Informationsdichte: Bildschirme sollen weder unnötig leer noch mit zu vielen Informationen überladen sein.
+68. Wichtige Informationen zuerst: Zusätzliche Erklärungen und Details sollen erst bei Bedarf eingeblendet werden.
+69. Eindeutige Buttonbeschriftungen: Statt unklarer Bezeichnungen sollen Buttons möglichst genau beschreiben, was sie tun.
+70. Keine versteckten Pflichtaktionen: Alles, was zum Fortfahren notwendig ist, muss deutlich erkennbar sein.
+71. Keine unnötigen Untermenüs: Zusammengehörige Funktionen sollen möglichst direkt erreichbar sein.
+72. Immer wissen, wo man sich befindet: Das aktuelle Fach, Thema und gegebenenfalls Unterthema sollen erkennbar sein.
+73. Einheitliches Zurück-Verhalten: Zurück führt zur vorherigen sinnvollen Ansicht und nicht unerwartet zum Startbildschirm.
+74. Eingaben beim Zurückgehen erhalten: Bereits ausgewählte Einstellungen sollen nicht unbeabsichtigt verloren gehen.
+75. Keine Sackgassen: Jede Ansicht soll eine nachvollziehbare Möglichkeit bieten, zurückzukehren oder weiterzumachen.
+76. Letzte Lernbereiche wiederfinden: Zuletzt verwendete Themen sollen einfach erneut geöffnet werden können.
+77. Suchergebnisse verständlich darstellen: Bei Suchergebnissen soll erkennbar sein, zu welchem Fach und Thema sie gehören.
+78. Leere Suchergebnisse erklären: Wenn nichts gefunden wird, sollen passende Alternativen oder Vorschläge erscheinen.
+79. Aufgabenstellung deutlich hervorheben: Schüler sollen sofort erkennen, was sie machen müssen.
+80. Eingabefelder eindeutig zuordnen: Es muss klar sein, welches Eingabefeld zu welcher Frage gehört.
+81. Automatischer Eingabefokus: Bei geeigneten Aufgaben kann das Eingabefeld direkt bereit sein, ohne dass man es zuerst anklicken muss.
+82. Passende Bildschirmtastatur: Bei Zahlenaufgaben soll auf Smartphones möglichst die Zahlentastatur erscheinen.
+83. Tastatur darf nichts verdecken: Beim Schreiben müssen Aufgabe, Eingabefeld und relevante Bedienelemente erreichbar bleiben.
+84. Enter-Taste sinnvoll verwenden: Bei geeigneten Aufgaben soll Enter die Antwort bestätigen oder zum nächsten Schritt führen.
+85. Aufgabeneinstellungen vor dem Start zusammenfassen: Schüler sollen erkennen, welche Themen, Schwierigkeiten und Modi ausgewählt sind.
+86. Lösungen erst zum richtigen Zeitpunkt zeigen: Die richtige Antwort darf nicht versehentlich vor der eigenen Antwort sichtbar werden.
+87. Aufgaben nicht unbeabsichtigt überspringen: Ein versehentlicher Klick soll möglichst keinen unnötigen Fortschrittsverlust verursachen.
+88. Erklärungen direkt bei der Aufgabe: Hilfestellungen sollen möglichst dort erscheinen, wo sie gebraucht werden.
+89. Eindeutiges Aufgabenende: Schüler sollen erkennen, wann eine Aufgabenserie abgeschlossen ist.
+90. Keine unbeabsichtigten Wischaktionen: Normales Scrollen darf nicht versehentlich eine Aufgabe verändern oder abschließen.
+91. Keine Abhängigkeit von Hover-Effekten: Funktionen müssen auch ohne Mauszeiger vollständig verständlich sein.
+92. Kein unbeabsichtigtes Zoomen: Eingabefelder sollen auf Smartphones nicht durch ungeeignete Schriftgrößen unerwartete Zoom-Effekte auslösen.
+93. Dynamische Browserleisten berücksichtigen: Das Layout muss auch funktionieren, wenn mobile Browser ihre Bedienleisten ein- oder ausblenden.
+94. Keine abgeschnittenen Dialogfenster: Pop-ups und Einstellungen müssen auch bei eingeblendeter Tastatur erreichbar bleiben.
+95. Unterschiedliche Eingabemethoden berücksichtigen: Maus, Tastatur, Finger und gegebenenfalls Stift sollen sinnvoll unterstützt werden.
+96. Navigation über die Browser-Zurück-Taste: Die Zurück-Funktion des Browsers soll sinnvoll mit der Navigation von learnsth funktionieren.
+97. Einheitliche Hinweise: Kleine Informationshinweise sollen immer auf dieselbe Weise erscheinen und wieder verschwinden.
+98. Lange Texte automatisch berücksichtigen: Das Layout muss auch bei ungewöhnlich langen Aufgabentexten und Antworten funktionieren.
+99. Lernfortschritt bei Verbindungsproblemen schützen: Nutzer sollen erkennen, wenn Änderungen noch nicht in der Cloud angekommen sind.
+100. Einheitliche Platzhalter: Wenn Inhalte geladen werden, sollen Platzhalter möglichst dieselben Abmessungen wie die späteren Elemente haben.
+101. Keine unnötigen Ablenkungen beim Lernen: Während einer Aufgabe sollen unwichtige Informationen besonders Text optisch zurücktreten.
+102. Einheitliche Farben: Gleiche Funktionen verwenden dieselben Farben. Die Akzentfarbe wird zentral festgelegt.
+103. Einheitliche Buttons: Gleiche Funktionen haben dieselbe Form, Größe, Farbe und Position.
+104. Einheitliche Icons: Alle Symbole verwenden denselben Stil, dieselben Strichstärken und vergleichbare Größen.
+105. Einheitliche Schriftarten: Überall werden dieselben Schriftfamilien verwendet.
+106. Einheitliche Überschriften: Gleiche Hierarchie, Abstände und Gestaltung.
+107. Einheitliche Auswahlfelder: Gleiche Rahmen, Rundungen, Farben und Auswahlzustände.
+108. Einheitliche Eingabefelder: Gleiche Gestaltung und gleiches Verhalten bei Eingaben.
+109. Einheitliche Aufgabenboxen: Vergleichbare Aufgaben verwenden dieselben Designkomponenten.
+110. Einheitliche Eingabefelder: Gleiche Gestaltung und gleiches Verhalten bei Eingaben.
+111. Einheitliche Aufgabenboxen: Vergleichbare Aufgaben verwenden dieselben Designkomponenten.
+112. Einheitliche Navigationsleisten: Gleicher Aufbau und gleiche Positionierung in allen Fächern.
+113. Einheitliches Scrollverhalten: Vergleichbare Ansichten verhalten sich beim Scrollen gleich.
+114. Einheitliche Abstände: Zentrale Abstandsregeln statt willkürlicher Werte.
+115. Einheitliches responsives Design: Gemeinsame Regeln für Smartphones, Tablets und Computer.
+116. Einheitliche Tests: Neue Funktionen erhalten passende automatisierte Tests.
+117. Einheitliche Codequalität: Gleiche Formatierung, Benennung und Struktur.
+118. Einheitliche Dokumentation: Neue Module und Schnittstellen werden nachvollziehbar dokumentiert.
+119. Einheitliche Performanceanforderungen: Neue Funktionen dürfen keine unnötigen Leistungsprobleme verursachen.
+120. Einheitliche Sicherheitsstandards: Neue Funktionen müssen die bestehenden Sicherheitsanforderungen erfüllen.
+121. Einheitliche Offline-Funktionalität: Neue Lernbereiche bleiben, soweit vorgesehen, offline nutzbar.
+122. Sichere Updates: Bestehende Lernfortschritte, Benutzerdaten und Einstellungen bleiben erhalten.
+123. Einheitlicher Build-Prozess: Neue Funktionen werden über das bestehende Build-System integriert.
+124. man darf seitlich nie scrollen dürfen 
+125. die Themen die zusammen gehören die darfst du zusammen in einer Erklärung und Aufgabe haben zB. grösser kleiner und gleich 
+
+
+
+
+
+herausfinden was ich generell sonst immer wichtig fand und immer gesagt habe dass soll Chat codex mit sagen  . Frage :
+
+welche Design Sachen sind auf der Webseite immer gleich und bei der Entwicklung was ist das immer gleich Sage mir diese Sachen 

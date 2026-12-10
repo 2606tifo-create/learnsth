@@ -1,0 +1,24 @@
+# Normal searches focus on maintained sources. For diagnostics:
+# rg --no-ignore -n 'pattern' path/to/the/relevant/archive-or-output
+/outputs/
+node_modules/
+/.codex-attachments/
+/.codex-remote-attachments/
+/work/archives/
+/work/browser-profile/
+/work/build-stage/
+/work/build-tests/
+/work/20[0-9][0-9][0-9][0-9][0-9][0-9]-*/
+/work/guideline-review-*/
+/work/paper-feature-*/
+/work/quality-guidelines/
+/work/source-export-update/
+/work/v30/fixtures/
+/work/v30/assets/ocr/
+/work/v30/design.compiled.css
+/work/v30/motion.bundle.js
+/work/custom/cache/
+/work/custom/state/
+/work/custom/store/
+/work/custom/vendor-cache/
+*.log

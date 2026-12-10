@@ -1,0 +1,1443 @@
+<!doctype html>
+<!-- learnsth: eigene geschützte Projektbestandteile © 2026. Alle Rechte vorbehalten; Drittanbieterrechte bleiben unberührt. -->
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f5f6f8">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{build:icon-32-url}}">
+  <link rel="icon" type="image/png" sizes="48x48" href="{{build:icon-48-url}}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{build:icon-192-url}}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{build:icon-touch-url}}">
+{{build:manifest-link}}  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="learnsth">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  {{build:seo}}
+{{build:design}}
+</head>
+<body>
+  <div class="app-loading" id="appLoading" role="status" aria-live="polite">
+    <div class="app-loading-brand">
+      <img src="{{build:icon-loading-url}}" width="96" height="96" alt="" decoding="async">
+      <strong>learnsth</strong>
+      <p id="appLoadingMessage">Dein Lernplatz wird vorbereitet.</p>
+      <a class="primary-button" id="appLoadingRetry" href="" hidden>Erneut öffnen</a>
+      <noscript><p>Bitte aktiviere JavaScript, damit du mit learnsth lernen kannst.</p><style>#appLoadingMessage{display:none}</style></noscript>
+    </div>
+  </div>
+  <script id="learnsthBootGuard">
+    (function () {
+      function failedStart() {
+        var view = document.getElementById("appLoading");
+        if (!view || view.hidden) return;
+        view.dataset.state = "error";
+        document.getElementById("appLoadingMessage").textContent = "learnsth konnte nicht vollständig gestartet werden. Öffne die App bitte erneut. Deine gespeicherten Daten bleiben erhalten.";
+        document.getElementById("appLoadingRetry").hidden = false;
+      }
+      window.addEventListener("error", failedStart);
+      document.addEventListener("DOMContentLoaded", failedStart);
+    }());
+  </script>
+  <main id="appContent" inert>
+  <header class="topbar">
+    <div class="topbar-actions">
+      <button class="icon-button site-sidebar-toggle" id="siteNavigationToggle" type="button" aria-controls="siteSidebar" aria-expanded="false" aria-label="Seitenleiste öffnen" title="Seitenleiste öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v14H4zM10 5v14"/></svg></button>
+      <div class="navigation-controls" id="navigationControls" hidden>
+      <button class="home-button back-button" id="backButton" type="button" aria-label="Eine Ebene zurück" hidden>
+        <svg class="material-icon " data-symbol="arrow_back" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m313-440 196 196q12 12 11.5 28T508-188q-12 11-28 11.5T452-188L188-452q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l264-264q11-11 27.5-11t28.5 11q12 12 12 28.5T508-715L313-520h447q17 0 28.5 11.5T800-480q0 17-11.5 28.5T760-440H313Z"/></svg>
+      </button>
+      <button class="home-button" id="homeButton" type="button" aria-label="Zur Startseite" hidden>
+        <svg class="material-icon " data-symbol="home" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M160-200v-360q0-19 8.5-36t23.5-28l240-180q21-16 48-16t48 16l240 180q15 11 23.5 28t8.5 36v360q0 33-23.5 56.5T720-120H600q-17 0-28.5-11.5T560-160v-200q0-17-11.5-28.5T520-400h-80q-17 0-28.5 11.5T400-360v200q0 17-11.5 28.5T360-120H240q-33 0-56.5-23.5T160-200Z"/></svg>
+      </button>
+      </div>
+      <nav class="quick-nav" aria-label="Übung und Einstellungen">
+      <button class="icon-button nav-button" id="practiceExplanationButton" type="button" aria-label="Erklärung öffnen" aria-controls="practiceExplanationScreen" title="Erklärung" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.4 9a2.6 2.6 0 1 1 4.2 2c-1 .7-1.6 1.2-1.6 2.5m0 3h.01"/></svg>
+      </button>
+      <button class="icon-button nav-button" id="settingsButton" type="button" aria-label="Einstellungen öffnen" aria-controls="settingsScreen">
+        <svg class="material-icon " data-symbol="settings" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M433-80q-27 0-46.5-18T363-142l-9-66q-13-5-24.5-12T307-235l-62 26q-25 11-50 2t-39-32l-47-82q-14-23-8-49t27-43l53-40q-1-7-1-13.5v-27q0-6.5 1-13.5l-53-40q-21-17-27-43t8-49l47-82q14-23 39-32t50 2l62 26q11-8 23-15t24-12l9-66q4-26 23.5-44t46.5-18h94q27 0 46.5 18t23.5 44l9 66q13 5 24.5 12t22.5 15l62-26q25-11 50-2t39 32l47 82q14 23 8 49t-27 43l-53 40q1 7 1 13.5v27q0 6.5-2 13.5l53 40q21 17 27 43t-8 49l-48 82q-14 23-39 32t-50-2l-60-26q-11 8-23 15t-24 12l-9 66q-4 26-23.5 44T527-80h-94Zm49-260q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Z"/></svg>
+        <span class="nav-label">Einstellungen</span>
+      </button>
+      </nav>
+    </div>
+  </header>
+  <div class="site-sidebar-shade" id="siteSidebarShade" aria-hidden="true"></div>
+  <nav class="site-sidebar" id="siteSidebar" aria-label="Seitenleiste" inert>
+    <button class="site-sidebar-action site-sidebar-close" id="siteSidebarClose" type="button" aria-label="Seitenleiste schließen" title="Seitenleiste schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><span>Schließen</span></button>
+    <button class="site-sidebar-action" id="siteSidebarHome" type="button" aria-controls="subjectScreen" aria-label="Fächer" title="Fächer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h5v-6h4v6h5V9"/></svg><span>Fächer</span></button>
+    <button class="site-sidebar-action" id="siteSidebarProgress" type="button" aria-controls="dashboardScreen" aria-label="Lernfortschritt" title="Lernfortschritt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3v17h16M8 16v-3m4 3V9m4 7V6"/></svg><span>Lernfortschritt</span></button>
+    <button class="site-sidebar-action" id="siteSidebarSettings" type="button" aria-controls="settingsScreen" aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm1.7-5 .6 2 1.8 1 2-.5 1.7 2.9-1.4 1.5v2.2l1.4 1.5-1.7 2.9-2-.5-1.8 1-.6 2h-3.4l-.6-2-1.8-1-2 .5-1.7-2.9 1.4-1.5v-2.2L4.2 9.4l1.7-2.9 2 .5 1.8-1 .6-2z"/></svg><span>Einstellungen</span></button>
+    <button class="site-sidebar-action" id="siteSidebarProfile" type="button" aria-controls="profileScreen" aria-label="Profil" title="Profil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9v-1a7 5 0 0 1 14 0v1"/></svg><span>Profil</span></button>
+  </nav>
+  <p class="fullscreen-notice" id="fullscreenNotice" role="status" hidden></p>
+
+    <section class="screen vocabulary-hub-screen" id="vocabularyHubScreen" hidden aria-labelledby="vocabularyHubTitle" data-back-target="englishScreen">
+      <div class="intro portal-intro">
+        <h1 id="vocabularyHubTitle" tabindex="-1">Vokabeln</h1>
+      </div>
+      <div class="module-grid minimal-choices" role="group" aria-label="Vokabelbereich auswählen">
+        <button class="module-card available" id="schoolVocabularyButton" type="button">
+          <span class="module-icon" aria-hidden="true"><svg class="material-icon " data-symbol="menu_book" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M520-278q44-21 88.5-31.5T700-320q36 0 70.5 6t69.5 18v-396q-33-14-68.5-21t-71.5-7q-47 0-93 12t-87 36v394Zm-40 97q-14 0-26.5-3.5T430-194q-39-23-82-34.5T260-240q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q47-23 96.5-35.5T260-800q58 0 113.5 15T480-740q51-30 106.5-45T700-800q52 0 101.5 12.5T898-752q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-45 0-88 11.5T530-194q-11 6-23.5 9.5T480-181Zm80-428q0-9 6.5-18.5T581-640q29-10 58-15t61-5q20 0 39.5 2.5T778-651q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-600q-26 0-51 5t-48 13q-18 7-29.5-1T560-609Zm0 220q0-9 6.5-18.5T581-420q29-10 58-15t61-5q20 0 39.5 2.5T778-431q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-380q-26 0-51 4.5T601-363q-18 7-29.5-.5T560-389Zm0-110q0-9 6.5-18.5T581-530q29-10 58-15t61-5q20 0 39.5 2.5T778-541q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-490q-26 0-51 5t-48 13q-18 7-29.5-1T560-499Z"/></svg></span>
+          <strong>Schulvokabeln</strong>
+        </button>
+        <button class="module-card available" id="customVocabularyButton" type="button">
+          <span class="module-icon" aria-hidden="true"><svg class="material-icon " data-symbol="note_add" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h287q16 0 30.5 6t25.5 17l194 194q11 11 17 25.5t6 30.5v447q0 33-23.5 56.5T720-80H240Zm280-560q0 17 11.5 28.5T560-600h160L520-800v160Zm-80 280v80q0 17 11.5 28.5T480-240q17 0 28.5-11.5T520-280v-80h80q17 0 28.5-11.5T640-400q0-17-11.5-28.5T600-440h-80v-80q0-17-11.5-28.5T480-560q-17 0-28.5 11.5T440-520v80h-80q-17 0-28.5 11.5T320-400q0 17 11.5 28.5T360-360h80Z"/></svg></span>
+          <strong>Eigene Vokabeln</strong>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen custom-lists-screen" id="customListsScreen" hidden aria-labelledby="customListsTitle" data-back-target="vocabularyHubScreen">
+      <div class="custom-page-heading">
+        <div class="intro portal-intro">
+          <h1 id="customListsTitle" tabindex="-1">Eigene Vokabeln</h1>
+        </div>
+        <button class="primary-button" id="newCustomListButton" type="button"><span aria-hidden="true">+</span> Neue Vokabelliste</button>
+      </div>
+      <p class="custom-storage-note" id="customStorageNote" role="status"></p>
+      <div class="custom-lists-grid" id="customListsGrid" aria-label="Gespeicherte Vokabellisten"></div>
+      <div class="custom-empty-state" id="customListsEmpty">
+        <span class="custom-empty-icon" aria-hidden="true"><svg class="material-icon " data-symbol="style" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m159-168-34-14q-31-13-41.5-45t3.5-63l72-156v278Zm160 88q-33 0-56.5-23.5T239-160v-240l106 294q3 7 6 13.5t8 12.5h-40Zm206-4q-32 12-62-3t-42-47L243-622q-12-32 2-62.5t46-41.5l302-110q32-12 62 3t42 47l178 488q12 32-2 62.5T827-194L525-84Zm-86-476q17 0 28.5-11.5T479-600q0-17-11.5-28.5T439-640q-17 0-28.5 11.5T399-600q0 17 11.5 28.5T439-560Z"/></svg></span>
+        <h2>Platz für deine erste Liste</h2>
+        <p>Wortpaare mit KI vorbereiten oder selbst eintippen.</p>
+      </div>
+    </section>
+
+    <section class="screen custom-editor-screen" id="customEditorScreen" hidden aria-labelledby="customEditorTitle" data-back-target="customListsScreen">
+      <div class="intro portal-intro">
+        <h1 id="customEditorTitle" tabindex="-1">Neue Vokabelliste</h1>
+      </div>
+      <form class="custom-list-form" id="customListForm">
+        <div class="custom-metadata-grid">
+          <div class="custom-form-field">
+            <label for="customListName">Name der Liste</label>
+            <input id="customListName" name="customListName" type="text" required maxlength="100" placeholder="Zum Beispiel: Englisch Unit 5" autocomplete="off">
+          </div>
+          <div class="custom-form-field">
+            <label for="customListGrade">Schulklasse <span class="custom-optional">freiwillig</span></label>
+            <input id="customListGrade" name="customListGrade" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="32" placeholder="Zum Beispiel: 12" autocomplete="off">
+          </div>
+        </div>
+
+        <details class="custom-text-import settings-card custom-entry-option">
+          <summary class="settings-toggle">Wortpaare mit KI einfügen</summary>
+          <div class="custom-text-import-body">
+            <p>Eine Zeile pro Wortpaar: Englisch | Deutsch. Prüfe die Vorschau vor der Übernahme.</p>
+            <details><summary>Foto mit einer KI in Text umwandeln</summary>
+              <p>Kopiere den Prompt und gib ihn zusammen mit deinem Foto selbst an eine KI deiner Wahl. Füge deren Antwort unten ein. Diese App überträgt keine Fotos an eine KI. Prüfe die Bedingungen deines gewählten Anbieters.</p>
+              <label for="customAIPrompt">Prompt für deine KI</label>
+              <textarea id="customAIPrompt" readonly rows="6"></textarea>
+              <button class="secondary-button" id="customPromptCopyButton" type="button">Prompt kopieren</button>
+              <p id="customPromptStatus" role="status"></p>
+            </details>
+            <label for="customTextInput">Vokabeltext</label>
+            <textarea id="customTextInput" rows="6" maxlength="1300000" placeholder="apple | Apfel&#10;pear | Birne" autocapitalize="none" spellcheck="false"></textarea>
+            <div class="custom-list-actions"><button class="secondary-button" id="customTextPreviewButton" type="button">Vorschau prüfen</button><button class="secondary-button" id="customTextClearButton" type="button">Text leeren</button></div>
+            <p id="customTextStatus" role="status" aria-live="polite"></p>
+            <div id="customTextPreview"></div>
+            <button class="primary-button" id="customTextApplyButton" type="button" hidden disabled>Wörter in die Liste übernehmen</button>
+          </div>
+        </details>
+
+        <details class="custom-words-section settings-card custom-entry-option" id="customKeyboardEntry">
+          <summary class="settings-toggle">Mit der Tastatur eingeben</summary>
+          <div class="custom-keyboard-body">
+          <div class="custom-section-heading">
+            <h2 id="customWordsHeading">Deine Vokabeln</h2>
+            <p>Gib Englisch und Deutsch ein und prüfe die Wörter vor dem Speichern.</p>
+          </div>
+          <div class="custom-word-columns" aria-hidden="true"><span></span><span>Englisch</span><span>Deutsch</span><span></span></div>
+          <div class="custom-word-rows" id="customWordRows"></div>
+          <button class="small-action custom-add-word" id="addCustomWordButton" type="button"><span aria-hidden="true">+</span> Vokabel hinzufügen</button>
+          </div>
+        </details>
+
+        <p class="custom-editor-status" id="customEditorStatus" role="status" aria-live="polite"></p>
+        <div class="custom-save-area">
+          <div class="custom-save-actions">
+            <button class="secondary-button" id="customSaveButton" type="submit">Liste speichern</button>
+            <button class="primary-button" id="customSaveAndLearnButton" type="button">Speichern und lernen <svg class="material-icon " data-symbol="arrow_forward" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H200q-17 0-28.5-11.5T160-480q0-17 11.5-28.5T200-520h447L451-716q-12-12-11.5-28t12.5-28q12-11 28-11.5t28 11.5l264 264q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L508-188q-11 11-27.5 11T452-188q-12-12-12-28.5t12-28.5l195-195Z"/></svg></button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section class="screen subject-screen" id="subjectScreen" aria-labelledby="subjectsTitle">
+      <form class="home-search-field" id="homeSearchForm" role="search" aria-label="Lerninhalte durchsuchen">
+        <svg class="material-icon" data-symbol="search" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+        <label class="visually-hidden" for="homeSearchInput">Was möchtest du lernen?</label>
+        <input id="homeSearchInput" type="search" maxlength="128" placeholder="Was möchtest du lernen?" autocomplete="off" enterkeyhint="search" aria-controls="homeSearchResults" aria-describedby="homeSearchStatus">
+        <button class="home-search-clear" id="homeSearchClear" type="button" aria-label="Suche leeren" hidden><svg class="material-icon" data-symbol="close" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg></button>
+      </form>
+      <section class="home-search-results" id="homeSearchResults" aria-labelledby="homeSearchResultsTitle" hidden>
+        <h2 class="visually-hidden" id="homeSearchResultsTitle">Suchergebnisse</h2>
+        <p class="home-search-status" id="homeSearchStatus" role="status" aria-live="polite"></p>
+        <div class="home-search-list" id="homeSearchList" role="group" aria-label="Passende Lerninhalte"></div>
+      </section>
+      <div class="portal-intro">
+          <h1 id="subjectsTitle" tabindex="-1">Fächer</h1>
+      </div>
+      <div class="resume-exercise" id="homeResumeCard" hidden>
+        <button class="primary-button" id="homeResumeButton" type="button" aria-describedby="homeResumeDescription"><svg class="material-icon resume-icon" data-symbol="play_arrow" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M320-273v-414q0-17 12-28.5t28-11.5q5 0 10.5 1.5T381-721l326 207q9 6 13.5 15t4.5 19q0 10-4.5 19T707-446L381-239q-5 3-10.5 4.5T360-233q-16 0-28-11.5T320-273Z"/></svg><span class="resume-copy"><strong>Fortsetzen</strong><span id="homeResumeDescription"></span></span></button>
+      </div>
+      <div class="subject-groups">
+      <section class="subject-group" id="majorSubjects" aria-labelledby="majorSubjectsTitle">
+      <h2 id="majorSubjectsTitle"><button id="majorSubjectsToggle" class="subject-section-toggle" type="button" aria-expanded="true" aria-controls="majorSubjectsList"><span>Hauptfächer</span><span class="section-chevron" aria-hidden="true">⌄</span></button></h2>
+      <div class="subject-grid" id="majorSubjectsList" role="group" aria-label="Hauptfach auswählen">
+        <button class="subject-card available" id="englishSubjectButton" type="button">
+          <span class="subject-icon" aria-hidden="true"><svg class="material-icon " data-symbol="translate" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m603-202-34 97q-4 11-14 18t-22 7q-20 0-32.5-16.5T496-133l152-402q5-11 15-18t22-7h30q12 0 22 7t15 18l152 403q8 19-4 35.5T868-80q-13 0-22.5-7T831-106l-34-96H603ZM362-401 188-228q-11 11-27.5 11.5T132-228q-11-11-11-28t11-28l174-174q-35-35-63.5-80T190-640h84q20 39 40 68t48 58q33-33 68.5-92.5T484-720H80q-17 0-28.5-11.5T40-760q0-17 11.5-28.5T80-800h240v-40q0-17 11.5-28.5T360-880q17 0 28.5 11.5T400-840v40h240q17 0 28.5 11.5T680-760q0 17-11.5 28.5T640-720h-76q-21 72-63 148t-83 116l96 98-30 82-122-125Zm266 129h144l-72-204-72 204Z"/></svg></span>
+          <span class="subject-copy"><strong>Englisch</strong></span>
+        </button>
+        <button class="subject-card available" id="germanSubjectButton" type="button" aria-describedby="germanAvailability">
+          <span class="subject-icon" aria-hidden="true"></span>
+          <span class="subject-copy"><strong>Deutsch</strong><span class="visually-hidden" id="germanAvailability">Verfügbar</span></span>
+        </button>
+        <button class="subject-card math-available" id="mathSubjectButton" type="button" aria-describedby="mathAvailability">
+          <span class="subject-icon math-mark" aria-hidden="true"><svg class="material-icon " data-symbol="calculate" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M320-320v50q0 13 8.5 21.5T350-240q13 0 21.5-8.5T380-270v-50h50q13 0 21.5-8.5T460-350q0-13-8.5-21.5T430-380h-50v-50q0-13-8.5-21.5T350-460q-13 0-21.5 8.5T320-430v50h-50q-13 0-21.5 8.5T240-350q0 13 8.5 21.5T270-320h50Zm230 50h140q13 0 21.5-8.5T720-300q0-13-8.5-21.5T690-330H550q-13 0-21.5 8.5T520-300q0 13 8.5 21.5T550-270Zm0-100h140q13 0 21.5-8.5T720-400q0-13-8.5-21.5T690-430H550q-13 0-21.5 8.5T520-400q0 13 8.5 21.5T550-370Zm70-208 35 35q9 9 21 9t21-9q8-8 8.5-20.5T698-585l-36-37 35-35q9-9 9-21t-9-21q-9-9-21-9t-21 9l-35 35-35-35q-9-9-21-9t-21 9q-9 9-9 21t9 21l35 35-36 37q-8 9-8 21t9 21q9 9 21 9t21-9l35-35Zm-340-14h140q13 0 21.5-8.5T450-622q0-13-8.5-21.5T420-652H280q-13 0-21.5 8.5T250-622q0 13 8.5 21.5T280-592Zm-80 472q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Z"/></svg></span>
+          <span class="subject-copy"><strong>Mathematik</strong><span class="visually-hidden" id="mathAvailability">Verfügbar</span></span>
+        </button>
+      </div>
+      </section>
+      <section class="subject-group" id="minorSubjects" aria-labelledby="minorSubjectsTitle">
+        <h2 id="minorSubjectsTitle"><button id="minorSubjectsToggle" class="subject-section-toggle" type="button" aria-expanded="false" aria-controls="minorSubjectsList"><span>Nebenfächer</span><span class="section-chevron" aria-hidden="true">⌄</span></button></h2>
+        <div class="subject-grid" id="minorSubjectsList" role="group" aria-label="Nebenfach auswählen" hidden>
+          <button class="subject-card available" id="musicSubjectButton" type="button"><span class="subject-icon" aria-hidden="true"><svg class="music-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8.5 17.5V5.5L20 3.5v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 5.5 20 3.5v3L8.5 8.5Z"/><ellipse cx="5.5" cy="17.5" rx="3.5" ry="2.5" transform="rotate(-18 5.5 17.5)"/><ellipse cx="17" cy="15.5" rx="3.5" ry="2.5" transform="rotate(-18 17 15.5)"/></svg></span><span class="subject-copy"><strong>Musik</strong></span></button>
+        </div>
+      </section>
+      </div>
+    </section>
+
+    <section class="screen local-topic-screen subject-hub-screen" id="englishTheoryHubScreen" hidden data-back-target="englishScreen" aria-labelledby="englishTheoryHubTitle"><div class="intro portal-intro"><h1 id="englishTheoryHubTitle">Theorie</h1><p class="geometry-note">Englisch</p></div><div id="englishTheoryHubScreenGroups" class="subject-hub-groups"></div></section>
+    <section class="screen local-topic-screen subject-hub-screen" id="englishTasksHubScreen" hidden data-back-target="englishScreen" aria-labelledby="englishTasksHubTitle"><div class="intro portal-intro"><h1 id="englishTasksHubTitle">Aufgaben</h1><p class="geometry-note">Englisch</p></div><div id="englishTasksHubScreenGroups" class="subject-hub-groups"></div></section>
+    <section class="screen local-topic-screen subject-hub-screen" id="germanTheoryHubScreen" hidden data-back-target="germanScreen" aria-labelledby="germanTheoryHubTitle"><div class="intro portal-intro"><h1 id="germanTheoryHubTitle">Theorie</h1><p class="geometry-note">Deutsch</p></div><div id="germanTheoryHubScreenGroups" class="subject-hub-groups"></div></section>
+    <section class="screen local-topic-screen subject-hub-screen theory-screen math-hub-screen" id="germanTasksHubScreen" hidden data-back-target="germanScreen" aria-labelledby="germanTasksHubTitle"><div class="intro portal-intro"><h1 id="germanTasksHubTitle">Aufgaben</h1><p class="geometry-note">Deutsch</p></div><div id="germanTasksHubScreenGroups" class="subject-hub-groups geometry-entry-grid"></div></section>
+    <section class="screen local-topic-screen subject-hub-screen" id="musicTheoryHubScreen" hidden data-back-target="musicScreen" aria-labelledby="musicTheoryHubTitle"><div class="intro portal-intro"><h1 id="musicTheoryHubTitle">Theorie</h1><p class="geometry-note">Musik</p></div><div id="musicTheoryHubScreenGroups" class="subject-hub-groups"></div></section>
+    <section class="screen local-topic-screen subject-hub-screen" id="musicTasksHubScreen" hidden data-back-target="musicScreen" aria-labelledby="musicTasksHubTitle"><div class="intro portal-intro"><h1 id="musicTasksHubTitle">Aufgaben</h1><p class="geometry-note">Musik</p></div><div id="musicTasksHubScreenGroups" class="subject-hub-groups"></div></section>
+    <section class="screen local-topic-screen german-topic-screen" id="abcScreen" data-back-target="germanScreen" hidden aria-labelledby="abcTitle">
+      <h1 id="abcTitle">ABC und alphabetische Reihenfolge</h1><div class="module-grid minimal-choices"><button id="abcTheoryButton" class="module-card available" type="button"><strong>Theorie</strong></button><button id="abcTasksButton" class="module-card available" type="button"><strong>Aufgaben</strong></button><button id="abcTraceButton" class="module-card available" type="button"><strong>Buchstaben nachzeichnen</strong></button></div>
+    </section>
+    <section class="screen local-topic-screen german-topic-screen" id="abcTheoryScreen" data-back-target="abcScreen" hidden aria-labelledby="abcTheoryTitle">
+      <h1 id="abcTheoryTitle">Das ABC verstehen</h1><div id="abcTheoryBody" class="geometry-detail" data-copy-allowed></div><button id="abcTheoryTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+    </section>
+    <section class="screen local-topic-screen german-topic-screen task-start-screen" id="abcSettingsScreen" data-back-target="abcScreen" hidden aria-labelledby="abcSettingsTitle">
+      <h1 id="abcSettingsTitle">Wörter alphabetisch ordnen</h1><h2>Schwierigkeitsgrad</h2><div class="word-class-formats" role="group" aria-label="Schwierigkeitsgrad"><button id="abcLevel-easy" class="secondary-button" type="button" aria-pressed="true">Leicht</button><button id="abcLevel-medium" class="secondary-button" type="button" aria-pressed="false">Mittel</button><button id="abcLevel-hard" class="secondary-button" type="button" aria-pressed="false">Schwer</button></div><p class="geometry-note">Sechs verschiedene Wortgruppen je Runde. Leicht: verschiedene Anfänge. Mittel: gleiche Anfangsbuchstaben. Schwer: längere gleiche Wortanfänge. Deine Auswahl bleibt in diesem Tab erhalten; nach Neuladen beginnt eine neue Runde.</p><p id="abcSetupStatus" role="status"></p><button id="abcStartButton" class="primary-button task-start" type="button">Start</button>
+    </section>
+    <section class="screen local-topic-screen german-topic-screen task-start-screen" id="abcPracticeScreen" data-back-target="abcSettingsScreen" hidden aria-labelledby="abcQuestionTitle">
+      <p id="abcCounter" class="geometry-note"></p><h1 id="abcQuestionTitle" tabindex="-1">Ordne die Wörter nach dem ABC</h1><p>Tippe die Wörter in der richtigen Reihenfolge an. Ein ausgewähltes Wort antippen entfernt es wieder.</p><div id="abcWords" class="abc-words" role="group" aria-label="Verfügbare Wörter"></div><h2>Deine Reihenfolge</h2><ol id="abcOrder" class="abc-order" aria-live="polite"></ol><div class="word-class-formats"><button id="abcClearButton" class="secondary-button" type="button">Alles leeren</button></div><p id="abcStatus" role="status"></p><button id="abcSubmitButton" class="primary-button task-next" type="button" disabled>Antwort prüfen</button><div id="abcFeedback" role="status" aria-live="polite"></div><p id="abcSolution" class="abc-solution" data-copy-allowed hidden></p><button id="abcNextButton" class="primary-button task-next" type="button" hidden>Weiter</button>
+    </section>
+    <section class="screen local-topic-screen german-topic-screen" id="abcResultScreen" data-back-target="abcSettingsScreen" hidden aria-labelledby="abcResultTitle">
+      <h1 id="abcResultTitle">Deine ABC-Runde</h1><p id="abcResultSummary"></p><div class="geometry-result-actions"><button id="abcWrongButton" class="primary-button" type="button">Diese Fehler wiederholen</button><button id="abcAgainButton" class="secondary-button" type="button">Dieselben Wortgruppen noch einmal</button><button id="abcChooseButton" class="secondary-button" type="button">Aufgaben auswählen</button></div>
+    </section>
+
+    <section class="screen local-topic-screen german-topic-screen" id="styleScreen" data-back-target="germanScreen" hidden aria-labelledby="styleTitle">
+      <div class="intro portal-intro"><h1 id="styleTitle">Nominalstil und Verbalstil</h1></div><div class="module-grid minimal-choices"><button id="styleTheoryButton" class="module-card available" type="button"><strong>Theorie</strong></button><button id="styleTasksButton" class="module-card available" type="button"><strong>Aufgaben</strong></button></div>
+    </section>
+    <section class="screen local-topic-screen german-topic-screen" id="styleTheoryScreen" data-back-target="styleScreen" hidden aria-labelledby="styleTheoryTitle">
+      <h1 id="styleTheoryTitle">Nominalstil und Verbalstil verstehen</h1><div id="styleTheoryBody" class="geometry-detail" data-copy-allowed></div><button id="styleTheoryTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+    </section>
+    <section class="screen local-topic-screen german-topic-screen task-start-screen" id="styleSettingsScreen" data-back-target="styleScreen" hidden aria-labelledby="styleSettingsTitle">
+      <h1 id="styleSettingsTitle">Aufgaben auswählen</h1><h2>Modus</h2><div class="word-class-formats" role="group" aria-label="Modus"><button id="styleMode-recognize" class="secondary-button" type="button" aria-pressed="true">Stil erkennen</button><button id="styleMode-rewrite" class="secondary-button" type="button" aria-pressed="false">Sätze umschreiben</button></div><h2>Schwierigkeitsgrad</h2><div class="word-class-formats" role="group" aria-label="Schwierigkeitsgrad"><button id="styleLevel-easy" class="secondary-button" type="button" aria-pressed="true">Leicht</button><button id="styleLevel-medium" class="secondary-button" type="button" aria-pressed="false">Mittel</button><button id="styleLevel-hard" class="secondary-button" type="button" aria-pressed="false">Schwer</button></div><p class="geometry-note">12 Aufgaben pro Runde. Leicht: kurze Handlungen. Mittel: Gründe, Zeiten und Bedingungen. Schwer: längere Zusammenhänge. Freie Antworten werden nur bei bekannten Varianten bestätigt; andere ausdrücklich als unsicher gezeigt. Deine Texte bleiben nur in diesem geöffneten Tab. Nach Neuladen beginnt eine neue Runde.</p><p id="styleSetupStatus" role="status"></p><button id="styleStartButton" class="primary-button task-start" type="button">Start</button>
+    </section>
+    <section class="screen local-topic-screen german-topic-screen" id="stylePracticeScreen" data-back-target="styleSettingsScreen" hidden aria-labelledby="styleQuestionTitle">
+      <p id="styleQuestionNumber" class="geometry-note"></p><h1 id="styleQuestionTitle" tabindex="-1">Welcher Stil ist das?</h1><p id="styleQuestion" class="word-class-question"></p><div id="styleAnswers" class="word-class-answers" role="group" aria-label="Stil auswählen"></div><div id="styleInputArea" hidden><label for="styleInput">Deine umgeschriebene Fassung</label><textarea id="styleInput" class="style-input" rows="4" maxlength="2000" autocomplete="off" spellcheck="true"></textarea><button id="styleSubmitButton" class="primary-button" type="button">Antwort prüfen</button></div><p id="styleStatus" role="status"></p><div id="styleFeedback" role="status" aria-live="polite"></div><div id="styleModelArea" hidden><h2>Mögliche Musterlösungen</h2><div id="styleModels"></div></div><button id="styleNextButton" class="primary-button" type="button" hidden>Weiter</button>
+    </section>
+    <section class="screen local-topic-screen german-topic-screen" id="styleResultScreen" data-back-target="styleSettingsScreen" hidden aria-labelledby="styleResultTitle">
+      <h1 id="styleResultTitle">Deine Stilrunde</h1><p id="styleResultSummary"></p><div class="geometry-result-actions"><button id="styleWrongButton" class="primary-button" type="button">Diese Zuordnungsfehler wiederholen</button><button id="styleUncertainButton" class="secondary-button" type="button">Unsichere Antworten noch einmal</button><button id="styleAgainButton" class="secondary-button" type="button">Dieselben Aufgaben noch einmal</button><button id="styleChooseButton" class="secondary-button" type="button">Aufgaben auswählen</button></div><h2>Antworten vergleichen</h2><div id="styleReview" data-copy-allowed></div>
+    </section>
+
+    <section class="screen local-topic-screen german-topic-screen" id="wordClassScreen" data-back-target="germanScreen" hidden aria-labelledby="wordClassTitle">
+      <div class="intro portal-intro"><h1 id="wordClassTitle">Wortarten erkennen</h1></div><div class="module-grid minimal-choices"><button id="wordClassTheoryButton" class="module-card available" type="button"><span class="module-icon" aria-hidden="true">Ab</span><strong>Theorie</strong></button><button id="wordClassTasksButton" class="module-card available" type="button"><span class="module-icon" aria-hidden="true">?</span><strong>Aufgaben</strong></button></div>
+    </section>
+    <section class="screen local-topic-screen german-topic-screen" id="wordClassTheoryScreen" data-back-target="wordClassScreen" hidden aria-labelledby="wordClassTheoryTitle">
+      <div class="intro portal-intro"><h1 id="wordClassTheoryTitle">Wortarten verstehen</h1></div><div id="wordClassTheoryBody" class="geometry-detail" data-copy-allowed></div><button id="wordClassTheoryTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+    </section>
+    <section class="screen local-topic-screen german-topic-screen task-start-screen" id="wordClassSettingsScreen" data-back-target="wordClassScreen" hidden aria-labelledby="wordClassSettingsTitle">
+      <div class="intro portal-intro"><h1 id="wordClassSettingsTitle">Aufgaben</h1><p>Wortarten erkennen</p></div>
+      <fieldset class="word-class-fieldset"><legend>Kategorien auswählen</legend><div id="wordClassCategories" class="word-class-categories"></div></fieldset>
+      <h2>Aufgabenformat</h2><div id="wordClassFormats" class="word-class-formats" role="group" aria-label="Aufgabenformat"><button class="secondary-button" type="button" data-word-class-format="word" aria-pressed="false">Einzelne Wörter</button><button class="secondary-button" type="button" data-word-class-format="sentence" aria-pressed="true">Wörter im Satz</button></div>
+      <p class="geometry-note">Adjektivattribute werden nur im Satz abgefragt. Begleitende Formen wie mein zählen hier nach der schulischen Bezeichnung zu den Possessivpronomen.</p><p id="wordClassArticleNote" class="geometry-note" hidden>Bei Einzelwörtern gibt es hier nur das Artikelbeispiel ein im unbetonten Grundgebrauch. Mehrdeutige Formen wie den kommen im Satzformat vor. Wähle Wörter im Satz für mehr Artikelbeispiele.</p><p id="wordClassAvailable" class="geometry-note"></p><p id="wordClassStatus" class="geometry-note" role="status"></p><button id="wordClassStartButton" class="primary-button task-start" type="button">Start</button>
+    </section>
+    <section class="screen local-topic-screen german-topic-screen" id="wordClassPracticeScreen" data-back-target="wordClassSettingsScreen" hidden aria-labelledby="wordClassQuestionTitle">
+      <p id="wordClassQuestionNumber" class="geometry-note"></p><h1 id="wordClassQuestionTitle" tabindex="-1">Bestimme das markierte Wort</h1><p id="wordClassQuestion" class="word-class-question" tabindex="-1"></p><div id="wordClassAnswers" class="word-class-answers" role="group" aria-label="Kategorie auswählen"></div><div id="wordClassFeedback" role="status" aria-live="polite"></div><button id="wordClassNextButton" class="primary-button" type="button" hidden>Weiter</button>
+    </section>
+    <section class="screen local-topic-screen german-topic-screen" id="wordClassResultScreen" data-back-target="wordClassSettingsScreen" hidden aria-labelledby="wordClassResultTitle">
+      <div class="intro portal-intro"><h1 id="wordClassResultTitle">Runde geschafft</h1></div><p id="wordClassResultSummary"></p><p id="wordClassSingletonNote" class="geometry-note" hidden>Für mehr abwechslungsreiche Artikelbeispiele wähle Wörter im Satz.</p><div class="geometry-result-actions"><button id="wordClassWrongButton" class="primary-button" type="button">Diese Fehler wiederholen</button><button id="wordClassAgainButton" class="secondary-button" type="button">Dieselben Aufgaben noch einmal</button><button id="wordClassChooseButton" class="secondary-button" type="button">Aufgaben auswählen</button></div>
+    </section>
+
+    <section class="screen local-topic-screen music-screen" id="musicScreen" data-back-target="subjectScreen" hidden aria-labelledby="musicTitle">
+      <div class="intro portal-intro"><h1 id="musicTitle">Musik</h1></div>
+      <div class="resume-exercise subject-resume" id="musicResumeCard" hidden><button id="musicResumeButton" class="primary-button" type="button" aria-describedby="musicResumeDescription"><span class="resume-copy"><strong>Fortsetzen</strong><span id="musicResumeDescription"></span></span></button></div>
+      <div class="module-grid minimal-choices"><button id="musicNotesButton" class="module-card available" type="button"><span class="module-icon" aria-hidden="true"><svg class="music-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8.5 17.5V5.5L20 3.5v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 5.5 20 3.5v3L8.5 8.5Z"/><ellipse cx="5.5" cy="17.5" rx="3.5" ry="2.5" transform="rotate(-18 5.5 17.5)"/><ellipse cx="17" cy="15.5" rx="3.5" ry="2.5" transform="rotate(-18 17 15.5)"/></svg></span><strong>Noten lesen</strong></button><button id="musicTraceButton" class="module-card available" type="button"><strong>Schlüssel nachzeichnen</strong></button></div>
+    </section>
+    <section class="screen local-topic-screen music-screen" id="musicNotesScreen" data-back-target="musicScreen" hidden aria-labelledby="musicNotesTitle">
+      <div class="intro portal-intro"><h1 id="musicNotesTitle">Noten lesen</h1></div>
+      <div class="module-grid minimal-choices"><button id="musicTheoryButton" class="module-card available" type="button"><span class="module-icon" aria-hidden="true"><svg class="music-symbol" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8.5 17.5V5.5L20 3.5v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M8.5 5.5 20 3.5v3L8.5 8.5Z"/><ellipse cx="5.5" cy="17.5" rx="3.5" ry="2.5" transform="rotate(-18 5.5 17.5)"/><ellipse cx="17" cy="15.5" rx="3.5" ry="2.5" transform="rotate(-18 17 15.5)"/></svg></span><strong>Theorie</strong></button><button id="musicTasksButton" class="module-card available" type="button"><span class="module-icon" aria-hidden="true">?</span><strong>Aufgaben</strong></button></div>
+    </section>
+    <section class="screen local-topic-screen music-screen" id="musicTheoryScreen" data-back-target="musicNotesScreen" hidden aria-labelledby="musicTheoryTitle">
+      <div class="intro portal-intro"><h1 id="musicTheoryTitle">Noten lesen</h1><p>Theorie</p></div><div id="musicTheoryBody" class="geometry-detail" data-copy-allowed></div><button id="musicTheoryTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+    </section>
+    <section class="screen local-topic-screen music-screen music-setup-screen task-start-screen" id="musicSettingsScreen" data-back-target="musicNotesScreen" hidden aria-labelledby="musicSettingsTitle">
+      <div class="intro portal-intro"><h1 id="musicSettingsTitle">Noten lesen</h1><p>Einstellungen</p></div>
+      <h2>Notenschlüssel</h2>
+<div id="musicClefChoices" class="module-grid minimal-choices" role="group" aria-label="Notenschlüssel"><button class="module-card available practice-option music-choice" type="button" data-music-clef="bass" aria-pressed="false"><span class="music-choice-box" aria-hidden="true">✓</span><span>Bassschlüssel</span></button><button class="module-card available practice-option music-choice" type="button" data-music-clef="treble" aria-pressed="false"><span class="music-choice-box" aria-hidden="true">✓</span><span>Violinschlüssel</span></button></div>
+<h2 id="musicNamingSettingsTitle">Notennamen</h2>
+      <div id="musicNamingChoices" class="word-class-formats" role="group" aria-label="Notennamensystem"><button class="secondary-button practice-option music-choice" type="button" data-music-naming="german" aria-pressed="true"><span class="music-choice-box" aria-hidden="true">✓</span><span>Deutsch · C D E F G A H</span></button><button class="secondary-button practice-option music-choice" type="button" data-music-naming="french" aria-pressed="false"><span class="music-choice-box" aria-hidden="true">✓</span><span>Französisch · Do Ré Mi Fa Sol La Si</span></button></div>
+<h2 id="musicInputSettingsTitle">Eingabe</h2>
+      <div id="musicInputChoices" class="word-class-formats" role="group" aria-label="Antwort eingeben"><button class="secondary-button practice-option music-choice" type="button" data-music-input="names" aria-pressed="true"><span class="music-choice-box" aria-hidden="true">✓</span><span>Notennamen</span></button><button class="secondary-button practice-option music-choice" type="button" data-music-input="piano" aria-pressed="false"><span class="music-choice-box" aria-hidden="true">✓</span><span>Klaviatur</span></button></div>
+      <label id="musicPianoLabelOption" class="practice-option" hidden><input id="musicPianoLabels" type="checkbox" checked><span>Klaviatur beschriften</span></label>
+<h2 id="musicAccidentalSettingsTitle">Vorzeichen</h2>
+      <div class="word-class-formats music-accidentals"><label class="practice-option"><input id="musicSharps" type="checkbox"><span>♯ Kreuze</span></label><label class="practice-option"><input id="musicFlats" type="checkbox"><span>♭ Bs</span></label></div>
+<h2 id="musicLevelSettingsTitle">Schwierigkeit</h2>
+      <div id="musicLevelGroup" hidden><div id="musicLevelChoices" class="module-grid minimal-choices" role="group" aria-label="Schwierigkeit"><button class="module-card available practice-option music-choice" type="button" data-music-level="easy" aria-pressed="false"><span class="music-choice-box" aria-hidden="true">✓</span><span class="music-choice-copy"><strong>Leicht</strong><span>Noten auf den fünf Linien und dazwischen.</span></span></button><button class="module-card available practice-option music-choice" type="button" data-music-level="medium" aria-pressed="false"><span class="music-choice-box" aria-hidden="true">✓</span><span class="music-choice-copy"><strong>Mittel</strong><span>Zusätzlich Noten bis zur ersten Hilfslinie.</span></span></button><button class="module-card available practice-option music-choice" type="button" data-music-level="hard" aria-pressed="false"><span class="music-choice-box" aria-hidden="true">✓</span><span class="music-choice-copy"><strong>Schwer</strong><span>Größerer Tonumfang bis zur zweiten Hilfslinie.</span></span></button></div></div>
+      <p id="musicSessionStatus" class="geometry-note" role="status"></p><button id="musicStartButton" class="primary-button task-start" type="button" disabled>Start</button>
+      <button id="musicClefNextButton" class="primary-button task-next" type="button" hidden disabled>Weiter</button><button id="musicNamingNextButton" class="primary-button task-next" type="button" hidden>Weiter</button><button id="musicInputNextButton" class="primary-button task-next" type="button" hidden>Weiter</button><button id="musicAccidentalNextButton" class="primary-button task-next" type="button" hidden>Weiter</button>
+    </section>
+    <section class="screen local-topic-screen music-screen music-setup-screen task-start-screen" id="musicNamingSettingsScreen" data-back-target="musicSettingsScreen" hidden aria-labelledby="musicNamingSettingsTitle" data-legacy-music-step="true"></section>
+    <section class="screen local-topic-screen music-screen music-setup-screen task-start-screen" id="musicInputSettingsScreen" data-back-target="musicNamingSettingsScreen" hidden aria-labelledby="musicInputSettingsTitle" data-legacy-music-step="true"></section>
+    <section class="screen local-topic-screen music-screen music-setup-screen task-start-screen" id="musicAccidentalSettingsScreen" data-back-target="musicInputSettingsScreen" hidden aria-labelledby="musicAccidentalSettingsTitle" data-legacy-music-step="true"></section>
+    <section class="screen local-topic-screen music-screen music-setup-screen task-start-screen" id="musicLevelSettingsScreen" data-back-target="musicAccidentalSettingsScreen" hidden aria-labelledby="musicLevelSettingsTitle" data-legacy-music-step="true"></section>
+    <section class="screen local-topic-screen music-screen" id="musicPracticeScreen" data-back-target="musicSettingsScreen" hidden aria-labelledby="musicQuestionTitle">
+      <div class="music-practice-meta"><p id="musicQuestionNumber" class="geometry-note"></p><output id="musicCorrectCount" aria-label="Richtig erkannte Noten">0 richtig</output></div><h1 id="musicQuestionTitle" tabindex="-1">Welche Note ist das?</h1><p id="musicCurrentClef" class="music-clef-label"></p><div id="musicFigure"></div><div id="musicFeedback" role="status" aria-live="polite"></div><div class="music-response"><div id="musicCompactAnswerGroup" hidden></div><div id="musicAnswers" class="music-answers" role="group" aria-label="Notennamen auswählen"></div><div id="musicPiano" class="music-piano" role="group" aria-label="Klaviatur – Oktavlage wird nicht abgefragt" hidden></div><button id="musicFinishButton" class="secondary-button" type="button">Beenden</button><button id="musicNextButton" class="primary-button" type="button" hidden>Weiter</button></div>
+    </section>
+    <section class="screen local-topic-screen music-screen" id="musicResultScreen" data-back-target="musicSettingsScreen" hidden aria-labelledby="musicResultTitle">
+      <div class="intro portal-intro"><h1 id="musicResultTitle">Dein Ergebnis</h1></div><p id="musicResultSummary" class="visually-hidden"></p><dl class="math-result-grid"><div><dt>Versuche</dt><dd id="musicResultAttempts">0</dd></div><div><dt>Richtig</dt><dd id="musicResultCorrect">0</dd></div><div><dt>Falsche Versuche</dt><dd id="musicResultIncorrect">0</dd></div><div><dt>Erfolgsquote</dt><dd id="musicResultRate">–</dd></div></dl><div class="geometry-result-actions"><button id="musicWrongButton" class="primary-button" type="button">Diese Fehler wiederholen</button><button id="musicAgainButton" class="secondary-button" type="button">Dieselben Noten noch einmal</button><button id="musicChooseButton" class="secondary-button" type="button">Neue Aufgaben auswählen</button></div>
+    </section>
+
+    <section class="screen local-topic-screen tracing-screen task-start-screen" id="tracingSettingsScreen" data-back-target="abcScreen" hidden aria-labelledby="tracingSettingsTitle">
+      <h1 id="tracingSettingsTitle">Buchstaben nachzeichnen</h1><p id="tracingSelectionHint"></p>
+      <div id="tracingLetterActions" class="word-class-formats"><button id="tracingUpperButton" class="secondary-button" type="button">Großbuchstaben auswählen / abwählen</button><button id="tracingLowerButton" class="secondary-button" type="button">Kleinbuchstaben auswählen / abwählen</button></div>
+      <label id="tracingRepetitionChoice" class="trace-repetition-choice" hidden>
+        <span>Wiederholungen pro Buchstabe</span>
+        <select id="tracingRepetitions">
+          <option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option>
+          <option>6</option><option>7</option><option>8</option><option>9</option><option>10</option>
+        </select>
+      </label>
+      <div id="tracingChoiceList"></div><p id="tracingSelectionStatus" role="status"></p><p id="tracingSetupStatus" role="status"></p><div class="word-class-formats"><button id="tracingClearSelection" class="secondary-button" type="button">Auswahl leeren</button><button id="tracingStartButton" class="primary-button task-start" type="button" disabled>Start</button></div>
+    </section>
+    <section class="screen local-topic-screen tracing-screen" id="tracingPracticeScreen" data-back-target="tracingSettingsScreen" hidden aria-labelledby="tracingPracticeTitle">
+      <p id="tracingCounter" class="geometry-note"></p><h1 id="tracingPracticeTitle" tabindex="-1">Nachzeichnen</h1><p>Folge dem Punkt und hebe zwischen einzelnen Linien ab. Nach der letzten Wiederholung erscheint die nächste Vorlage automatisch.</p>
+      <details class="geometry-panel trace-keyboard-help"><summary>So folgst du der Spur</summary><p id="tracingKeyboardHint">Berühre den farbigen Punkt und folge der grauen Spur. Mit Tab wählst du eine Vorlage, mit der Leertaste greifst du den Punkt oder lässt ihn los. Rechts/Abwärts folgt der Spur, Links/Aufwärts geht im aktuellen Teilstück zurück; Umschalt bewegt schneller. Escape verwirft das aktuelle Teilstück.</p></details>
+      <div id="tracingBoards" class="trace-boards"></div><p id="tracingStatus" role="status" aria-live="polite"></p><div class="word-class-formats"><button id="tracingCheckButton" class="primary-button" type="button">Vorlagen prüfen</button><button id="tracingNextButton" class="primary-button task-next" type="button" hidden>Nächste Vorlage</button><button id="tracingFinishButton" class="secondary-button" type="button">Beenden</button></div>
+    </section>
+    <section class="screen local-topic-screen tracing-screen" id="tracingResultScreen" data-back-target="tracingSettingsScreen" hidden aria-labelledby="tracingResultTitle"><h1 id="tracingResultTitle">Deine Nachzeichenübung</h1><p id="tracingResultSummary"></p><button id="tracingChooseButton" class="primary-button" type="button">Vorlagen auswählen</button></section>
+    <aside id="learningPackContext" class="geometry-panel learning-pack-context" hidden aria-label="Aktives Lernpaket"><p id="packContextName"></p><button id="packSegmentContinue" class="primary-button" type="button">Abschnitt abschließen</button></aside>
+    <section class="screen learning-pack-screen" id="learningPackScreen" data-back-target="englishScreen" hidden aria-labelledby="learningPackTitle">
+      <div class="intro portal-intro"><h1 id="learningPackTitle">Lernpakete</h1></div><button id="newLearningPackButton" class="primary-button" type="button">Neues Lernpaket erstellen</button><p id="packStatus" class="geometry-note" role="status" aria-live="polite"></p><button id="packRetryButton" class="secondary-button" type="button" hidden>Erneut speichern</button><div id="learningPackList" class="module-grid minimal-choices"></div><div id="learningPackConflicts" class="geometry-detail"></div>
+    </section>
+    <section class="screen learning-pack-screen" id="learningPackEditorScreen" data-back-target="learningPackScreen" hidden aria-labelledby="learningPackEditorTitle">
+      <div class="intro portal-intro"><h1 id="learningPackEditorTitle">Lernpaket erstellen</h1></div><form id="learningPackEditorForm" novalidate><label class="pack-name-label" for="packName">Name</label><input id="packName" type="text" maxlength="100" autocomplete="off" required><p id="packEditorCount" class="geometry-note"></p><div id="packEditorSources" class="geometry-detail"></div><p id="packEditorError" class="geometry-note" role="status" aria-live="polite"></p><p id="packEditorStatus" class="geometry-note" role="status" aria-live="polite"></p><button id="packSaveButton" class="primary-button" type="submit">Speichern</button></form>
+      <button id="packEditorRetry" class="secondary-button" type="button" hidden>Erneut speichern</button>
+    </section>
+    <section class="screen learning-pack-screen task-start-screen" id="learningPackDetailScreen" data-back-target="learningPackScreen" hidden aria-labelledby="packDetailTitle">
+      <div class="intro portal-intro"><h1 id="packDetailTitle">Lernpaket</h1></div><div class="pack-subsets" role="group" aria-label="Inhalte für diese Runde"><button id="packAllContents" class="secondary-button" type="button">Alles</button><button id="packOnlyVocabulary" class="secondary-button" type="button">Nur Vokabeln</button><button id="packOnlyGrammar" class="secondary-button" type="button">Nur Grammatik</button></div><div id="packDetailSources" class="geometry-detail"></div><p id="packSelectionCount" class="geometry-note"></p>
+      <div class="geometry-panel pack-modes"><label id="packVocabularyModeGroup" for="packVocabularyMode">Vokabelmodus<select id="packVocabularyMode"><option value="cards">Lernkarten</option><option value="write">Eintippen</option><option value="paper">Schriftlicher Test</option></select></label><label id="packGrammarModeGroup" for="packGrammarMode">Grammatikmodus<select id="packGrammarMode"><option value="recognize">Zeitform erkennen</option><option value="transform">Sätze umwandeln</option><option value="paper">Schriftlich auf Papier</option></select></label></div><p id="packDetailError" class="geometry-note" role="status" aria-live="polite"></p><p id="packDetailStatus" class="geometry-note" role="status" aria-live="polite"></p><button id="packStartButton" class="primary-button task-start" type="button">Start</button><div class="geometry-result-actions"><button id="packEditButton" class="secondary-button" type="button">Bearbeiten</button><button id="packDeleteButton" class="secondary-button" type="button">Lernpaket löschen</button></div><h2>Deine letzten Lernläufe</h2><div id="packRunHistory" class="geometry-detail"></div>
+    </section>
+    <section class="screen learning-pack-screen" id="learningPackRunScreen" data-back-target="learningPackDetailScreen" hidden aria-labelledby="packRunTitle">
+      <div class="intro portal-intro"><h1 id="packRunTitle">Lernpaket</h1></div><p id="packRunSummary" class="geometry-note"></p><div id="packRunParts" class="geometry-detail"></div><p id="packRunRestartNote" class="geometry-note"></p><p id="packRunError" class="geometry-note" role="status" aria-live="polite"></p><p id="packRunStatus" class="geometry-note" role="status" aria-live="polite"></p><button id="packRunContinueButton" class="primary-button" type="button">Fortsetzen</button><button id="packRunBackButton" class="secondary-button" type="button">Zum Lernpaket</button>
+      <button id="packRunRestartButton" class="secondary-button" type="button" hidden>Abschnitt neu starten</button>
+    </section>
+    <section class="screen local-topic-screen" id="germanFixedTopicScreen" data-back-target="germanTasksHubScreen" hidden aria-labelledby="germanFixedTopicTitle">
+      <div class="intro portal-intro"><h1 id="germanFixedTopicTitle"></h1></div>
+      <div class="german-fixed-actions subject-hub-groups"><button id="germanFixedExplanationButton" class="geometry-entry" type="button"><strong>Zu den Erklärungen</strong></button><div id="germanFixedStages" class="subject-hub-groups"></div><p id="germanFixedStatus" role="status"></p></div>
+    </section>
+    <section class="screen local-topic-screen" id="germanFixedTheoryScreen" data-back-target="germanFixedTopicScreen" hidden aria-labelledby="germanFixedTheoryTitle">
+      <div class="intro portal-intro"><h1 id="germanFixedTheoryTitle">Erklärung</h1></div>
+      <article id="germanFixedTheoryText" class="geometry-panel"></article>
+    </section>
+    <section class="screen spelling-screen german-screen" id="germanScreen" data-back-target="subjectScreen" hidden aria-labelledby="germanTitle">
+      <div class="intro portal-intro"><h1 id="germanTitle">Deutsch</h1></div>
+      <div class="resume-exercise subject-resume" id="germanResumeCard" hidden><button class="primary-button" id="germanResumeButton" type="button" aria-describedby="germanResumeDescription"><span class="resume-copy"><strong>Fortsetzen</strong><span id="germanResumeDescription"></span></span></button></div>
+      <div class="module-grid minimal-choices"><button id="germanSpellingButton" class="module-card available" type="button"><span class="module-icon" aria-hidden="true">Aa</span><strong>Rechtschreibung</strong></button><button id="germanAbcButton" class="module-card available" type="button"><span class="module-icon" aria-hidden="true">ABC</span><strong>ABC und alphabetische Reihenfolge</strong></button><button id="germanStyleButton" class="module-card available" type="button"><span class="module-icon" aria-hidden="true">Nv</span><strong>Nominalstil und Verbalstil</strong></button><button id="germanWordClassesButton" class="module-card available" type="button"><span class="module-icon" aria-hidden="true">Ab</span><strong>Wortarten erkennen</strong></button></div>
+    </section>
+    <section class="screen spelling-screen" id="spellingScreen" data-back-target="germanScreen" hidden aria-labelledby="spellingTitle">
+      <div class="intro portal-intro"><h1 id="spellingTitle">Rechtschreibung</h1></div>
+      <div class="module-grid minimal-choices"><button id="spellingCommaTheoryButton" class="module-card available" type="button"><span class="module-icon" aria-hidden="true">,</span><strong>Kommas verstehen</strong></button><button id="spellingCaseTheoryButton" class="module-card available" type="button"><span class="module-icon" aria-hidden="true">Aa</span><strong>Groß- und Kleinschreibung</strong></button><button id="spellingTasksButton" class="module-card available" type="button"><span class="module-icon" aria-hidden="true">?</span><strong>Aufgaben</strong></button></div>
+    </section>
+    <section class="screen spelling-screen" id="commaTheoryScreen" data-back-target="spellingScreen" hidden aria-labelledby="commaTheoryTitle">
+      <div class="intro portal-intro"><h1 id="commaTheoryTitle">Kommasetzung</h1></div>
+      <div id="commaTheoryBody" class="geometry-detail" data-copy-allowed></div>
+      <button id="commaTheoryTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+    </section>
+    <section class="screen spelling-screen task-start-screen" id="spellingSettingsScreen" data-back-target="spellingScreen" hidden aria-labelledby="spellingSettingsTitle">
+      <div class="intro portal-intro"><h1 id="spellingSettingsTitle">Aufgaben</h1></div>
+      <fieldset id="spellingModeChoice" class="task-mode-choice" aria-label="Aufgabenmodus" hidden>
+        <label><input id="spellingRandomMode" name="spelling-mode" type="radio" value="random" checked><span>Zufällig</span></label>
+        <label><input id="spellingFixedMode" name="spelling-mode" type="radio" value="fixed"><span>Feste Aufgaben</span></label>
+      </fieldset>
+      <div id="spellingTopicChoices" class="module-grid minimal-choices" role="group" aria-label="Rechtschreibthema"><button id="spellingCommaOption" class="module-card available" type="button"><span class="module-icon" aria-hidden="true">,</span><strong>Nur Kommas</strong></button><button id="spellingCaseOption" class="module-card available" type="button"><span class="module-icon" aria-hidden="true">Aa</span><strong>Groß- und Kleinschreibung</strong></button><button id="spellingBothOption" class="module-card available" type="button"><span class="module-icon" aria-hidden="true">+Aa</span><strong>Kommas und Groß-/Kleinschreibung</strong></button></div>
+      <div id="spellingFixedPanel" class="spelling-fixed-panel" hidden>
+        <button id="spellingFixedTheoryButton" class="secondary-button" type="button">Zu den Erklärungen</button>
+        <h2>Übungsstufen</h2>
+        <ol id="spellingFixedStages" class="spelling-stages"></ol>
+      </div>
+      <section id="spellingDifficultyGroup" class="geometry-panel" aria-labelledby="spellingDifficultyTitle" hidden><h2 id="spellingDifficultyTitle">Schwierigkeit</h2><div id="spellingDifficultyChoices" class="spelling-levels" role="group" aria-labelledby="spellingDifficultyTitle"><button class="secondary-button" type="button" data-spelling-level="easy">Leicht</button><button class="secondary-button" type="button" data-spelling-level="medium">Mittel</button><button class="secondary-button" type="button" data-spelling-level="hard">Schwer</button></div></section>
+      <p id="spellingSelectionDescription" class="geometry-note"></p><p id="spellingSessionStatus" class="geometry-note" role="status"></p><button id="spellingStartButton" class="primary-button task-start" type="button">Start</button>
+    </section>
+    <section class="screen spelling-screen" id="spellingPracticeScreen" data-back-target="spellingSettingsScreen" hidden aria-labelledby="spellingPracticeTitle">
+      <div class="intro"><h1 id="spellingPracticeTitle">Kommas setzen</h1></div>
+      <div class="geometry-exercise spelling-exercise"><p id="spellingCounter" class="geometry-note"></p><div id="spellingProgress" class="progress-track" role="progressbar" aria-label="Bearbeitete Texte" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="spellingProgressFill" class="progress-fill"></div></div>
+        <div id="spellingFixedProgress" class="spelling-segments" role="img" aria-live="polite" hidden></div>
+        <h2 id="spellingTaskTitle"></h2><p id="spellingTaskInstruction" class="geometry-note">Tippe auf die Punkte zwischen den Wörtern. Ein richtig gesetztes Komma bleibt stehen.</p><p id="spellingText" class="spelling-text" lang="de"></p>
+        <p id="spellingDecision" class="spelling-decision" role="status" aria-live="polite"></p><button id="spellingFinishButton" class="primary-button" type="button">Text auswerten</button>
+        <div id="spellingFeedback" role="status" aria-live="polite"></div><p id="spellingSolution" class="geometry-panel spelling-solution" lang="de" hidden></p><p id="spellingLiveSaveStatus" class="geometry-note spelling-save-status" role="status" aria-live="polite"></p><button id="spellingProgressRetry" class="secondary-button" type="button" hidden>Erneut speichern</button><button id="spellingNextButton" class="primary-button" type="button" hidden>Weiter</button>
+      </div>
+    </section>
+    <section class="screen spelling-screen" id="spellingResultScreen" data-back-target="spellingSettingsScreen" hidden aria-labelledby="spellingResultTitle">
+      <div class="intro portal-intro"><h1 id="spellingResultTitle">Runde geschafft</h1></div><h2 id="spellingResultSummary"></h2>
+      <div id="spellingFixedResultProgress" class="spelling-segments" role="img" hidden></div>
+      <dl class="pythagoras-stats"><div class="geometry-panel"><dt>Texte</dt><dd id="spellingResultTotal"></dd></div><div class="geometry-panel"><dt>Fehlerfrei</dt><dd id="spellingResultCorrect"></dd></div><div class="geometry-panel"><dt>Mit Fehlern</dt><dd id="spellingResultIncorrect"></dd></div><div class="geometry-panel"><dt>Trefferquote</dt><dd id="spellingResultRate"></dd></div></dl>
+      <p id="spellingResultSaveStatus" class="geometry-note spelling-save-status" role="status" aria-live="polite"></p><button id="spellingResultRetry" class="secondary-button" type="button" hidden>Erneut speichern</button>
+      <p id="spellingResultByKind" class="geometry-note"></p><div class="geometry-result-actions"><button id="spellingWrongButton" class="primary-button" type="button">Fehler wiederholen</button><button id="spellingNewButton" class="secondary-button" type="button">Neue Texte</button><button id="spellingChooseButton" class="secondary-button" type="button">Thema wählen</button></div>
+    </section>
+    <section class="screen spelling-screen" id="caseTheoryScreen" data-back-target="spellingScreen" hidden aria-labelledby="caseTheoryTitle"><div class="intro portal-intro"><h1 id="caseTheoryTitle">Groß- und Kleinschreibung</h1></div><div id="caseTheoryBody" class="geometry-detail" data-copy-allowed></div><button id="caseTheoryTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button></section>
+    <section class="screen english-screen" id="englishScreen" data-back-target="subjectScreen" hidden aria-labelledby="englishTitle">
+      <div class="intro portal-intro">
+        <h1 id="englishTitle" tabindex="-1">Englisch</h1>
+      </div>
+        <div class="resume-exercise subject-resume" id="englishResumeCard" hidden>
+          <button class="primary-button" id="englishResumeButton" type="button" aria-describedby="englishResumeDescription"><span class="resume-copy"><strong>Fortsetzen</strong><span id="englishResumeDescription"></span></span></button>
+        </div>
+      <div class="module-grid minimal-choices" role="group" aria-label="Englisch-Lernbereich auswählen">
+        <button class="module-card available" id="vocabularyButton" type="button">
+          <span class="module-icon" aria-hidden="true"><svg class="material-icon " data-symbol="menu_book" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M520-278q44-21 88.5-31.5T700-320q36 0 70.5 6t69.5 18v-396q-33-14-68.5-21t-71.5-7q-47 0-93 12t-87 36v394Zm-40 97q-14 0-26.5-3.5T430-194q-39-23-82-34.5T260-240q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q47-23 96.5-35.5T260-800q58 0 113.5 15T480-740q51-30 106.5-45T700-800q52 0 101.5 12.5T898-752q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-45 0-88 11.5T530-194q-11 6-23.5 9.5T480-181Zm80-428q0-9 6.5-18.5T581-640q29-10 58-15t61-5q20 0 39.5 2.5T778-651q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-600q-26 0-51 5t-48 13q-18 7-29.5-1T560-609Zm0 220q0-9 6.5-18.5T581-420q29-10 58-15t61-5q20 0 39.5 2.5T778-431q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-380q-26 0-51 4.5T601-363q-18 7-29.5-.5T560-389Zm0-110q0-9 6.5-18.5T581-530q29-10 58-15t61-5q20 0 39.5 2.5T778-541q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-490q-26 0-51 5t-48 13q-18 7-29.5-1T560-499Z"/></svg></span>
+          <strong>Vokabeln</strong>
+        </button>
+        <button class="module-card available" id="grammarButton" type="button">
+          <span class="module-icon" aria-hidden="true"><svg class="material-icon " data-symbol="text_fields" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M340-160q-25 0-42.5-17.5T280-220v-460H140q-25 0-42.5-17.5T80-740q0-25 17.5-42.5T140-800h400q25 0 42.5 17.5T600-740q0 25-17.5 42.5T540-680H400v460q0 25-17.5 42.5T340-160Zm360 0q-25 0-42.5-17.5T640-220v-260h-60q-25 0-42.5-17.5T520-540q0-25 17.5-42.5T580-600h240q25 0 42.5 17.5T880-540q0 25-17.5 42.5T820-480h-60v260q0 25-17.5 42.5T700-160Z"/></svg></span>
+          <strong>Grammatik</strong>
+        </button>
+        <button id="learningPacksButton" class="module-card available" type="button"><span class="module-icon" aria-hidden="true">▤</span><strong>Lernpakete</strong></button>
+      </div>
+    </section>
+
+    <section class="screen grammar-screen" id="grammarScreen" data-back-target="englishScreen" hidden aria-labelledby="grammarTitle">
+      <div class="intro portal-intro"><h1 id="grammarTitle" tabindex="-1">Grammatik</h1></div>
+      <div class="module-grid minimal-choices"><button class="module-card available" id="grammarTensesButton" type="button"><span class="module-icon" aria-hidden="true"></span><strong>Zeitformen</strong></button></div>
+    </section>
+    <section class="screen grammar-screen" id="grammarTensesScreen" data-back-target="grammarScreen" hidden aria-labelledby="grammarTensesTitle">
+      <div class="intro portal-intro"><h1 id="grammarTensesTitle" tabindex="-1">Zeitformen</h1></div>
+      <div class="module-grid minimal-choices">
+        <button class="module-card available" id="grammarLearnButton" type="button"><span class="module-icon" aria-hidden="true"></span><strong>Theorie</strong></button>
+        <button class="module-card available" id="grammarPracticeButton" type="button"><span class="module-icon" aria-hidden="true"></span><strong>Aufgaben</strong></button>
+      </div>
+      <div class="grammar-panel grammar-summary" id="grammarSummary" hidden></div>
+      <button id="grammarProgressRetry" class="secondary-button" type="button" hidden>Speicherung erneut versuchen</button>
+    </section>
+    <section class="screen grammar-screen" id="grammarLearnScreen" data-back-target="grammarTensesScreen" hidden aria-labelledby="grammarLearnTitle">
+      <div class="intro portal-intro"><h1 id="grammarLearnTitle" tabindex="-1">Theorie</h1></div>
+      <div id="grammarLessonList" class="grammar-group-list"></div>
+    </section>
+    <section class="screen grammar-screen" id="grammarLessonScreen" data-back-target="grammarLearnScreen" hidden aria-labelledby="grammarLessonTitle">
+      <div class="intro portal-intro"><h1 id="grammarLessonTitle" tabindex="-1">Zeitform</h1></div>
+      <div id="grammarLessonBody" class="grammar-lesson-body"></div><button id="grammarLessonTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+    </section>
+    <section class="screen grammar-screen grammar-selection-screen" id="grammarSelectionScreen" data-back-target="grammarTensesScreen" hidden aria-labelledby="grammarSelectionTitle">
+      <div class="intro portal-intro"><h1 id="grammarSelectionTitle" tabindex="-1">Zeitformen wählen</h1></div>
+      <div class="grammar-selection-actions"><button id="grammarSelectAllButton" class="secondary-button" type="button">Alle auswählen</button><button id="grammarClearSelectionButton" class="secondary-button" type="button">Auswahl zurücksetzen</button></div>
+      <div id="grammarTenseSelection" class="grammar-group-list"></div>
+      <div class="grammar-start-row"><button id="grammarStartButton" class="primary-button task-start" type="button" disabled>Starten</button></div>
+    </section>
+    <section class="screen grammar-screen" id="grammarModesScreen" data-back-target="grammarSelectionScreen" hidden aria-labelledby="grammarModesTitle">
+      <div class="intro portal-intro"><h1 id="grammarModesTitle" tabindex="-1">Übungsmodus</h1></div>
+      <div id="grammarModeChoices" class="module-grid minimal-choices">
+        <button class="module-card available" id="grammarRecognizeButton" type="button"><span class="module-icon" aria-hidden="true"></span><strong>Zeitform erkennen</strong></button>
+        <button class="module-card available" id="grammarTransformButton" type="button"><span class="module-icon" aria-hidden="true"></span><strong>Sätze umwandeln</strong></button>
+        <button class="module-card available" id="grammarPaperButton" type="button"><span class="module-icon" aria-hidden="true"></span><strong>Auf Papier üben</strong></button>
+      </div>
+    </section>
+
+    <section class="screen grammar-screen" id="grammarExerciseScreen" data-back-target="grammarModesScreen" hidden aria-labelledby="grammarExerciseTitle">
+      <div class="intro"><h1 id="grammarExerciseTitle" tabindex="-1">Zeitform erkennen</h1></div>
+      <p id="grammarCounter" class="grammar-note"></p>
+      <div id="grammarProgress" class="geometry-progress" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="grammarProgressFill"></span></div>
+      <div id="grammarExercise" class="grammar-exercise">
+        <p id="grammarTaskInstruction"></p><p id="grammarSentence" class="grammar-sentence" tabindex="-1" data-copy-allowed></p>
+        <div id="grammarChoices" class="grammar-choices" role="group" aria-labelledby="grammarSentence"></div>
+        <form id="grammarAnswerForm" hidden><label for="grammarAnswer" id="grammarAnswerLabel">Dein Satz</label><textarea id="grammarAnswer" rows="2" maxlength="2000" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></textarea><button id="grammarCheckButton" class="primary-button" type="submit">Antwort prüfen</button></form>
+        <div id="grammarFeedback" role="status" aria-live="polite"></div>
+        <p id="grammarClue" class="grammar-note" hidden></p>
+        <button id="grammarNextButton" class="primary-button" type="button" hidden>Weiter</button>
+      </div>
+    </section>
+    <section class="screen grammar-screen" id="grammarPaperScreen" data-back-target="grammarModesScreen" hidden aria-labelledby="grammarPaperTitle">
+      <div class="intro"><h1 id="grammarPaperTitle" tabindex="-1">Auf Papier üben</h1></div>
+      <p id="grammarPaperDescription" class="grammar-note">Schreibe die Antworten mit ihrer Aufgabennummer auf dein Blatt. Danach kontrollierst du selbst.</p>
+      <div id="grammarPaperWork" class="grammar-panel grammar-paper-work"><p id="grammarPaperCounter"></p><p id="grammarPaperPrompt"></p><p id="grammarPaperSentence" class="grammar-sentence" tabindex="-1" data-copy-allowed></p><button class="secondary-button" id="grammarPrintButton" type="button">Arbeitsblatt drucken / als PDF speichern</button><div class="grammar-paper-actions"><button id="grammarPaperPreviousButton" class="secondary-button" type="button" disabled hidden>Vorherige Aufgabe</button><button id="grammarPaperNextButton" class="primary-button" type="button">Nächste Aufgabe</button></div></div>
+      <div id="grammarPaperReview" class="grammar-paper-review" hidden>
+        <div class="grammar-paper-solution" data-copy-allowed><h2 id="grammarPaperReviewTitle" tabindex="-1">Selbstkontrolle</h2><p id="grammarPaperSelfNumber"></p><p id="grammarPaperSelfPrompt" class="grammar-note"></p><p id="grammarPaperSelfSentence"></p><p id="grammarPaperSelfSolution" class="grammar-sentence" tabindex="-1"></p><p id="grammarPaperStatus" class="grammar-note" role="status" aria-live="polite" tabindex="-1"></p></div>
+        <div class="grammar-paper-self-actions"><button id="grammarPaperSelfWrongButton" class="secondary-button" type="button" aria-pressed="false">Falsch</button><button id="grammarPaperSelfRightButton" class="primary-button" type="button" aria-pressed="false">Richtig</button></div>
+      </div>
+      <div hidden inert aria-hidden="true"><input id="grammarPaperCamera" type="file" disabled hidden><input id="grammarPaperUpload" type="file" disabled hidden><div id="grammarPaperPhotos" hidden></div><button id="grammarPaperOCRButton" type="button" disabled hidden></button><button id="grammarPaperCancelButton" type="button" disabled hidden></button><p id="grammarPaperIssues" hidden></p><div id="grammarPaperAnswers" hidden></div><button id="grammarPaperGradeButton" type="button" disabled hidden></button><button id="grammarPaperBackButton" type="button" disabled hidden></button></div>
+    </section>
+    <section class="screen grammar-screen" id="grammarResultScreen" data-back-target="grammarModesScreen" hidden aria-labelledby="grammarResultTitle">
+      <div class="intro portal-intro"><h1 id="grammarResultTitle" tabindex="-1">Dein Ergebnis</h1></div>
+      <div class="grammar-panel"><p id="grammarResultSummary" class="grammar-sentence"></p><p id="grammarResultNote"></p></div>
+      <div class="grammar-result-actions"><button id="grammarWrongButton" class="primary-button" type="button">Fehler wiederholen</button><button id="grammarAgainButton" class="secondary-button" type="button">Alle Aufgaben wiederholen</button><button id="grammarNewButton" class="secondary-button" type="button">Neue Aufgaben</button><button id="grammarChooseButton" class="secondary-button" type="button">Modus wählen</button></div>
+      <details class="grammar-panel grammar-result-detail"><summary>Antworten und Lösungen ansehen</summary><div id="grammarResultDetails" class="grammar-lesson-body" data-copy-allowed></div></details>
+    </section>
+
+    <section class="screen math-screen" id="mathScreen" data-back-target="subjectScreen" hidden aria-labelledby="mathTitle">
+      <div class="intro portal-intro">
+        <h1 id="mathTitle" tabindex="-1">Mathematik</h1>
+      </div>
+        <div class="resume-exercise subject-resume" id="mathResumeCard" hidden>
+          <button class="primary-button" id="mathResumeButton" type="button" aria-describedby="mathResumeDescription"><span class="resume-copy"><strong>Fortsetzen</strong><span id="mathResumeDescription"></span></span></button>
+        </div>
+      <div class="module-grid math-module-grid minimal-choices">
+        <button class="module-card available" id="mathTheoryButton" type="button"><span class="module-icon" aria-hidden="true"></span><strong>Theorie</strong></button>
+        <button class="module-card available" id="mathTasksButton" type="button">
+          <span class="module-icon" aria-hidden="true"><svg class="material-icon " data-symbol="calculate" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M320-320v50q0 13 8.5 21.5T350-240q13 0 21.5-8.5T380-270v-50h50q13 0 21.5-8.5T460-350q0-13-8.5-21.5T430-380h-50v-50q0-13-8.5-21.5T350-460q-13 0-21.5 8.5T320-430v50h-50q-13 0-21.5 8.5T240-350q0 13 8.5 21.5T270-320h50Zm230 50h140q13 0 21.5-8.5T720-300q0-13-8.5-21.5T690-330H550q-13 0-21.5 8.5T520-300q0 13 8.5 21.5T550-270Zm0-100h140q13 0 21.5-8.5T720-400q0-13-8.5-21.5T690-430H550q-13 0-21.5 8.5T520-400q0 13 8.5 21.5T550-370Zm70-208 35 35q9 9 21 9t21-9q8-8 8.5-20.5T698-585l-36-37 35-35q9-9 9-21t-9-21q-9-9-21-9t-21 9l-35 35-35-35q-9-9-21-9t-21 9q-9 9-9 21t9 21l35 35-36 37q-8 9-8 21t9 21q9 9 21 9t21-9l35-35Zm-340-14h140q13 0 21.5-8.5T450-622q0-13-8.5-21.5T420-652H280q-13 0-21.5 8.5T250-622q0 13 8.5 21.5T280-592Zm-80 472q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Z"/></svg></span>
+          <strong>Aufgaben</strong>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen math-screen math-hub-screen" id="mathTasksScreen" data-back-target="mathScreen" hidden aria-labelledby="mathTasksTitle">
+      <div class="intro portal-intro"><h1 id="mathTasksTitle" tabindex="-1">Aufgaben</h1></div>
+      <form id="mathTaskSearchForm" class="home-search-field math-hub-search" role="search"><span class="math-search-icon" aria-hidden="true"></span><label class="visually-hidden" for="mathTaskSearchInput">Aufgaben suchen</label><input id="mathTaskSearchInput" type="search" placeholder="Aufgaben suchen …" maxlength="128" autocomplete="off" enterkeyhint="search" aria-controls="mathTaskSearchResults"><button id="mathTaskSearchClear" class="home-search-clear" type="button" aria-label="Suche löschen" hidden>×</button></form><div id="mathTaskSearchResults" class="math-hub-results" hidden></div>
+      <div id="mathTaskCards" class="module-grid minimal-choices">
+        <button class="module-card available" id="mentalArithmeticButton" type="button"><span class="module-icon" aria-hidden="true"></span><strong>Kopfrechnen</strong></button>
+        <button class="module-card available" id="geometryPlanesTasksButton" type="button"><span class="module-icon" aria-hidden="true">▱</span><strong>Flächen</strong></button>
+        <button class="module-card available" id="geometrySolidsTasksButton" type="button"><span class="module-icon" aria-hidden="true">△</span><strong>Körper</strong></button>
+        <button class="module-card available" id="pythagorasTasksButton" type="button"><span class="module-icon" aria-hidden="true">a²</span><strong>Satz des Pythagoras</strong></button>
+        <button class="module-card available" id="primeTasksButton" type="button"><span class="module-icon" aria-hidden="true">7</span><strong>Primzahlen</strong></button>
+        <button class="module-card available" id="factorTasksButton" type="button"><span class="module-icon" aria-hidden="true">×</span><strong>Primfaktorzerlegung</strong></button>
+      </div>
+    </section>
+
+    <section class="screen theory-screen" id="theoryScreen" data-back-target="mathScreen" hidden aria-labelledby="theoryTitle">
+        <div class="intro portal-intro"><h1 id="theoryTitle">Theorie</h1></div>
+        <form id="mathTheorySearchForm" class="home-search-field math-hub-search" role="search"><span class="math-search-icon" aria-hidden="true"></span><label class="visually-hidden" for="mathTheorySearchInput">Thema suchen</label><input id="mathTheorySearchInput" type="search" placeholder="Thema suchen …" maxlength="128" autocomplete="off" enterkeyhint="search" aria-controls="mathTheorySearchResults"><button id="mathTheorySearchClear" class="home-search-clear" type="button" aria-label="Suche löschen" hidden>×</button></form><div id="mathTheorySearchResults" class="math-hub-results" hidden></div>
+        <div class="geometry-entry-grid" id="mathTheoryCards">
+          <button id="theoryPlanesButton" class="geometry-entry" type="button"><span class="geometry-step" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="7" y="12" width="34" height="24" rx="5"/></svg></span><strong>Flächen</strong></button>
+          <button id="theorySolidsButton" class="geometry-entry" type="button"><span class="geometry-step" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M24 5 5 35 34 42 43 29 24 5 34 42M5 35l38-6"/></svg></span><strong>Körper</strong></button>
+          <button id="fractionTheoryButton" class="geometry-entry" type="button"><span class="geometry-step" aria-hidden="true">½</span><strong>Brüche rechnen</strong></button>
+          <button id="klapustriTheoryButton" class="geometry-entry" type="button"><span class="geometry-step" aria-hidden="true">( )</span><strong>KlaPuStri</strong></button>
+          <button id="signTheoryButton" class="geometry-entry" type="button"><span class="geometry-step" aria-hidden="true">±</span><strong>Vorzeichenregeln</strong></button>
+          <button id="termTheoryButton" class="geometry-entry" type="button"><span class="geometry-step" aria-hidden="true">x²</span><strong>Terme</strong></button>
+          <button id="pythagorasTheoryButton" class="geometry-entry" type="button"><span class="geometry-step" aria-hidden="true">a²</span><strong>Satz des Pythagoras</strong></button>
+          <button id="primeTheoryButton" class="geometry-entry" type="button"><span class="geometry-step" aria-hidden="true">7</span><strong>Primzahlen</strong></button>
+          <button id="factorTheoryButton" class="geometry-entry" type="button"><span class="geometry-step" aria-hidden="true">×</span><strong>Primfaktorzerlegung</strong></button>
+        </div>
+      </section>
+      <section class="screen theory-screen" id="fractionTheoryScreen" data-back-target="theoryScreen" hidden aria-labelledby="fractionTheoryTitle">
+        <div class="intro portal-intro"><h1 id="fractionTheoryTitle">Brüche rechnen</h1></div>
+        <div id="fractionTheoryBody" class="geometry-detail math-theory-detail" data-copy-allowed></div>
+        <button id="fractionTheoryTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+      </section>
+      <section class="screen theory-screen" id="klapustriTheoryScreen" data-back-target="theoryScreen" hidden aria-labelledby="klapustriTheoryTitle">
+        <div class="intro portal-intro"><h1 id="klapustriTheoryTitle">KlaPuStri</h1></div>
+        <div id="klapustriTheoryBody" class="geometry-detail math-theory-detail" data-copy-allowed></div>
+        <button id="klapustriTheoryTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+      </section>
+      <section class="screen theory-screen" id="signTheoryScreen" data-back-target="theoryScreen" hidden aria-labelledby="signTheoryTitle">
+        <div class="intro portal-intro"><h1 id="signTheoryTitle">Vorzeichenregeln</h1></div>
+        <div id="signTheoryBody" class="geometry-detail math-theory-detail" data-copy-allowed></div>
+        <button id="signTheoryTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+      </section>
+      <section class="screen theory-screen" id="termTheoryScreen" data-back-target="theoryScreen" hidden aria-labelledby="termTheoryTitle">
+        <div class="intro portal-intro"><h1 id="termTheoryTitle">Terme</h1></div>
+        <div id="termTheoryBody" class="geometry-detail math-theory-detail" data-copy-allowed></div>
+        <p class="geometry-note">Im Kopfrechnen kannst du bei Bedarf „Rechnen mit Buchstaben“ aktivieren.</p>
+        <button id="termTheoryTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+      </section>
+      <section class="screen theory-screen" id="theoryTopicScreen" data-back-target="theoryScreen" hidden aria-labelledby="theoryTopicTitle">
+        <div class="intro portal-intro"><h1 id="theoryTopicTitle">Flächen</h1></div>
+      <div class="geometry-entry-grid">
+        <button id="theoryExplainButton" class="geometry-entry" type="button"><span class="geometry-step" aria-hidden="true">Aa</span><strong>Erklärung</strong></button>
+        <button id="theoryLearnButton" class="geometry-entry" type="button"><span class="geometry-step" aria-hidden="true">✓</span><strong>Aufgaben</strong></button>
+      </div>
+    </section>
+      <section class="screen theory-screen" id="theoryExplainScreen" data-back-target="theoryTopicScreen" hidden aria-labelledby="theoryExplainTitle">
+      <div class="intro"><h1 id="theoryExplainTitle">Erklärung</h1><p>Wähle eine Form oder ein Thema.</p></div><div id="theoryCatalog" class="geometry-catalog"></div>
+      <button id="theoryExplainTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+    </section>
+    <section class="screen theory-screen" id="theoryDetailScreen" data-back-target="theoryExplainScreen" hidden aria-labelledby="theoryDetailTitle">
+      <div class="intro"><h1 id="theoryDetailTitle">Form</h1></div><div id="theoryDetailBody" class="geometry-detail"></div>
+      <button id="theoryDetailTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+    </section>
+    <section class="screen theory-screen" id="theoryLabelsScreen" data-back-target="theoryExplainScreen" hidden aria-labelledby="theoryLabelsTitle">
+      <div class="intro"><h1 id="theoryLabelsTitle">Figuren beschriften</h1></div><div id="theoryLabelsBody" class="geometry-detail"></div>
+      <button id="theoryLabelsTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+    </section>
+      <section class="screen theory-screen" id="theoryModesScreen" data-back-target="theoryTopicScreen" hidden aria-labelledby="theoryModesTitle">
+      <div class="intro"><h1 id="theoryModesTitle">Aufgaben</h1></div>
+      <div class="geometry-mode-grid">
+        <button id="theoryNamesButton" class="geometry-entry" type="button"><strong>Formen erkennen</strong></button>
+        <button id="theoryPartsButton" class="geometry-entry" type="button"><strong>Beschriftung erkennen</strong></button>
+        <button id="theoryFormulasButton" class="geometry-entry" type="button"><strong>Formeln zuordnen</strong></button>
+      </div><p class="geometry-note">Diese Runde bleibt in diesem Tab. Deine Vokabelübung wird dadurch nicht verändert.</p>
+    </section>
+    <section class="screen theory-screen" id="theoryQuizScreen" data-back-target="theoryModesScreen" hidden aria-labelledby="theoryQuizTitle">
+      <div class="intro"><h1 id="theoryQuizTitle">Formen erkennen</h1></div>
+      <div id="theoryExercise" class="geometry-exercise">
+        <p id="theoryCounter" class="geometry-note"></p><div id="theoryProgress" class="progress-track" role="progressbar" aria-label="Bearbeitete Aufgaben" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="theoryProgressFill" class="progress-fill"></div></div>
+        <h2 id="theoryQuestion" tabindex="-1"></h2><div id="theoryFigure" class="geometry-quiz-figure" data-copy-allowed></div><div id="theoryChoices" class="geometry-choices" role="group" aria-labelledby="theoryQuestion"></div>
+        <p id="theoryFeedback" role="status" aria-live="polite"></p><button id="theoryNextButton" type="button" class="primary-button" hidden>Weiter</button>
+      </div>
+    </section>
+    <section class="screen theory-screen" id="theoryResultScreen" data-back-target="theoryModesScreen" hidden aria-labelledby="theoryResultTitle">
+      <div class="intro"><h1 id="theoryResultTitle">Runde geschafft</h1></div><div class="geometry-panel"><h2 id="theoryResultSummary"></h2><p id="theoryResultNote"></p></div>
+      <div class="geometry-result-actions"><button id="theoryWrongButton" type="button" class="primary-button">Fehler wiederholen</button><button id="theoryAgainButton" type="button" class="secondary-button">Dieselben Aufgaben</button><button id="theoryChooseButton" type="button" class="secondary-button">Anderen Modus wählen</button></div>
+    </section>
+
+    <section class="screen theory-screen prime-screen" id="primeScreen" data-back-target="theoryScreen" hidden aria-labelledby="primeTitle">
+      <div class="intro portal-intro"><h1 id="primeTitle">Primzahlen</h1></div>
+      <div class="prime-tabs" role="group" aria-label="Primzahlen lernen oder Aufgaben lösen"><button id="primeLearnTab" class="secondary-button" type="button" aria-pressed="true">Lernen</button><button id="primeTasksTab" class="secondary-button" type="button" aria-pressed="false">Aufgaben</button></div>
+      <div id="primeDefinition" class="geometry-note"><p>Primzahlen sind natürliche Zahlen größer als 1 mit genau zwei positiven Teilern: 1 und der Zahl selbst.</p><p>1 ist keine Primzahl. 2 ist die einzige gerade Primzahl.</p></div>
+      <p id="primeTaskInstruction" class="geometry-note" hidden>Wähle alle Primzahlen von 1 bis 100 aus.</p>
+      <p id="primeStatus" class="geometry-note" role="status" aria-live="polite"></p>
+      <div id="primeGrid" class="prime-grid" role="grid" aria-label="Zahlentabelle von 1 bis 100" aria-rowcount="10" aria-colcount="10"></div>
+      <button id="primeCheckButton" class="primary-button" type="button" hidden>Überprüfen</button>
+      <section id="primeResult" class="prime-result geometry-panel" tabindex="-1" role="status" aria-live="polite" hidden aria-label="Dein Ergebnis">
+        <p class="prime-legend"><span>✓ Richtig</span><span>× Falsch</span><span>! Vergessen</span></p>
+        <dl><div><dt>Primzahlen gefunden</dt><dd id="primeFound"></dd></div><div><dt>Falsch ausgewählte Zahlen</dt><dd id="primeIncorrect"></dd></div><div><dt>Vergessene Primzahlen</dt><dd id="primeMissed"></dd></div></dl>
+      </section>
+      <button id="primeRetryButton" class="primary-button" type="button" hidden>Erneut versuchen</button>
+      <button id="primeLearnTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+    </section>
+    <section class="screen theory-screen pythagoras-screen" id="pythagorasScreen" data-back-target="theoryScreen" hidden aria-labelledby="pythagorasTitle">
+      <div class="intro portal-intro"><h1 id="pythagorasTitle">Satz des Pythagoras</h1></div>
+      <div class="geometry-entry-grid"><button id="pythagorasUnderstandButton" class="geometry-entry" type="button"><span class="geometry-step" aria-hidden="true">a²</span><strong>Verstehen</strong></button><button id="pythagorasTopicTasksButton" class="geometry-entry" type="button"><span class="geometry-step" aria-hidden="true">?</span><strong>Aufgaben</strong></button></div>
+    </section>
+    <section class="screen theory-screen pythagoras-screen" id="pythagorasTheoryScreen" data-back-target="pythagorasScreen" hidden aria-labelledby="pythagorasTheoryTitle">
+      <div class="intro portal-intro"><h1 id="pythagorasTheoryTitle">Pythagoras verstehen</h1></div>
+      <div id="pythagorasTheoryFigure" class="pythagoras-theory-figure"></div><p class="geometry-note">a und b: Katheten · c: Hypotenuse · rechter Winkel: 90°</p>
+      <div id="pythagorasTheoryBody" class="geometry-detail math-theory-detail" data-copy-allowed></div>
+      <button id="pythagorasTheoryTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+    </section>
+    <section class="screen theory-screen pythagoras-screen" id="pythagorasSettingsScreen" data-back-target="mathTasksScreen" hidden aria-labelledby="pythagorasSettingsTitle">
+      <div class="intro portal-intro"><h1 id="pythagorasSettingsTitle">Schwierigkeit</h1></div>
+      <div class="module-grid minimal-choices pythagoras-levels" id="pythagorasDifficultyChoices"><button class="module-card available" type="button" data-pythagoras-difficulty="easy"><span class="module-icon" aria-hidden="true">1</span><strong>Leicht</strong></button><button class="module-card available" type="button" data-pythagoras-difficulty="hard"><span class="module-icon" aria-hidden="true">2</span><strong>Schwer</strong></button><button class="module-card available" type="button" data-pythagoras-difficulty="expert"><span class="module-icon" aria-hidden="true">3</span><strong>Sehr schwer</strong></button></div>
+      <p class="geometry-note">Deine Runde bleibt in diesem Tab. Runde Längen auf zwei Nachkommastellen.</p><p id="pythagorasSessionStatus" class="geometry-note" role="status" aria-live="polite"></p>
+    </section>
+    <section class="screen theory-screen pythagoras-screen" id="pythagorasPracticeScreen" data-back-target="pythagorasSettingsScreen" hidden aria-labelledby="pythagorasQuizTitle">
+      <div class="intro"><h1 id="pythagorasQuizTitle">Pythagoras</h1></div>
+      <div class="geometry-exercise" id="pythagorasExercise">
+        <p id="pythagorasCounter" class="geometry-note"></p>
+        <div id="pythagorasProgress" class="progress-track" role="progressbar" aria-label="Bearbeitete Aufgaben" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="pythagorasProgressFill" class="progress-fill"></div></div>
+        <h2 id="pythagorasQuestion" tabindex="-1"></h2><div id="pythagorasFigure" data-copy-allowed></div>
+        <form id="pythagorasAnswerForm" autocomplete="off"><label class="visually-hidden" for="pythagorasAnswer">Deine Antwort in Zentimetern</label><div class="pythagoras-answer-field"><input id="pythagorasAnswer" type="text" inputmode="decimal" enterkeyhint="done" maxlength="64" autocomplete="off" aria-describedby="pythagorasAnswerHelp"><span>cm</span></div><p id="pythagorasAnswerHelp" class="geometry-note">Runde auf zwei Nachkommastellen.</p><button id="pythagorasCheckButton" class="primary-button" type="submit">Antwort prüfen</button></form>
+        <div id="pythagorasChoices" class="geometry-choices" role="group" aria-labelledby="pythagorasQuestion"></div>
+        <div id="pythagorasFeedback" role="status" aria-live="polite"></div><button id="pythagorasNextButton" class="primary-button" type="button" hidden>Weiter</button>
+      </div>
+    </section>
+    <section class="screen theory-screen pythagoras-screen" id="pythagorasResultScreen" data-back-target="pythagorasSettingsScreen" hidden aria-labelledby="pythagorasResultTitle">
+      <div class="intro portal-intro"><h1 id="pythagorasResultTitle">Runde geschafft</h1></div><h2 id="pythagorasResultSummary"></h2>
+      <dl class="pythagoras-stats"><div class="geometry-panel"><dt>Aufgaben</dt><dd id="pythagorasResultTotal"></dd></div><div class="geometry-panel"><dt>Richtig</dt><dd id="pythagorasResultCorrect"></dd></div><div class="geometry-panel"><dt>Falsch</dt><dd id="pythagorasResultIncorrect"></dd></div><div class="geometry-panel"><dt>Trefferquote</dt><dd id="pythagorasResultRate"></dd></div></dl>
+      <div class="geometry-result-actions"><button id="pythagorasWrongButton" class="primary-button" type="button">Fehler wiederholen</button><button id="pythagorasAgainButton" class="secondary-button" type="button">Dieselben Aufgaben</button><button id="pythagorasChooseButton" class="secondary-button" type="button">Schwierigkeit wählen</button></div>
+    </section>
+
+    <section class="screen theory-screen factor-screen" id="factorScreen" data-back-target="theoryScreen" hidden aria-labelledby="factorTitle">
+      <div class="intro portal-intro"><h1 id="factorTitle">Primfaktorzerlegung</h1></div>
+      <div class="geometry-entry-grid"><button id="factorUnderstandButton" class="geometry-entry" type="button"><span class="geometry-step" aria-hidden="true">×</span><span><strong>Verstehen</strong><small>Lerne Schritt für Schritt, wie du Zahlen in Primfaktoren zerlegst.</small></span></button><button id="factorTopicTasksButton" class="geometry-entry" type="button"><span class="geometry-step" aria-hidden="true">?</span><span><strong>Aufgaben</strong><small>Zerlege Zahlen selbst und überprüfe dein Wissen.</small></span></button></div>
+    </section>
+    <section class="screen theory-screen factor-screen" id="factorTheoryScreen" data-back-target="factorScreen" hidden aria-labelledby="factorTheoryTitle">
+      <div class="intro portal-intro"><h1 id="factorTheoryTitle">Primfaktoren verstehen</h1></div>
+      <div id="factorTheoryBody" class="geometry-detail math-theory-detail" data-copy-allowed></div>
+      <div id="factorExampleTables" class="factor-example-tables" data-copy-allowed></div>
+      <section class="geometry-panel factor-walk"><h2>60 Schritt für Schritt</h2><p id="factorWalkCount" role="status" aria-live="polite"></p><div id="factorWalkTable"></div><div class="factor-small-actions"><button id="factorWalkBack" class="secondary-button" type="button">Zurück</button><button id="factorWalkNext" class="secondary-button" type="button">Weiter</button></div><div id="factorWalkResult" class="math-theory-result"></div></section>
+      <button id="factorPrimesButton" class="secondary-button" type="button">Primzahlen bis 100 ansehen</button>
+      <button id="factorTheoryTasksButton" class="primary-button math-theory-tasks" type="button">Zu den Aufgaben</button>
+    </section>
+    <section class="screen theory-screen factor-screen" id="factorSettingsScreen" data-back-target="mathTasksScreen" hidden aria-labelledby="factorSettingsTitle">
+      <div class="intro portal-intro"><h1 id="factorSettingsTitle">Schwierigkeit</h1></div>
+      <div id="factorDifficultyChoices" class="module-grid minimal-choices"><button class="module-card available" type="button" data-factor-difficulty="easy"><span class="module-icon" aria-hidden="true">1</span><strong>Leicht</strong><small>Zahlen bis 50</small></button><button class="module-card available" type="button" data-factor-difficulty="hard"><span class="module-icon" aria-hidden="true">2</span><strong>Schwer</strong><small>Zahlen bis 200</small></button><button class="module-card available" type="button" data-factor-difficulty="expert"><span class="module-icon" aria-hidden="true">3</span><strong>Sehr schwer</strong><small>Zahlen bis 1000</small></button></div>
+      <p id="factorSessionStatus" class="geometry-note" role="status" aria-live="polite"></p>
+    </section>
+    <section class="screen theory-screen factor-screen" id="factorPracticeScreen" data-back-target="factorSettingsScreen" hidden aria-labelledby="factorPracticeTitle">
+      <div class="intro"><h1 id="factorPracticeTitle">Primfaktoren</h1></div>
+      <div class="geometry-exercise factor-exercise"><p id="factorCounter" class="geometry-note"></p><div id="factorProgress" class="progress-track" role="progressbar" aria-label="Bearbeitete Aufgaben" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="factorProgressFill" class="progress-fill"></div></div>
+        <h2 id="factorQuestion"></h2><p class="geometry-note">Trage rechts Primteiler ein. Links entstehen die Divisionsergebnisse. Du kannst jeden Schritt bis zur Bewertung korrigieren.</p>
+        <form id="factorAnswerForm" autocomplete="off"><div class="factor-table-head" aria-hidden="true"><span>Zahl</span><span>Primteiler</span></div><div id="factorInputs"></div><p class="geometry-note">Verbleibend: <strong id="factorRemainder"></strong></p><p id="factorStepStatus" class="geometry-note" role="status" aria-live="polite"></p><button id="factorCheckButton" class="primary-button" type="submit">Überprüfen</button></form>
+        <div class="factor-small-actions"><button id="factorHintButton" class="secondary-button" type="button">Tipp</button><button id="factorExplainButton" class="secondary-button" type="button">Erklärung</button></div><p id="factorHint" class="geometry-note" role="status" aria-live="polite"></p>
+        <div id="factorFeedback" role="status" aria-live="polite"></div><div id="factorSolution" class="factor-solution" data-copy-allowed></div><button id="factorNextButton" class="primary-button" type="button" hidden>Weiter</button>
+      </div>
+    </section>
+    <section class="screen theory-screen factor-screen" id="factorResultScreen" data-back-target="factorSettingsScreen" hidden aria-labelledby="factorResultTitle">
+      <div class="intro portal-intro"><h1 id="factorResultTitle">Runde geschafft</h1></div><h2 id="factorResultSummary"></h2>
+      <dl class="pythagoras-stats"><div class="geometry-panel"><dt>Aufgaben</dt><dd id="factorResultTotal"></dd></div><div class="geometry-panel"><dt>Richtig</dt><dd id="factorResultCorrect"></dd></div><div class="geometry-panel"><dt>Falsch</dt><dd id="factorResultIncorrect"></dd></div><div class="geometry-panel"><dt>Trefferquote</dt><dd id="factorResultRate"></dd></div></dl>
+      <div class="geometry-result-actions"><button id="factorWrongButton" class="primary-button" type="button">Fehler wiederholen</button><button id="factorAgainButton" class="secondary-button" type="button">Dieselben Aufgaben</button><button id="factorChooseButton" class="secondary-button" type="button">Schwierigkeit wählen</button></div>
+    </section>
+    <section class="screen math-screen" id="mathModeScreen" data-back-target="mathTasksScreen" hidden aria-labelledby="mathModeTitle">
+      <div class="intro">
+        <h1 id="mathModeTitle" tabindex="-1">Kopfrechnen</h1>
+      </div>
+      <div class="module-grid math-mode-grid minimal-choices" id="mathModeChoices" role="group" aria-label="Rechenmodus auswählen">
+        <button class="module-card" data-math-mode="integer" type="button">
+          <span class="module-icon" aria-hidden="true">123</span><strong>Normale Zahlen</strong>
+        </button>
+        <button class="module-card" data-math-mode="fraction" type="button">
+          <span class="module-icon" aria-hidden="true">½</span><strong>Brüche</strong>
+        </button>
+        <button class="module-card" data-math-mode="klapustri" type="button">
+          <span class="module-icon" aria-hidden="true">( )</span><strong>KlaPuStri</strong>
+        </button>
+        <button class="module-card" data-math-mode="terms" type="button">
+          <span class="module-icon" aria-hidden="true">x</span><strong>Terme</strong>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen math-screen" id="mathSettingsScreen" data-back-target="mathModeScreen" hidden aria-labelledby="mathSettingsTitle">
+      <div class="intro">
+        <div class="eyebrow"><span id="mathSettingsMode">Normale Zahlen</span></div>
+        <h1 id="mathSettingsTitle" tabindex="-1">Einstellungen</h1>
+      </div>
+      <button class="small-action" id="mathHelpButton" type="button">Eingabehilfe</button>
+      <form id="mathSettingsForm" class="math-settings-form">
+        <div class="math-settings-panel">
+          <fieldset class="math-sign-options">
+            <legend class="visually-hidden">Zahlenvorzeichen</legend>
+            <label class="math-toggle math-sign-option" for="mathPositive">
+              <span><strong>Pluszahlen</strong></span>
+              <span class="math-option-control"><input id="mathPositive" type="checkbox" name="mathPositive" value="positive" checked aria-describedby="mathSignsError"><svg class="material-icon math-check-icon" data-symbol="check" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z"/></svg></span>
+            </label>
+            <label class="math-toggle math-sign-option" for="mathNegative">
+              <span><strong>Mit negativen Zahlen</strong></span>
+              <span class="math-option-control"><input id="mathNegative" type="checkbox" name="mathNegative" value="negative" aria-describedby="mathSignsError"><svg class="material-icon math-check-icon" data-symbol="check" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z"/></svg></span>
+            </label>
+          </fieldset>
+          <p id="mathSignsError" class="math-feedback is-invalid" role="alert" hidden>Mindestens ein Vorzeichen auswählen.</p>
+          <label class="math-toggle settings-switch-option" for="mathLetters">
+            <span><strong>Mit Buchstaben rechnen</strong></span>
+            <span class="settings-switch-control"><input id="mathLetters" type="checkbox" role="switch"><span class="settings-switch-track" aria-hidden="true"></span></span>
+          </label>
+        </div>
+        <fieldset class="math-number-options" id="mathNumericOptions" hidden>
+          <legend>Zahlenarten</legend>
+          <div class="math-radio-grid">
+            <label class="practice-option"><input type="radio" name="mathNumeric" value="integer" checked><span>Nur normale Zahlen</span></label>
+            <label class="practice-option"><input type="radio" name="mathNumeric" value="fraction"><span>Nur Brüche</span></label>
+            <label class="practice-option"><input type="radio" name="mathNumeric" value="mixed"><span>Beides</span></label>
+          </div>
+        </fieldset>
+        <button class="primary-button math-continue" id="mathContinueButton" type="submit">Schwierigkeit auswählen <svg class="material-icon " data-symbol="arrow_forward" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H200q-17 0-28.5-11.5T160-480q0-17 11.5-28.5T200-520h447L451-716q-12-12-11.5-28t12.5-28q12-11 28-11.5t28 11.5l264 264q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L508-188q-11 11-27.5 11T452-188q-12-12-12-28.5t12-28.5l195-195Z"/></svg></button>
+      </form>
+    </section>
+
+    <section class="screen math-screen" id="mathDifficultyScreen" data-back-target="mathSettingsScreen" hidden aria-labelledby="mathDifficultyTitle">
+      <div class="intro">
+        <h1 id="mathDifficultyTitle" tabindex="-1">Schwierigkeit</h1>
+        <p id="mathDifficultySummary" hidden></p>
+      </div>
+      <div class="module-grid math-mode-grid minimal-choices" id="mathDifficultyChoices" role="group" aria-label="Schwierigkeitsgrad und Übung starten">
+        <button class="module-card" data-math-difficulty="easy" type="button">
+          <span class="module-icon" aria-hidden="true">1</span><strong>Leicht</strong>
+        </button>
+        <button class="module-card" data-math-difficulty="hard" type="button">
+          <span class="module-icon" aria-hidden="true">2</span><strong>Schwer</strong>
+        </button>
+        <button class="module-card" data-math-difficulty="expert" type="button">
+          <span class="module-icon" aria-hidden="true">3</span><strong>Sehr schwer</strong>
+        </button>
+      </div>
+    </section>
+
+    <section class="screen math-practice-screen" id="mathPracticeScreen" data-back-target="mathDifficultyScreen" hidden aria-labelledby="mathPracticeTitle">
+      <div class="math-practice-heading">
+        <div class="visually-hidden"><div id="mathPracticeCaption"></div><h1 id="mathPracticeTitle" tabindex="-1">Rechenaufgabe</h1></div>
+        <button class="small-action" id="mathEndButton" type="button">Auswerten</button>
+      </div>
+      <div class="math-progress"><span id="mathTaskNumber">Aufgabe 1</span><span id="mathSessionScore" aria-live="polite">0 richtig · 0 falsch</span></div>
+      <div class="math-exercise-card" id="mathExerciseCard">
+        <div class="math-expression" id="mathTaskExpression" role="group" aria-label="Rechenaufgabe"></div>
+        <form id="mathAnswerForm" class="math-answer-form">
+          <label class="writing-label" for="mathAnswer">Deine Antwort</label>
+          <input class="typed-answer" id="mathAnswer" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="240" aria-describedby="mathFeedback">
+          <p id="mathSymbolHint" hidden></p>
+          <div class="math-symbol-keys" id="mathSymbolKeys" role="group" aria-label="Rechenzeichen einfügen">
+            <button type="button" data-math-symbol="-" aria-label="Minus einfügen">−</button>
+            <button type="button" data-math-symbol="/" aria-label="Bruchstrich einfügen (/)" title="Bruchstrich: / einfügen"><span class="math-fraction-key" aria-hidden="true"><span>1</span><span>2</span></span></button>
+            <button type="button" data-math-symbol="+" aria-label="Plus einfügen">+</button>
+            <button type="button" data-math-symbol="*" aria-label="Mal einfügen">×</button>
+            <button type="button" data-math-symbol="(" aria-label="Öffnende Klammer einfügen">(</button>
+            <button type="button" data-math-symbol=")" aria-label="Schließende Klammer einfügen">)</button>
+            <span id="mathLetterKeys" hidden>
+              <button type="button" data-math-symbol="x" aria-label="x einfügen">x</button><button type="button" data-math-symbol="y" aria-label="y einfügen">y</button>
+              <button type="button" data-math-symbol="a" aria-label="a einfügen">a</button><button type="button" data-math-symbol="b" aria-label="b einfügen">b</button>
+            </span>
+          </div>
+          <div class="math-feedback" id="mathFeedback" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="math-expression math-solution" id="mathSolution" aria-label="Richtige Lösung" hidden></div>
+          <button class="primary-button" id="mathCheckButton" type="submit">Antwort prüfen</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="screen math-screen" id="mathFinishScreen" data-back-target="mathDifficultyScreen" data-training-complete hidden aria-labelledby="mathFinishTitle">
+      <div class="intro"><h1 id="mathFinishTitle" tabindex="-1">Dein Ergebnis</h1><p id="mathFinishDescription" hidden></p></div>
+      <dl class="math-result-grid">
+        <div><dt>Beantwortet</dt><dd id="mathFinishTotal">0</dd></div><div><dt>Richtig</dt><dd id="mathFinishCorrect">0</dd></div>
+        <div><dt>Falsch</dt><dd id="mathFinishIncorrect">0</dd></div><div><dt>Erfolgsquote</dt><dd id="mathFinishRate">–</dd></div>
+      </dl>
+      <div class="math-finish-actions"><button class="primary-button" id="mathRepeatButton" type="button">Weiterüben <svg class="material-icon " data-symbol="arrow_forward" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H200q-17 0-28.5-11.5T160-480q0-17 11.5-28.5T200-520h447L451-716q-12-12-11.5-28t12.5-28q12-11 28-11.5t28 11.5l264 264q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L508-188q-11 11-27.5 11T452-188q-12-12-12-28.5t12-28.5l195-195Z"/></svg></button><button class="secondary-button" id="mathNewChoiceButton" type="button">Neue Auswahl</button></div>
+    </section>
+
+
+    <dialog id="mathHelpDialog" class="cloud-dialog math-help-dialog" aria-labelledby="mathHelpTitle" hidden>
+      <h2 id="mathHelpTitle">So gibst du Antworten ein</h2>
+      <p id="mathInputHint">Schreibe Brüche mit <strong>/</strong>: <strong>3/4</strong> bedeutet drei Viertel. Die Bruchtaste fügt / ein.</p>
+      <p>Gleichwertige Brüche zählen: <strong>1/2 = 2/4</strong>.</p>
+      <p>Terme: <strong>8x</strong> oder <strong>8*x</strong>. Klammern und + − * / sind möglich. Mit Enter bestätigst du.</p>
+      <details><summary>Weitere Eingaben</summary><p>Dezimalzahlen mit Punkt oder Komma; Variablen x, y, a, b und Hochzahlen 0 bis 4 (Gesamtgrad höchstens 6). Keine Variablen im Nenner, Gleichungen oder Funktionen. Die Rechenrunde bleibt bis zum Schließen in diesem Tab.</p></details>
+      <div class="cloud-actions"><button class="primary-button" id="mathHelpContinue" type="button">Verstanden</button><button class="secondary-button" id="mathHelpCancel" type="button">Zurück</button></div>
+    </dialog>
+
+    <section class="screen future-screen" id="futureScreen" hidden aria-labelledby="futureTitle">
+      <div class="future-card">
+        <span class="availability-tag">Kommt später</span>
+        <h1 id="futureTitle" tabindex="-1">Neue Lerninhalte folgen</h1>
+        <p id="futureDescription">Dieser Lernbereich ist noch nicht verfügbar.</p>
+        <button class="secondary-button" id="futureReturnButton" type="button">Zur Fächerauswahl</button>
+      </div>
+    </section>
+
+
+    <section class="screen release-layout" id="newsScreen" hidden aria-labelledby="newsTitle">
+      <div class="intro release-intro">
+        <div class="eyebrow" id="newsVersion">V 5.0</div>
+        <h1 id="newsTitle" tabindex="-1">Update Sheet</h1>
+        <p id="newsDescription">Wähle eine Version, um ihre Neuerungen zu lesen.</p>
+      </div>
+      <div class="release-list" id="releaseList" role="region" aria-label="Neuerungen im Detail" tabindex="0"></div>
+      <div class="release-actions">
+        <button class="primary-button" id="closeNewsButton" type="button">Weiter <svg class="material-icon " data-symbol="arrow_forward" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H200q-17 0-28.5-11.5T160-480q0-17 11.5-28.5T200-520h447L451-716q-12-12-11.5-28t12.5-28q12-11 28-11.5t28 11.5l264 264q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L508-188q-11 11-27.5 11T452-188q-12-12-12-28.5t12-28.5l195-195Z"/></svg></button>
+      </div>
+    </section>
+    <section class="screen vocabulary-selection" id="selectionScreen" data-back-target="vocabularyHubScreen" hidden aria-labelledby="selectionTitle">
+      <div class="intro selection-intro">
+        <h1 id="selectionTitle">Wähle deine Klasse</h1>
+        <p id="selectionDescription" hidden></p>
+      </div>
+      <div class="resume-exercise" id="resumeExerciseCard" hidden>
+        <button class="primary-button" id="resumeExerciseButton" type="button" aria-describedby="resumeExerciseDescription"><svg class="material-icon resume-icon" data-symbol="play_arrow" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M320-273v-414q0-17 12-28.5t28-11.5q5 0 10.5 1.5T381-721l326 207q9 6 13.5 15t4.5 19q0 10-4.5 19T707-446L381-239q-5 3-10.5 4.5T360-233q-16 0-28-11.5T320-273Z"/></svg><span class="resume-copy"><strong>Fortsetzen</strong><span id="resumeExerciseDescription"></span></span></button>
+      </div>
+      <div class="grade-grid" id="gradeGrid" role="group" aria-label="Klasse auswählen"></div>
+      <div class="class-empty" id="classEmpty" hidden aria-live="polite"></div>
+      <div id="selectionContent" hidden>
+        <div class="selection-toolbar">
+          <div class="selection-toolbar-heading"><h2>Units</h2><div class="selection-count" id="selectionCount" hidden></div></div>
+          <div>
+            <button class="small-action" id="selectAllButton" type="button">Alle auswählen</button>
+            <button class="small-action" id="clearButton" type="button">Auswahl löschen</button>
+          </div>
+        </div>
+        <div class="set-grid" id="setGrid"></div>
+        <p class="footer-note" id="progressStorageNote" role="status"></p>
+      </div>
+      <div class="selection-actions">
+        <div class="start-row">
+          <div class="start-note" id="startNote" hidden></div>
+          <button class="primary-button task-start" id="startButton" type="button" disabled>Start</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen profile-screen" id="profileScreen" hidden aria-labelledby="profileTitle">
+      <div class="intro"><h1 id="profileTitle" tabindex="-1">Profil</h1></div>
+      <p class="profile-local">Du lernst auf diesem Gerät.</p>
+      <div class="settings-direct settings-account" id="cloudSettings" data-setting data-setting-label="Konto" data-search="Google Konto Cloud Anmeldung Login Abmelden Synchronisieren Speicher">
+        <div class="cloud-actions">
+          <span hidden>
+            <button class="primary-button" id="cloudSignIn" type="button">Mit Google anmelden</button>
+          </span>
+          <button class="secondary-button" id="cloudSignOut" type="button" hidden>Abmelden</button>
+          <button class="secondary-button" id="cloudSyncNow" type="button" hidden>Jetzt synchronisieren</button>
+        </div>
+        <p class="settings-status" id="cloudStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="screen" id="settingsScreen" hidden aria-labelledby="settingsTitle">
+      <div class="intro">
+        <h1 id="settingsTitle" tabindex="-1">Einstellungen</h1>
+      </div>
+      <p class="settings-status" id="browserStorageNotice" role="status" hidden></p>
+      <div class="settings-search" role="search" aria-label="Einstellungen durchsuchen">
+        <svg class="material-icon " data-symbol="search" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M380-320q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l224 224q11 11 11 28t-11 28q-11 11-28 11t-28-11L532-372q-30 24-69 38t-83 14Zm0-80q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg>
+        <label class="visually-hidden" for="settingsSearch">Einstellungen suchen</label>
+        <input id="settingsSearch" type="search" placeholder="Einstellungen suchen" autocomplete="off" enterkeyhint="search" aria-controls="settingsGroups" aria-describedby="settingsSearchStatus">
+        <button id="settingsSearchClear" class="settings-search-clear" type="button" aria-label="Suche löschen" hidden><svg class="material-icon " data-symbol="close" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-424 284-228q-11 11-28 11t-28-11q-11-11-11-28t11-28l196-196-196-196q-11-11-11-28t11-28q11-11 28-11t28 11l196 196 196-196q11-11 28-11t28 11q11 11 11 28t-11 28L536-480l196 196q11 11 11 28t-11 28q-11 11-28 11t-28-11L480-424Z"/></svg></button>
+      </div>
+      <p id="settingsSearchStatus" class="visually-hidden" role="status" aria-live="polite"></p>
+      <div id="settingsGroups" class="settings-groups">
+
+      <div id="settingsCategoryRows" class="module-grid" aria-label="Einstellungskategorien" role="group">
+          <button type="button" class="module-card settings-page-row" id="settingsAppearanceGroup" aria-controls="settingsAppearanceScreen"><span class="settings-category-icon" aria-hidden="true"><svg class="material-icon" data-symbol="style" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m159-168-34-14q-31-13-41.5-45t3.5-63l72-156v278Zm160 88q-33 0-56.5-23.5T239-160v-240l106 294q3 7 6 13.5t8 12.5h-40Zm206-4q-32 12-62-3t-42-47L243-622q-12-32 2-62.5t46-41.5l302-110q32-12 62 3t42 47l178 488q12 32-2 62.5T827-194L525-84Zm-86-476q17 0 28.5-11.5T479-600q0-17-11.5-28.5T439-640q-17 0-28.5 11.5T399-600q0 17 11.5 28.5T439-560Z"/></svg></span><strong>Darstellung</strong></button>
+          <button type="button" class="module-card settings-page-row" id="settingsLearningGroup" aria-controls="settingsLearningScreen"><span class="settings-category-icon" aria-hidden="true"><svg class="material-icon" data-symbol="menu_book" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M520-278q44-21 88.5-31.5T700-320q36 0 70.5 6t69.5 18v-396q-33-14-68.5-21t-71.5-7q-47 0-93 12t-87 36v394Zm-40 97q-14 0-26.5-3.5T430-194q-39-23-82-34.5T260-240q-42 0-82.5 11T100-198q-21 11-40.5-1T40-234v-482q0-11 5.5-21T62-752q47-23 96.5-35.5T260-800q58 0 113.5 15T480-740q51-30 106.5-45T700-800q52 0 101.5 12.5T898-752q11 5 16.5 15t5.5 21v482q0 23-19.5 35t-40.5 1q-37-20-77.5-31T700-240q-45 0-88 11.5T530-194q-11 6-23.5 9.5T480-181Zm80-428q0-9 6.5-18.5T581-640q29-10 58-15t61-5q20 0 39.5 2.5T778-651q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-600q-26 0-51 5t-48 13q-18 7-29.5-1T560-609Zm0 220q0-9 6.5-18.5T581-420q29-10 58-15t61-5q20 0 39.5 2.5T778-431q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-380q-26 0-51 4.5T601-363q-18 7-29.5-.5T560-389Zm0-110q0-9 6.5-18.5T581-530q29-10 58-15t61-5q20 0 39.5 2.5T778-541q9 2 15.5 10t6.5 18q0 17-11 25t-28 4q-14-3-29.5-4.5T700-490q-26 0-51 5t-48 13q-18 7-29.5-1T560-499Z"/></svg></span><strong>Lernen</strong></button>
+          <button type="button" class="module-card settings-page-row" id="settingsSubjectsGroup" aria-controls="settingsSubjectsScreen"><span id="subjectSettingsIcon" class="settings-category-icon" aria-hidden="true"></span><strong>Fächereinstellungen</strong></button>
+          <button type="button" class="module-card settings-page-row" id="settingsHelpGroup" aria-controls="settingsPrivacyScreen"><span class="settings-category-icon" aria-hidden="true"><svg class="material-icon" data-symbol="help" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M478-240q21 0 35.5-14.5T528-290q0-21-14.5-35.5T478-340q-21 0-35.5 14.5T428-290q0 21 14.5 35.5T478-240Zm2 160q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Zm4-572q25 0 43.5 16t18.5 40q0 22-13.5 39T502-525q-23 20-40.5 44T444-427q0 14 10.5 23.5T479-394q15 0 25.5-10t13.5-25q4-21 18-37.5t30-31.5q23-22 39.5-48t16.5-58q0-51-41.5-83.5T484-720q-38 0-72.5 16T359-655q-7 12-4.5 25.5T368-609q14 8 29 5t25-17q11-15 27.5-23t34.5-8Z"/></svg></span><strong>Datenschutz &amp; Cookies</strong></button>
+        </div>
+        <div id="settingsSearchResults" class="module-grid" aria-label="Gefundene Einstellungen" role="group" hidden></div>
+      </div>
+      <footer class="copyright-footer" id="copyrightFooter" data-copy-allowed hidden>
+        <span>© <span data-copyright-year>2026</span> learnsth. Alle Rechte vorbehalten.</span>
+        <div class="settings-signature">
+          <span id="appVersion">V 5.0</span>
+          <button id="copyrightLink" type="button" aria-controls="copyrightNotice">Urheberrecht &amp; Lizenzen</button>
+          <span>Made by tifo</span>
+        </div>
+      </footer>
+    </section>
+
+    <section class="screen settings-section-screen" id="settingsAppearanceScreen" data-back-target="settingsScreen" hidden aria-labelledby="settingsAppearanceTitle">
+      <div class="intro"><h1 id="settingsAppearanceTitle">Darstellung</h1></div>
+      <div class="settings-group-panel">
+      <div class="settings-card theme-settings" id="themeSettings" data-setting data-setting-label="Dunkelmodus" data-search="Dunkelmodus Hell Dunkel Design Nacht">
+        <div class="settings-panel">
+          <label class="secondary-button settings-switch-option settings-theme-switch" for="darkModeToggle">
+            <span id="themeTitle">Dunkelmodus</span>
+            <span class="settings-switch-control"><input id="darkModeToggle" type="checkbox" role="switch" aria-describedby="themeStatus"><span class="settings-switch-track" aria-hidden="true"></span></span>
+          </label>
+          <p class="settings-status" id="themeStatus" aria-live="polite"></p>
+        </div>
+      </div>
+      <details class="settings-card" id="accentSettings" name="settings-options" data-setting data-search="Akzentfarben Farbe Farbkreis Eigene Farbe Farbcode HSV Helligkeit Sättigung Orange Blau Türkis Grün Gelb Koralle Rosa Graphit Violett Weiß">
+        <summary class="settings-toggle">
+          <span id="accentTitle">Akzentfarben</span>
+          <svg class="material-icon settings-chevron" data-symbol="expand_more" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-362q-8 0-15-2.5t-13-8.5L268-557q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-373q-6 6-13 8.5t-15 2.5Z"/></svg>
+        </summary>
+        <div class="settings-panel">
+          <div class="accent-grid" id="accentGrid" role="group" aria-labelledby="accentTitle"></div>
+          <button id="accentCustomButton" class="secondary-button" type="button" aria-haspopup="dialog" aria-pressed="false">Eigene Farbe im Farbkreis</button>
+          <dialog id="accentColorDialog" class="accent-color-dialog" aria-labelledby="accentColorTitle" hidden>
+            <h2 id="accentColorTitle">Deine Akzentfarbe</h2>
+            <p id="accentWheelHint">Im Kreis Farbe und Sättigung wählen. Mit den Pfeiltasten links/rechts den Farbton und oben/unten die Sättigung ändern.</p>
+            <div id="accentColorWheel" class="accent-color-wheel" role="slider" tabindex="0" aria-label="Farbkreis" aria-describedby="accentWheelHint" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><span id="accentColorCursor" aria-hidden="true"></span></div>
+            <label for="accentSaturation">Sättigung</label><input id="accentSaturation" type="range" min="0" max="100" value="100">
+            <label for="accentBrightness">Helligkeit</label><input id="accentBrightness" type="range" min="0" max="100" value="100">
+            <label for="accentHex">Farbcode</label><input id="accentHex" type="text" maxlength="7" value="#ff0000" spellcheck="false" autocomplete="off" inputmode="text" aria-describedby="accentColorError">
+            <p class="accent-color-preview"><span id="accentColorPreview" aria-hidden="true"></span><output id="accentColorValue">#ff0000</output></p><p id="accentColorError" role="status"></p>
+            <div class="accent-color-actions"><button id="accentCancelButton" class="secondary-button" type="button">Abbrechen</button><button id="accentSaveButton" class="primary-button" type="button">Farbe speichern</button></div>
+          </dialog>
+          <p class="settings-status" id="accentStatus" aria-live="polite"></p>
+        </div>
+      </details>
+      <div class="settings-direct" id="displaySettings" data-setting data-setting-label="Vollbild" data-search="Vollbild Anzeige Bildschirm">
+        <button class="secondary-button settings-switch-button" id="fullscreenSettingsButton" type="button" aria-label="Vollbild starten" aria-pressed="false"><span id="fullscreenLabel">Vollbild starten</span><span class="settings-switch-track" aria-hidden="true"></span></button>
+        <p class="settings-copy" id="fullscreenStatus" role="status"></p>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen settings-section-screen" id="settingsLearningScreen" data-back-target="settingsScreen" hidden aria-labelledby="settingsLearningTitle">
+      <div class="intro"><h1 id="settingsLearningTitle">Lernen</h1></div>
+      <div class="settings-group-panel">
+      <details class="settings-card" id="dashboardSettings" name="settings-options" data-setting data-search="Lernfortschritt Dashboard Statistik Lernzeit Fehler Fehlerwörter Wiederholungen Anzahl">
+        <summary class="settings-toggle"><span>Lernfortschritt</span><svg class="material-icon settings-chevron" data-symbol="expand_more" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-362q-8 0-15-2.5t-13-8.5L268-557q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-373q-6 6-13 8.5t-15 2.5Z"/></svg></summary>
+        <div class="settings-panel">
+          <button class="secondary-button" id="dashboardButton" type="button" aria-label="Dashboard öffnen" aria-controls="dashboardScreen">Dashboard</button>
+        </div>
+      </details>
+      <details class="settings-card" id="dailyGoalSettings" name="settings-options" data-setting data-search="Tagesziel Minuten Zeit">
+        <summary class="settings-toggle">
+          <span id="dailyGoalTitle">Tagesziel</span>
+          <svg class="material-icon settings-chevron" data-symbol="expand_more" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-362q-8 0-15-2.5t-13-8.5L268-557q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-373q-6 6-13 8.5t-15 2.5Z"/></svg>
+        </summary>
+        <div class="settings-panel">
+          <p class="settings-copy">Gezählt wird deine aktive Lernzeit.</p>
+          <div class="daily-goal-presets" role="group" aria-label="Tagesziel auswählen">
+            <button class="secondary-button daily-goal-preset" type="button" data-minutes="5" aria-pressed="false">5<span>Min.</span></button>
+            <button class="secondary-button daily-goal-preset" type="button" data-minutes="10" aria-pressed="false">10<span>Min.</span></button>
+            <button class="secondary-button daily-goal-preset" type="button" data-minutes="15" aria-pressed="false">15<span>Min.</span></button>
+            <button class="secondary-button daily-goal-preset" type="button" data-minutes="30" aria-pressed="false">30<span>Min.</span></button>
+          </div>
+          <form class="daily-goal-form" id="dailyGoalForm" novalidate>
+            <label class="writing-label" for="dailyGoalMinutes">Minuten pro Tag</label>
+            <div class="daily-goal-controls">
+              <input class="typed-answer" id="dailyGoalMinutes" type="number" min="1" max="1440" step="1" value="10" inputmode="numeric" enterkeyhint="done" required aria-describedby="dailyGoalStatus">
+              <button class="primary-button" id="dailyGoalSave" type="submit">Speichern</button>
+            </div>
+            <p class="daily-goal-status" id="dailyGoalStatus" role="status"></p>
+          </form>
+        </div>
+      </details>
+      </div>
+    </section>
+
+    <section class="screen settings-section-screen" id="settingsSubjectsScreen" data-back-target="settingsScreen" hidden aria-labelledby="settingsSubjectsTitle">
+      <div class="intro"><h1 id="settingsSubjectsTitle">Fächereinstellungen</h1></div>
+      <div class="settings-group-panel subject-settings-categories">
+          <button id="settingsMajorSubjectsButton" class="secondary-button" type="button" data-setting data-search="Fächereinstellungen Hauptfächer Englisch Deutsch Mathematik Mathe">Hauptfächer</button>
+          <button id="settingsMinorSubjectsButton" class="secondary-button" type="button" data-setting data-search="Fächereinstellungen Nebenfächer Musik Noten Klaviatur">Nebenfächer</button>
+      </div>
+    </section>
+
+    <section class="screen settings-section-screen" id="settingsPrivacyScreen" data-back-target="settingsScreen" hidden aria-labelledby="settingsHelpTitle">
+      <div class="intro"><h1 id="settingsHelpTitle">Datenschutz &amp; Cookies</h1></div>
+      <div class="settings-group-panel">
+      <details class="settings-card" id="offlineSettings" name="settings-options" data-setting data-search="Offline App installieren Chrome ohne Internet">
+        <summary class="settings-toggle">
+          <span>Offline &amp; App</span>
+          <svg class="material-icon settings-chevron" data-symbol="expand_more" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-362q-8 0-15-2.5t-13-8.5L268-557q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-373q-6 6-13 8.5t-15 2.5Z"/></svg>
+        </summary>
+        <div class="settings-panel">
+          <p class="settings-copy">Offline lernen mit der installierten App.</p>
+          <p class="offline-status" id="offlineStatus" role="status" aria-live="polite">Offline-Dateien nur in der installierten App.</p>
+          <div class="offline-actions">
+            <button class="primary-button" id="installAppButton" type="button" hidden>Zum Startbildschirm hinzufügen</button>
+            <button class="secondary-button" id="saveOfflineButton" type="button" hidden>Offline speichern</button>
+          </div>
+          <p class="offline-status" id="installStatus" role="status" aria-live="polite"></p>
+          <p class="settings-copy offline-help" id="installAppHelp">Chrome: Menü ⋮ → „App installieren“ oder „Zum Startbildschirm hinzufügen“. Vor der Offline-Nutzung auf „Bereit“ warten.</p>
+        </div>
+      </details>
+      <details class="settings-card" id="privacySettings" name="settings-options" data-setting data-search="Datenschutz Cookies Local Storage Session Storage IndexedDB Speicher Google Firebase Einwilligung Widerruf">
+        <summary class="settings-toggle"><span>Cookies und Browserspeicher</span></summary>
+        <div class="settings-panel">
+          <p class="settings-copy">Hier siehst du, was learnsth auf diesem Gerät und bei gewählten Funktionen speichert.</p>
+          <p class="settings-copy" id="privacyNoOptional">Derzeit bietet learnsth keine optionalen Tracking- oder Werbedienste an. Dienste für die Google-Anmeldung können im Anmeldefenster eigenen Browserspeicher verwenden.</p>
+          <div id="privacyOptions" hidden>
+            <fieldset>
+              <legend>Optionale Dienste</legend>
+              <div id="privacyChoices"></div>
+            </fieldset>
+            <div class="privacy-actions">
+              <button id="privacySave" class="secondary-button" type="button">Auswahl speichern</button>
+              <button id="privacyReject" class="secondary-button" type="button">Alle ablehnen</button>
+            </div>
+            <p id="privacyStatus" class="settings-copy" role="status"></p>
+          </div>
+          <div id="privacyInventory"></div>
+        </div>
+      </details>
+
+      <details class="settings-card" id="helpCenterSettings" name="settings-options" data-setting data-search="Help Center Hilfe Daten Speicher Datenschutz Fotos Google Cloud Urheberrecht Copyright Lizenzen Kopieren Name Logo Kennzeichen Marke Lernmodi">
+        <summary class="settings-toggle"><span>Datenschutz</span><svg class="material-icon settings-chevron" data-symbol="expand_more" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-362q-8 0-15-2.5t-13-8.5L268-557q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-373q-6 6-13 8.5t-15 2.5Z"/></svg></summary>
+        <div class="settings-panel">
+          <h2>Wo werden meine Daten gespeichert?</h2>
+          <p class="settings-copy"><strong>Ohne Anmeldung:</strong> Lernstand, Listen und Einstellungen bleiben im Browserspeicher dieses Geräts. Beim Löschen der Website-Daten können sie verloren gehen.</p>
+          <p class="settings-copy"><strong>Mit Google-Konto:</strong> Änderungen werden zuerst lokal gespeichert und automatisch mit Cloud Firestore abgeglichen. Noch nicht übertragene lokale Änderungen bleiben erhalten; neue Cloud-Daten werden ergänzt. Auf einem neuen Gerät wird dein Cloud-Stand geladen. Nur bei einem leeren Konto bestätigst du die erste Übernahme.</p>
+          <p class="settings-copy"><strong>Fotos:</strong> Fotos werden nicht hochgeladen. Die Erkennung läuft lokal; zusätzliche Offline-Dateien speichert nur die App.</p>
+          <p class="settings-copy">Bei der Google-Anmeldung siehst du den Cloud-Status und mögliche Fehler. Ohne Anmeldung wird lokal gespeichert. Der kostenlose Spark-Tarif hat Nutzungsgrenzen; danach bleibt Lernen lokal möglich.</p>
+          <details class="copyright-notice" id="copyrightNotice" data-copy-allowed>
+            <summary>Urheberrecht &amp; Lizenzen</summary>
+            <h2 id="copyrightTitle" tabindex="-1">Urheberrecht bei learnsth</h2>
+            <p class="settings-copy">© <span data-copyright-year>2026</span> learnsth. Alle Rechte vorbehalten, soweit nach den folgenden Bestimmungen Rechte an eigenen Projektbestandteilen bestehen.</p>
+            <h3>Geschützte Bestandteile</h3>
+            <p class="settings-copy">Eigene Texte, Grafiken, Programmteile und die konkrete Gestaltung von learnsth können nach dem österreichischen Urheberrechtsgesetz und den maßgeblichen EU-Vorschriften geschützt sein, wenn sie die gesetzlichen Schutzvoraussetzungen erfüllen. Der Schutz kann auch eigenständig schutzfähige Teile und die schöpferische Auswahl oder Anordnung erfassen. Dieser Hinweis begründet kein ausschließliches Recht an jedem sichtbaren Element.</p>
+            <h3>Übernahme und Nachbau</h3>
+            <p class="settings-copy">Ohne Zustimmung des jeweils Berechtigten oder eine gesetzliche Erlaubnis ist die Übernahme, Vervielfältigung, Bearbeitung, Verbreitung oder öffentliche Bereitstellung geschützter eigener Inhalte, Grafiken, Designs und Programmteile untersagt. learnsth erteilt durch den öffentlichen Zugriff keine allgemeine Erlaubnis, solche Bestandteile in andere Websites, Apps oder Produkte zu übernehmen. Auch die Übernahme wesentlicher, selbst schutzfähiger Gestaltungselemente kann eine Rechtsverletzung darstellen.</p>
+            <h3>Name und Logo</h3>
+            <p class="settings-copy">learnsth und das L-Logo kennzeichnen dieses Lernangebot. Bestehende Kennzeichenrechte bleiben vorbehalten; die Website erteilt hierfür keine allgemeine Nutzungserlaubnis für fremde Angebote. Soweit die gesetzlichen Voraussetzungen erfüllt sind, ist eine verwechslungsfähige Verwendung im geschäftlichen Verkehr unzulässig, insbesondere nach § 80 UrhG oder § 9 UWG. Eine gesetzlich zulässige Nennung oder Darstellung, etwa in Berichten, bleibt erlaubt.</p>
+            <p class="settings-copy">Dieser Hinweis begründet keine Markenregistrierung und kein pauschales ausschließliches Recht am Wort „learnsth“. Die Verfügbarkeit des Namens und ältere Rechte Dritter wurden damit nicht geprüft.</p>
+            <h3>Mit KI erzeugtes Logo</h3>
+            <p class="settings-copy">Das L-Logo wurde nach Angabe des Betreibers mit KI erzeugt. Für dieses KI-Bild und die rein technische Freistellung wird kein gesicherter eigener Urheberrechtsschutz behauptet. Eine eigenständige menschliche schöpferische Bearbeitung wäre gesondert zu beurteilen. Mögliche Kennzeichenrechte bleiben bei Vorliegen ihrer gesetzlichen Voraussetzungen unberührt.</p>
+            <h3>Konkrete Ausgestaltung der Lernmodi</h3>
+            <p class="settings-copy">Der Rechtevorbehalt erfasst auch geschützte eigene Texte, Grafiken, Programmteile und konkrete schöpferische Anordnungen innerhalb der Lernmodi. Solche Bestandteile dürfen ohne Einwilligung des Berechtigten oder gesetzliche Erlaubnis nicht übernommen werden. Die Hauptideen von Lernkarten, Vokabeltests, Fehlerwiederholung, Kopfrechnen, Bruchrechnung und KlaPuStri werden durch diesen Hinweis nicht exklusiv reserviert.</p>
+            <h3>Gesetzliche Grenzen und erlaubte Nutzung</h3>
+            <p class="settings-copy">Allgemeine Ideen, Lernmethoden, mathematische Regeln, übliche Bedienelemente und bloße Funktionsweisen werden hierdurch nicht monopolisiert. Eine unabhängig entwickelte Website ist nicht allein wegen ähnlicher Funktionen verboten. Ob ein konkreter Bestandteil geschützt ist oder ein Nachbau Rechte verletzt, hängt vom Einzelfall ab.</p>
+            <p class="settings-copy">Gesetzliche Ausnahmen und zwingende Nutzungsrechte bleiben unberührt, insbesondere zulässige Zitate, freie Werknutzungen sowie Rechte zur bestimmungsgemäßen Benutzung, Sicherung und Untersuchung von Computerprogrammen. Für Programme gelten besondere Regeln; eine allgemeine Privatkopie-Erlaubnis wird damit nicht behauptet. Die vorgesehenen Lernfunktionen, eigene Eingaben, Listen, Datenexporte und die angebotene Offline-Nutzung bleiben nutzbar.</p>
+            <h3>Rechte Dritter</h3>
+            <p class="settings-copy">Bibliotheken, Lernmaterialien und sonstige Bestandteile Dritter unterliegen den Rechten und gegebenenfalls Lizenzen ihrer jeweiligen Berechtigten. Dass Inhalte in learnsth angezeigt werden, überträgt deren Rechte nicht auf learnsth. Nutzer behalten ihre Rechte an eigenen Eingaben. Für Drittanbieterbestandteile gelten die nachstehenden Lizenzhinweise vorrangig; sie erteilen keine Open-Source-Lizenz für eigenen learnsth-Code.</p>
+            <h3>Rechtliche Folgen und technische Grenzen</h3>
+            <p class="settings-copy">Bei einer Rechtsverletzung können Berechtigte insbesondere Unterlassung und Beseitigung sowie, wenn die jeweiligen Voraussetzungen erfüllt sind, angemessenes Entgelt oder Schadenersatz verlangen. Technische Kopierhürden ersetzen keinen rechtlichen Schutz und verhindern keine Screenshots, Browser-Downloads oder unabhängige Entwicklungen.</p>
+            <p class="settings-copy">Rechtsgrundlagen: <a href="https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=10001848" target="_blank" rel="noopener noreferrer">Österreichisches Urheberrechtsgesetz</a>, <a href="https://www.ris.bka.gv.at/eli/bgbl/1984/448/P9/NOR40245451" target="_blank" rel="noopener noreferrer">§ 9 UWG</a> sowie die <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32001L0029" target="_blank" rel="noopener noreferrer">Richtlinie 2001/29/EG</a> und die <a href="https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32009L0024" target="_blank" rel="noopener noreferrer">Richtlinie 2009/24/EG</a>. Zur Einordnung KI-erzeugter Inhalte: <a href="https://www.europarl.europa.eu/RegData/etudes/BRIE/2025/782585/EPRS_BRI%282025%29782585_EN.pdf" target="_blank" rel="noopener noreferrer">Analyse des Europäischen Parlaments</a>. Stand: 13. Oktober 2026.</p>
+            <details class="third-party-licenses"><summary>Open-Source-Lizenzen</summary><pre id="thirdPartyLicenses">{{build:third-party-licenses}}</pre></details>
+          </details>
+        </div>
+      </details>
+      <details class="settings-card" id="updateSheetsSettings" name="settings-options" data-setting data-search="Update Sheets Version Neuigkeiten Änderungen">
+        <summary class="settings-toggle">
+          <h2>Update Sheets</h2>
+          <svg class="material-icon settings-chevron" data-symbol="expand_more" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-362q-8 0-15-2.5t-13-8.5L268-557q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-373q-6 6-13 8.5t-15 2.5Z"/></svg>
+        </summary>
+        <div class="settings-panel">
+          <div id="settingsReleaseList" class="release-versions"></div>
+          <button class="secondary-button release-settings-link" id="openNewsButton" type="button" aria-controls="newsScreen">Große Ansicht</button>
+        </div>
+      </details>
+      </div>
+    </section>
+
+    <section class="screen subject-settings-screen" id="subjectSettingsListScreen" data-back-target="settingsSubjectsScreen" hidden aria-labelledby="subjectSettingsListTitle">
+      <div class="intro portal-intro"><h1 id="subjectSettingsListTitle">Fächer</h1><p>Fächereinstellungen</p></div>
+      <div class="module-grid minimal-choices" id="subjectSettingsList" role="group" aria-label="Fach auswählen"></div>
+    </section>
+    <section class="screen subject-settings-screen" id="subjectSettingsOptionsScreen" data-back-target="subjectSettingsListScreen" hidden aria-labelledby="subjectSettingsOptionsTitle">
+      <div class="intro portal-intro"><h1 id="subjectSettingsOptionsTitle">Fach</h1><p>Einstellungen</p></div>
+      <div class="module-grid minimal-choices" id="subjectSettingsOptions" role="group" aria-label="Facheinstellung auswählen"></div>
+    </section>
+    <section class="screen" id="dashboardScreen" hidden aria-labelledby="dashboardTitle">
+      <div class="intro dashboard-intro">
+        <div class="dashboard-heading">
+          <h1 id="dashboardTitle" tabindex="-1">Dashboard</h1>
+          <button class="daily-goal-overview" id="dailyGoalOverview" type="button" aria-label="Tagesziel in den Einstellungen festlegen">
+            <span class="daily-goal-caption" id="dailyGoalCaption">Tagesziel</span>
+            <span class="daily-goal-value" id="dailyGoalValue">Festlegen</span>
+            <span class="daily-goal-track" aria-hidden="true"><span class="daily-goal-fill" id="dailyGoalFill"></span></span>
+          </button>
+        </div>
+        <p id="dailyGoalDetails">
+          <span id="dailyGoalProgressText">Genutzte Zeit</span>
+          <span class="daily-goal-remaining" id="dailyGoalRemaining" hidden></span>
+        </p>
+      </div>
+      <div class="dashboard-stats">
+        <article class="usage-card daily-use-card" aria-labelledby="todayUsageLabel">
+          <h2 class="usage-label" id="todayUsageLabel">Heute</h2>
+          <p class="usage-value"><span id="todayMinutes">0</span><span class="usage-unit">Min.</span></p>
+          <p class="usage-detail" id="todayDuration">0 Min. 0 Sek.</p>
+        </article>
+        <article class="usage-card" aria-labelledby="weeklyUsageLabel">
+          <h2 class="usage-label" id="weeklyUsageLabel">Diese Woche</h2>
+          <p class="usage-value"><span id="weeklyHours">0,00</span><span class="usage-unit">Std.</span></p>
+          <p class="usage-detail" id="weeklyDuration">Unter 1 Minute</p>
+        </article>
+        <article class="usage-card" aria-labelledby="totalUsageLabel">
+          <h2 class="usage-label" id="totalUsageLabel">Insgesamt</h2>
+          <p class="usage-value"><span id="totalHours">0,00</span><span class="usage-unit">Std.</span></p>
+          <p class="usage-detail" id="totalDuration">Unter 1 Minute</p>
+        </article>
+        <article class="usage-card streak-card" aria-labelledby="streakLabel">
+          <span class="streak-mark" aria-hidden="true"><svg class="material-icon " data-symbol="timer" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M400-840q-17 0-28.5-11.5T360-880q0-17 11.5-28.5T400-920h160q17 0 28.5 11.5T600-880q0 17-11.5 28.5T560-840H400Zm80 440q17 0 28.5-11.5T520-440v-160q0-17-11.5-28.5T480-640q-17 0-28.5 11.5T440-600v160q0 17 11.5 28.5T480-400Zm0 320q-74 0-139.5-28.5T226-186q-49-49-77.5-114.5T120-440q0-74 28.5-139.5T226-694q49-49 114.5-77.5T480-800q62 0 119 20t107 58l28-28q11-11 28-11t28 11q11 11 11 28t-11 28l-28 28q38 50 58 107t20 119q0 74-28.5 139.5T734-186q-49 49-114.5 77.5T480-80Z"/></svg></span>
+          <div class="streak-copy">
+            <h2 class="usage-label" id="streakLabel">Serie</h2>
+            <p class="usage-detail" id="streakHint">Erreiche dein Tagesziel an aufeinanderfolgenden Tagen.</p>
+          </div>
+          <p class="usage-value" aria-live="polite"><span id="streakDays">0</span><span class="usage-unit" id="streakUnit">Tage</span></p>
+        </article>
+      </div>
+      <section class="dashboard-mistakes" id="dashboardMistakesSection" aria-labelledby="dashboardMistakesTitle" hidden>
+        <button class="dashboard-mistakes-toggle" id="dashboardMistakesToggle" type="button" aria-expanded="false" aria-controls="dashboardMistakesContent">
+          <span>
+            <span class="dashboard-mistakes-title" id="dashboardMistakesTitle">Gespeicherte Fehler</span>
+            <span class="dashboard-mistakes-summary" id="dashboardMistakesSummary">Noch keine Fehler gespeichert</span>
+          </span>
+          <svg class="material-icon dashboard-mistakes-chevron" data-symbol="expand_more" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-362q-8 0-15-2.5t-13-8.5L268-557q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-373q-6 6-13 8.5t-15 2.5Z"/></svg>
+        </button>
+        <div class="dashboard-mistakes-content" id="dashboardMistakesContent" hidden>
+          <form class="dashboard-practice" id="dashboardPracticeForm" novalidate hidden>
+            <label class="writing-label" for="dashboardPracticeCount">Anzahl der Wörter zum Üben</label>
+            <div class="dashboard-practice-controls">
+              <input class="typed-answer" id="dashboardPracticeCount" type="number" min="1" max="200" step="1" value="25" inputmode="numeric" enterkeyhint="done" required aria-describedby="dashboardPracticeHint">
+              <button class="secondary-button" id="dashboardPracticeAll" type="button">Alle</button>
+            </div>
+            <p class="dashboard-practice-hint" id="dashboardPracticeHint" role="status"></p>
+            <button class="primary-button dashboard-practice-button" id="dashboardPracticeButton" type="submit">Diese Wörter üben <svg class="material-icon " data-symbol="arrow_forward" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M647-440H200q-17 0-28.5-11.5T160-480q0-17 11.5-28.5T200-520h447L451-716q-12-12-11.5-28t12.5-28q12-11 28-11.5t28 11.5l264 264q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L508-188q-11 11-27.5 11T452-188q-12-12-12-28.5t12-28.5l195-195Z"/></svg></button>
+          </form>
+          <ol class="dashboard-list" id="dashboardMistakes"></ol>
+          <div class="dashboard-empty" id="dashboardEmpty" hidden>
+            <strong>Noch keine falschen Antworten</strong>
+            <p>Nach dem Lernen siehst du hier die Vokabeln, die dir am schwersten gefallen sind.</p>
+          </div>
+        </div>
+      </section>
+      <details class="settings-card" id="errorWordSettings">
+        <summary class="settings-toggle">
+          <span id="errorWordSettingsTitle">Fehlerwörter</span>
+          <svg class="material-icon settings-chevron" data-symbol="expand_more" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M480-362q-8 0-15-2.5t-13-8.5L268-557q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-373q-6 6-13 8.5t-15 2.5Z"/></svg>
+        </summary>
+        <div class="settings-panel">
+          <form class="error-target-form" id="errorTargetForm" novalidate>
+            <label class="writing-label" for="errorTargetInput">Richtige Wiederholungen bis erledigt</label>
+            <div class="error-target-controls">
+              <input class="typed-answer" id="errorTargetInput" type="number" min="1" max="10" step="1" value="2" inputmode="numeric" enterkeyhint="done" required aria-describedby="errorTargetHint errorTargetStatus">
+              <button class="primary-button" type="submit">Speichern</button>
+            </div>
+            <p class="settings-copy error-target-hint" id="errorTargetHint">1–10 Wiederholungen. Gilt für neue Fehler; bestehende Ziele bleiben erhalten.</p>
+            <p class="settings-status" id="errorTargetStatus" role="status"></p>
+          </form>
+        </div>
+      </details>
+     
+      <p class="dashboard-note" id="dashboardStorageStatus" role="status"></p>
+    </section>
+
+    <section class="screen task-start-screen" id="modeScreen" data-back-target="selectionScreen" hidden aria-labelledby="modeTitle">
+      <div class="intro">
+        <h1 id="modeTitle">Lernmodus</h1>
+        <p id="modeDescription" hidden></p>
+      </div>
+      <div class="mode-grid error-mode-grid" id="learningModeChoices">
+        <button class="mode-option" id="cardsModeButton" type="button">
+          <svg class="material-icon mode-icon" data-symbol="style" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m159-168-34-14q-31-13-41.5-45t3.5-63l72-156v278Zm160 88q-33 0-56.5-23.5T239-160v-240l106 294q3 7 6 13.5t8 12.5h-40Zm206-4q-32 12-62-3t-42-47L243-622q-12-32 2-62.5t46-41.5l302-110q32-12 62 3t42 47l178 488q12 32-2 62.5T827-194L525-84Zm-86-476q17 0 28.5-11.5T479-600q0-17-11.5-28.5T439-640q-17 0-28.5 11.5T399-600q0 17 11.5 28.5T439-560Z"/></svg>
+          <strong>Lernkarten</strong>
+          <small class="error-mode-count" id="cardsModeErrors"></small>
+        </button>
+        <button class="mode-option" id="writeModeButton" type="button">
+          <svg class="material-icon mode-icon" data-symbol="keyboard" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M160-200q-33 0-56.5-23.5T80-280v-400q0-33 23.5-56.5T160-760h640q33 0 56.5 23.5T880-680v400q0 33-23.5 56.5T800-200H160Zm200-120h240q17 0 28.5-11.5T640-360q0-17-11.5-28.5T600-400H360q-17 0-28.5 11.5T320-360q0 17 11.5 28.5T360-320ZM240-560q17 0 28.5-11.5T280-600q0-17-11.5-28.5T240-640q-17 0-28.5 11.5T200-600q0 17 11.5 28.5T240-560Zm120 0q17 0 28.5-11.5T400-600q0-17-11.5-28.5T360-640q-17 0-28.5 11.5T320-600q0 17 11.5 28.5T360-560Zm120 0q17 0 28.5-11.5T520-600q0-17-11.5-28.5T480-640q-17 0-28.5 11.5T440-600q0 17 11.5 28.5T480-560Zm120 0q17 0 28.5-11.5T640-600q0-17-11.5-28.5T600-640q-17 0-28.5 11.5T560-600q0 17 11.5 28.5T600-560Zm120 0q17 0 28.5-11.5T760-600q0-17-11.5-28.5T720-640q-17 0-28.5 11.5T680-600q0 17 11.5 28.5T720-560ZM240-440q17 0 28.5-11.5T280-480q0-17-11.5-28.5T240-520q-17 0-28.5 11.5T200-480q0 17 11.5 28.5T240-440Zm120 0q17 0 28.5-11.5T400-480q0-17-11.5-28.5T360-520q-17 0-28.5 11.5T320-480q0 17 11.5 28.5T360-440Zm120 0q17 0 28.5-11.5T520-480q0-17-11.5-28.5T480-520q-17 0-28.5 11.5T440-480q0 17 11.5 28.5T480-440Zm120 0q17 0 28.5-11.5T640-480q0-17-11.5-28.5T600-520q-17 0-28.5 11.5T560-480q0 17 11.5 28.5T600-440Zm120 0q17 0 28.5-11.5T760-480q0-17-11.5-28.5T720-520q-17 0-28.5 11.5T680-480q0 17 11.5 28.5T720-440Z"/></svg>
+          <strong>Eintippen</strong>
+          <small class="error-mode-count" id="writeModeErrors"></small>
+        </button>
+        <button class="mode-option" id="paperModeButton" type="button">
+          <svg class="material-icon mode-icon" data-symbol="draw" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M200-120q-17 0-28.5-11.5T160-160v-97q0-16 6-30.5t17-25.5l504-503q12-12 27-18t30-6q16 0 30.5 6t25.5 18l56 56q12 11 18 25.5t6 30.5q0 15-6 30t-18 27L353-143q-11 11-25.5 17t-30.5 6h-97Zm546-529 54-54-57-57-54 54 57 57ZM560-120q74 0 137-37t63-103q0-32-16-55.5T702-359q-14-10-30-10t-27 12q-11 12-11 29.5t14 27.5q14 11 23 20t9 20q0 23-36.5 41.5T560-200q-17 0-28.5 11.5T520-160q0 17 11.5 28.5T560-120ZM360-720q0 14-17.5 25.5T262-654q-80 35-111 63.5T120-520q0 26 12 46t31 35q13 11 29 9.5t27-14.5q11-13 10-29t-14-27q-7-5-11-10t-4-10q0-12 18-24t76-37q88-38 117-69t29-70q0-55-44-87.5T280-840q-45 0-80.5 16T145-785q-11 13-9 29t15 26q13 11 29 9t27-13q14-14 31-20t42-6q41 0 60.5 12t19.5 28Z"/></svg>
+          <strong>Schriftlicher Test</strong>
+          <small class="error-mode-count" id="paperModeErrors"></small>
+        </button>
+      </div>
+      <div id="learningPracticeChoices" hidden>
+      <fieldset class="practice-filter">
+        <legend>Was möchtest du üben?</legend>
+        <div class="practice-options error-practice-options">
+          <label class="practice-option">
+            <input id="allWordsFilter" type="radio" name="practiceScope" value="all" checked>
+            <span><strong>Alle Wörter</strong><small id="allWordsCount" hidden></small></span>
+          </label>
+          <label class="practice-option">
+            <input id="mistakesFilter" type="radio" name="practiceScope" value="mistakes">
+            <span><strong>Fehler verbessern</strong><small id="mistakesCount"></small></span>
+          </label>
+        </div>
+        <details class="additional-errors" id="additionalErrorChoices">
+          <summary>Weitere Fehler</summary>
+          <div class="practice-options error-practice-options">
+          <label class="practice-option">
+            <input id="allMistakesFilter" type="radio" name="practiceScope" value="mistakes-all">
+            <span><strong>Alle Fehler gemeinsam</strong><small id="allMistakesCount">Fehler aus allen Lernmodi dieser Auswahl</small></span>
+          </label>
+          <label class="practice-option">
+            <input id="legacyMistakesFilter" type="radio" name="practiceScope" value="legacy">
+            <span><strong>Ältere Fehler</strong><small id="legacyMistakesCount"></small></span>
+          </label>
+          </div>
+          <p class="practice-filter-note error-legacy-note" id="legacyMistakesHint">Der Lernmodus dieser älteren Fehler ist unbekannt.</p>
+        </details>
+        <p class="practice-filter-note" id="practiceScopeHint" role="status"></p>
+      </fieldset>
+      <fieldset class="study-order-panel" id="customStudyOrder" hidden>
+        <legend>Reihenfolge deiner Vokabeln</legend>
+        <div class="study-order-options">
+          <label class="study-order-option"><input id="customOriginalOrder" type="radio" name="customOrder" value="original"><span>Wie in meiner Liste</span></label>
+          <label class="study-order-option"><input id="customRandomOrder" type="radio" name="customOrder" value="random"><span>Zufällige Reihenfolge</span></label>
+        </div>
+      </fieldset>
+      <div class="mode-start-row">
+        <button class="primary-button task-start" id="startModeButton" type="button">Starten</button>
+      </div>
+      </div>
+    </section>
+
+    <section class="screen paper-screen" id="paperScreen" data-back-target="modeScreen" hidden aria-labelledby="paperTitle">
+      <div class="intro paper-intro"><div class="eyebrow">Auf Papier lernen</div><div class="paper-heading"><h1 id="paperTitle" tabindex="-1">Schriftlicher Vokabeltest</h1><button class="secondary-button" id="paperHelpButton" type="button" aria-expanded="false" aria-controls="paperInstructions">Anleitung</button></div><p id="paperDescription">Schreibe nummerierte englische Antworten auf Papier. Danach kontrollierst du selbst.</p><p class="paper-round-label" id="paperRoundLabel"></p></div>
+      <section class="paper-panel paper-instructions" id="paperInstructions" aria-labelledby="paperInstructionsTitle">
+        <div class="paper-panel-heading"><h2 id="paperInstructionsTitle">So funktioniert dein Test</h2><button class="small-action" id="paperHelpCloseButton" type="button" hidden>Anleitung schließen</button></div>
+        <ol class="paper-quick-steps"><li>Schreibe die englische Übersetzung mit der angezeigten Nummer auf dein Blatt.</li><li>Nach der letzten Aufgabe siehst du jede Lösung einzeln, mit dem deutschen Wort darunter.</li><li>Vergleiche dein Blatt und wähle Richtig oder Falsch. Danach geht es zum nächsten Wort.</li><li>Die nächste Runde enthält nur deine Fehler. Wiederhole, bis alle Wörter richtig waren.</li></ol>
+        <p class="paper-notice">Du kontrollierst die Schreibweise selbst. Fotos oder Texterkennung werden dafür nicht verwendet. Erst nach vollständiger Kontrolle wird die Runde bewertet.</p><button class="primary-button" id="paperBeginButton" type="button">Test beginnen</button>
+      </section>
+      <section class="paper-task-panel" id="paperTasksPanel" hidden aria-labelledby="paperTasksTitle">
+        <h2 class="paper-tasks-title" id="paperTasksTitle">Deine Vokabelkarten</h2><p class="paper-copy" id="paperSelectionLabel"></p>
+        <div class="quiz-meta paper-task-meta"><span id="paperTaskCount" role="status" aria-live="polite" aria-atomic="true"></span><span class="round-pill">Antworten auf Papier</span></div>
+        <div class="progress-track" id="paperTaskProgress" role="progressbar" aria-label="Vokabelkarten durchgehen" aria-valuemin="0" aria-valuemax="100"><div class="progress-fill" id="paperTaskProgressFill"></div></div>
+        <button class="small-action" id="paperTaskExpandButton" type="button" aria-controls="paperTasks" aria-expanded="false" hidden disabled>Text vollständig ansehen</button>
+        <article class="study-card paper-study-card" id="paperTasks" aria-labelledby="paperTaskNumber paperTaskPrompt"><div class="paper-card-number" id="paperTaskNumber"></div><div class="card-label">Deutsch</div><h2 class="prompt-word" id="paperTaskPrompt" lang="de"></h2><p class="answer-hint">Schreibe die englische Übersetzung mit dieser Nummer auf dein Blatt.</p></article>
+        <div class="paper-task-actions"><button class="secondary-button" id="paperPreviousTaskButton" type="button" disabled>Vorherige</button><button class="primary-button" id="paperNextTaskButton" type="button">Nächste Vokabel</button></div>
+      </section>
+      <p class="paper-status" id="paperStatus" role="status" aria-live="polite"></p>
+      <section class="paper-panel paper-self-review" id="paperReviewPanel" hidden aria-labelledby="paperReviewTitle">
+        <h2 id="paperReviewTitle" class="visually-hidden">Selbst kontrollieren</h2><div class="paper-self-solution study-card paper-study-card"><p id="paperSelfNumber" class="paper-card-number"></p><h3 id="paperSelfSolution" tabindex="-1" lang="en" data-copy-allowed></h3><p id="paperSelfGerman" class="paper-copy" lang="de" data-copy-allowed></p></div>
+        <p id="paperSelfStatus" class="paper-copy" role="status" aria-live="polite"></p>
+        <div class="paper-self-choices" role="group" aria-label="Deine Antwort auf dem Blatt"><button id="paperSelfWrongButton" type="button" class="secondary-button" aria-pressed="false">Falsch</button><button id="paperSelfRightButton" type="button" class="primary-button" aria-pressed="false">Richtig</button></div>
+        <div class="paper-task-actions"><button id="paperSelfPreviousButton" class="secondary-button" type="button" aria-label="Vorherige Lösung">Zurück</button><button id="paperSelfNextButton" class="primary-button" type="button" disabled>Weiter</button></div><button id="paperBackToTasksButton" class="small-action" type="button">Aufgaben ansehen</button>
+      </section>
+    </section>
+
+    <section class="screen paper-screen" id="paperResultScreen" data-back-target="modeScreen" data-training-complete hidden aria-labelledby="paperResultTitle">
+      <div class="intro paper-intro">
+        <div class="eyebrow">Dein Testergebnis</div>
+        <h1 id="paperResultTitle" tabindex="-1">Test ausgewertet</h1>
+        <p id="paperResultSummary" role="status"></p>
+      </div>
+      <section class="paper-panel" aria-labelledby="paperResultAnswersTitle">
+        <h2 id="paperResultAnswersTitle">Wie möchtest du weiterlernen?</h2>
+        <ol class="paper-result-list" id="paperResultRows"></ol>
+        <div class="paper-result-actions">
+          <p class="paper-copy" id="paperResultWrongSummary"></p>
+          <button class="primary-button" id="paperRepeatWrongButton" type="button" hidden>Falsche Wörter nochmal üben</button>
+          <p class="paper-copy" id="paperResultRemaining" hidden></p>
+          <button class="secondary-button" id="paperRepeatSelectionButton" type="button">Gleiche Auswahl wiederholen</button>
+          <button class="secondary-button" id="paperChooseSelectionButton" type="button">Neue Auswahl</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="screen theory-screen" id="practiceExplanationScreen" hidden aria-labelledby="practiceExplanationTitle">
+      <div class="intro"><h1 id="practiceExplanationTitle">Erklärung</h1></div>
+      <article class="geometry-panel">
+        <h2 id="practiceExplanationTopic"></h2>
+        <p id="practiceExplanationText"></p>
+      </article>
+    </section>
+    <section class="screen" id="quizScreen" data-back-target="modeScreen" hidden aria-labelledby="promptWord">
+      <div class="quiz-wrap">
+        <div class="quiz-meta">
+          <div class="quiz-progress-info">
+            <span id="vocabularyRetryBadge" class="vocabulary-retry-badge" hidden>Zuvor gemachter Fehler</span>
+            <span id="progressText">Karte 1 von 1</span>
+            <span class="round-pill" id="roundText">Runde 1</span>
+          </div>
+          <div class="quiz-utility-actions">
+            <button class="undo-button" id="undoButton" type="button" disabled><svg class="material-icon " data-symbol="undo" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="M320-200q-17 0-28.5-11.5T280-240q0-17 11.5-28.5T320-280h244q63 0 109.5-40T720-420q0-60-46.5-100T564-560H312l76 76q11 11 11 28t-11 28q-11 11-28 11t-28-11L188-572q-6-6-8.5-13t-2.5-15q0-8 2.5-15t8.5-13l144-144q11-11 28-11t28 11q11 11 11 28t-11 28l-76 76h252q97 0 166.5 63T800-420q0 94-69.5 157T564-200H320Z"/></svg> Rückgängig</button>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <article class="study-card">
+          <div class="study-card-content" id="studyCardContent">
+            <div class="card-label">Deutsch</div>
+            <h1 class="prompt-word" id="promptWord" lang="de"></h1>
+            <div class="answer-area" aria-live="polite">
+              <p class="answer-word" id="answerWord" lang="en" hidden></p>
+              <p class="answer-hint" id="answerHint"></p>
+            </div>
+          </div>
+        </article>
+        <form class="writing-form" id="writingForm" hidden>
+          <label class="writing-label" for="typedAnswer">Deine englische Antwort</label>
+          <textarea class="typed-answer" id="typedAnswer" rows="2" lang="en" placeholder="Antwort auf Englisch" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-describedby="answerHint"></textarea>
+          <div class="writing-actions">
+            <button class="answer-button" id="checkAnswerButton" type="submit">Prüfen</button>
+            <button class="secondary-button" id="showSolutionButton" type="button">Lösung anzeigen</button>
+          </div>
+        </form>
+        <div class="study-card-actions">
+          <div class="rating-row single-rating" id="ratingActions">
+            <button class="rating-button wrong" id="wrongButton" type="button"><svg class="material-icon " data-symbol="cancel" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m480-424 116 116q11 11 28 11t28-11q11-11 11-28t-11-28L536-480l116-116q11-11 11-28t-11-28q-11-11-28-11t-28 11L480-536 364-652q-11-11-28-11t-28 11q-11 11-11 28t11 28l116 116-116 116q-11 11-11 28t11 28q11 11 28 11t28-11l116-116Zm0 344q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg> Noch üben</button>
+            <button class="rating-button right" id="rightButton" type="button"><svg class="material-icon " data-symbol="check_circle" viewBox="0 -960 960 960" fill="currentColor" aria-hidden="true"><path d="m424-408-86-86q-11-11-28-11t-28 11q-11 11-11 28t11 28l114 114q12 12 28 12t28-12l226-226q11-11 11-28t-11-28q-11-11-28-11t-28 11L424-408Zm56 328q-83 0-156-31.5T197-197q-54-54-85.5-127T80-480q0-83 31.5-156T197-763q54-54 127-85.5T480-880q83 0 156 31.5T763-763q54 54 85.5 127T880-480q0 83-31.5 156T763-197q-54 54-127 85.5T480-80Z"/></svg> Gewusst</button>
+          </div>
+          <div class="quiz-actions" id="revealActions">
+            <button class="answer-button" id="revealButton" type="button">Lösen</button>
+          </div>
+        </div>
+        <p class="hint-text" id="quizHint" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="screen" id="finishScreen" data-back-target="modeScreen" data-training-complete hidden aria-labelledby="finishTitle">
+      <div class="finish-card" id="finishCard">
+        <div class="finish-undo-actions" id="finishUndoActions" hidden></div>
+        <div class="finish-icon" id="finishIcon" aria-hidden="true">✓</div>
+        <div class="eyebrow">Geschafft</div>
+        <h1 id="finishTitle">Fertig für heute!</h1>
+        <p class="finish-copy" id="finishCopy"></p>
+        <details class="settings-card finish-words" id="hardWordsDetails" hidden>
+          <summary class="settings-toggle"><h2 id="hardTitle">Diese Wörter waren am schwierigsten:</h2></summary>
+          <ol class="hard-list" id="hardList"></ol>
+          <div class="finish-actions" id="hardPracticeActions" hidden></div>
+        </details>
+        <div class="repeat-again" id="repeatAgain" hidden>
+          <h2>Gleiche Auswahl wiederholen?</h2>
+          <p>Dieselben Wörter erneut üben.</p>
+          <button class="primary-button" id="repeatAgainButton" type="button">Gleiche Auswahl wiederholen</button>
+        </div>
+        <div class="finish-actions" id="finishActions"></div>
+      </div>
+    </section>
+    <article id="grammarPrintSheet" class="grammar-print-sheet" data-copy-allowed></article>
+      <section class="screen local-topic-screen irregular-screen" id="irregularTheoryScreen" hidden data-back-target="englishScreen"><h1>Irregular Verbs</h1><p>Lerne Grundform, Past Simple und Past Participle. In der Tabelle ergänzt du die beiden Vergangenheitsformen mit der Tastatur. Bei Varianten genügt eine passende Form.</p><p>Die Auswahl beginnt mit grundlegenden Alltagsverben. Größere Listen ergänzen seltenere und zusammengesetzte Verben.</p><div class="irregular-table-wrap"><table class="irregular-table"><thead><tr><th>Grundform</th><th>Past Simple</th><th>Past Participle</th></tr></thead><tbody id="irregularTheoryRows"></tbody></table></div><button class="primary-button" id="irregularTheoryTasksButton" type="button">Aufgaben starten</button></section>
+    <section class="screen local-topic-screen irregular-screen" id="irregularSettingsScreen" hidden data-back-target="englishScreen" aria-labelledby="irregularSettingsTitle">
+      <div class="intro portal-intro"><h1 id="irregularSettingsTitle" tabindex="-1">Irregular Verbs</h1></div>
+      <div id="irregularTaskOptions">
+        <p>Wähle die wichtigsten Verben oder deine eigene Liste.</p>
+        <div class="irregular-presets" role="group" aria-label="Vorbereitete Listen">
+          <button type="button" class="secondary-button" id="irregularPreset50" aria-pressed="true">Wichtigste 50</button>
+          <button type="button" class="secondary-button" id="irregularPreset100" aria-pressed="false">Wichtigste 100</button>
+          <button type="button" class="secondary-button" id="irregularPreset200" aria-pressed="false">Wichtigste 200</button>
+          <button type="button" class="secondary-button" id="irregularPreset300" aria-pressed="false">Wichtigste 300</button>
+        </div>
+        <label for="irregularSource">Liste</label><select id="irregularSource"><option value="catalog">Wichtigste Verben · 300</option></select>
+        <label for="irregularCount">Anzahl der Verben</label><input id="irregularCount" type="text" inputmode="numeric" pattern="[0-9]*" value="50" maxlength="4">
+        <div class="custom-list-actions"><button id="irregularNewListButton" class="secondary-button" type="button">Eigene Liste erstellen</button><button id="irregularEditListButton" class="secondary-button" type="button" hidden>Liste bearbeiten</button></div>
+        <div class="selection-actions"><button id="irregularStartButton" class="primary-button" type="button">Start</button></div>
+      </div>
+      <div class="custom-list-form" id="irregularListEditor" hidden>
+        <div class="custom-form-field">
+          <label for="irregularListName">Name der Liste</label>
+          <input id="irregularListName" maxlength="82" type="text" autocomplete="off">
+        </div>
+        <details class="custom-text-import settings-card custom-entry-option" id="irregularAIEntry">
+          <summary class="settings-toggle">Verben mit KI einfügen</summary>
+          <div class="custom-text-import-body">
+            <p>Eine Zeile pro Verb: Grundform | Past Simple | Past Participle.</p>
+            <details><summary>Vorlage mit einer KI in Text umwandeln</summary>
+              <p>Verwende den Prompt bei einer KI deiner Wahl und füge die Antwort unten ein.</p>
+              <label for="irregularAIPrompt">Prompt für deine KI</label>
+              <textarea id="irregularAIPrompt" readonly rows="6"></textarea>
+              <button class="secondary-button" id="irregularPromptCopyButton" type="button">Prompt kopieren</button>
+              <p id="irregularPromptStatus" role="status"></p>
+            </details>
+            <label for="irregularTextInput">Verbformen</label>
+            <textarea id="irregularTextInput" rows="6" maxlength="1300000" placeholder="go | went | gone&#10;write | wrote | written" autocapitalize="none" spellcheck="false"></textarea>
+            <div class="custom-list-actions"><button class="secondary-button" id="irregularTextPreviewButton" type="button">Vorschau prüfen</button><button class="secondary-button" id="irregularTextClearButton" type="button">Text leeren</button></div>
+            <p id="irregularTextStatus" role="status" aria-live="polite"></p>
+            <div id="irregularTextPreview"></div>
+            <button class="primary-button" id="irregularTextApplyButton" type="button" hidden disabled>Verben in die Liste übernehmen</button>
+          </div>
+        </details>
+        <details class="settings-card custom-entry-option" id="irregularKeyboardEntry">
+          <summary class="settings-toggle">Mit der Tastatur eingeben</summary>
+          <div class="custom-keyboard-body">
+            <div class="custom-section-heading"><h2>Deine Verben</h2><p>Trenne Varianten mit /.</p></div>
+            <div class="custom-word-rows" id="irregularEditRows"></div>
+            <button id="irregularAddRowButton" class="small-action custom-add-word" type="button">Verb hinzufügen</button>
+          </div>
+        </details>
+        <div class="custom-save-area"><div class="custom-save-actions"><button id="irregularCancelListButton" class="secondary-button" type="button">Abbrechen</button><button id="irregularSaveListButton" class="primary-button" type="button">Liste speichern</button></div></div>
+      </div>
+      <p id="irregularSetupStatus" role="status" aria-live="polite"></p>
+    </section>
+    <section class="screen local-topic-screen irregular-screen" id="irregularPracticeScreen" hidden data-back-target="irregularSettingsScreen"><h1 id="irregularPracticeTitle">Irregular Verbs</h1><form id="irregularAnswerForm"><div class="irregular-table-wrap"><table class="irregular-table"><thead><tr><th>Grundform</th><th>Past Simple</th><th>Past Participle</th></tr></thead><tbody id="irregularRows"></tbody></table></div><p id="irregularPracticeStatus" role="status" aria-live="polite"></p><div class="selection-actions"><button id="irregularCheckButton" class="primary-button" type="submit">Prüfen</button><button id="irregularFinishButton" class="primary-button" type="button" hidden>Ergebnis ansehen</button></div></form></section>
+    <section class="screen local-topic-screen irregular-screen" id="irregularResultScreen" hidden data-back-target="irregularSettingsScreen"><h1>Geschafft</h1><p id="irregularResultSummary"></p><div class="irregular-result-actions"><button id="irregularAgainButton" class="primary-button" type="button">Gleiche Auswahl wiederholen</button><button id="irregularWrongButton" class="secondary-button" type="button">Falsche noch einmal üben</button><button id="irregularChooseButton" class="secondary-button" type="button">Neue Auswahl</button></div></section>
+
+  <aside id="privacyBanner" role="region" aria-labelledby="privacyBannerTitle" hidden>
+    <h2 id="privacyBannerTitle">Datenschutz &amp; Cookies</h2>
+    <p>Du entscheidest, ob du optionale Dienste zulassen möchtest. Die Lernfunktionen bleiben verfügbar.</p>
+    <div class="privacy-actions">
+      <button id="privacyBannerAccept" class="secondary-button" type="button">Alle akzeptieren</button>
+      <button id="privacyBannerReject" class="secondary-button" type="button">Alle ablehnen</button>
+      <button id="privacySettingsLink" class="secondary-button" type="button">Einstellungen</button>
+    </div>
+    <p id="privacyBannerStatus" role="status"></p>
+  </aside>
+
+</main>
+
+  <dialog class="cloud-dialog cloud-welcome" id="cloudWelcome" aria-labelledby="cloudWelcomeTitle" aria-describedby="cloudWelcomeDescription" hidden>
+    <button class="cloud-welcome-close" id="cloudWelcomeClose" type="button" aria-label="Anmeldefenster schließen">×</button>
+    <span class="eyebrow">Willkommen bei learnsth</span>
+    <h2 id="cloudWelcomeTitle">Wo möchtest du lernen?</h2>
+    <p id="cloudWelcomeDescription">Mit Google auf deinen Geräten oder ohne Konto nur hier. Offline-Dateien speichert die installierte App.</p>
+    <div class="cloud-actions">
+      <button class="primary-button" id="cloudWelcomeSignIn" type="button">Mit Google anmelden</button>
+      <button class="secondary-button" id="cloudWelcomeLater" type="button">Auf diesem Gerät</button>
+    </div>
+    <p class="cloud-welcome-note">Alle Funktionen findest du in den Einstellungen.</p>
+    <p id="cloudWelcomeStatus" role="status" aria-live="polite"></p>
+  </dialog>
+  <dialog class="cloud-dialog" id="cloudDecision" aria-labelledby="cloudDecisionTitle" hidden>
+    <h2 id="cloudDecisionTitle">Cloud-Stand laden</h2>
+    <p id="cloudDecisionInfo" role="status" aria-live="polite"></p>
+    <div class="cloud-actions">
+      <button class="primary-button" id="cloudUseLocal" type="button" hidden>Lernstand übernehmen</button>
+      <button class="secondary-button" id="cloudRetry" type="button">Erneut versuchen</button>
+      <button class="secondary-button" id="cloudCancel" type="button">Abmelden</button>
+    </div>
+  </dialog>
+{{build:firebase-config}}
+{{build:firebase}}
+{{build:privacy-catalog}}
+{{build:privacy-consent}}
+{{build:browser-storage}}
+{{build:cloud-workspace}}
+{{build:cloud-merge}}
+{{build:cloud-sync}}
+{{build:mode-error-rules}}
+{{build:progress-store}}
+{{build:motion}}
+
+{{build:custom-store}}
+
+{{build:ocr-image}}
+
+{{build:ocr-parser}}
+
+{{build:ocr-bridge}}
+
+  <script>
+{{build:app-script}}  </script>
+{{build:offline-loader}}
+</body>
+</html>

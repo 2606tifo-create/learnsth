@@ -1,0 +1,152 @@
+learnsth · V 3.0 · Eigene Vokabeln und kostenloser Fotoimport
+
+JPG-Korrektur
+JPGs werden anhand ihres tatsächlichen Bildinhalts erkannt, auch wenn der
+Dateiöffner einen abweichenden oder leeren Dateityp meldet. Wenn der erste
+Bilddecoder scheitert, wird das Foto mit dem normalen lokalen Bilddecoder
+erneut gelesen. Vor der Erkennung wird es als PNG vorbereitet und als Bildbytes
+übergeben. Fehler unterscheiden Bildlesen, Laden und Starten der Engine sowie
+Texterkennung; unter Fehlerdetails anzeigen steht der lokale technische Grund.
+Gedruckte JPEG-Testlisten, progressive JPGs und Kamera-EXIF-Ausrichtung wurden
+mit der echten OCR-Engine und simulierter Browser-Bildnormalisierung geprüft.
+
+Betreiber-Vorschau und Sicherung
+Öffne learnsth-offline.html in Chrome. Diese einzelne Datei enthält die
+Website, alle Schulvokabeln, Icons und die vollständige Fotoerkennung. Sie ist
+wegen der eingebetteten Texterkennung ungefähr 24 MB groß. Der normale Einstieg
+index.html bleibt klein und lädt die Erkennung erst beim Fotoimport.
+Diese Datei wird in den Einstellungen nicht als App-Download angeboten.
+Nutzer installieren learnsth über das Chrome-Menü der HTTPS-Website.
+Eine Chat-Vorschau kann die lokale Engine blockieren. Prüfe den Fotoimport
+daher direkt in Chrome oder auf deiner Netlify-Website. Bei einer blockierten
+Engine werden der Hinweis und die lokalen Fehlerdetails angezeigt.
+
+Bei Netlify hochladen
+1. learnsth-v3.0.zip entpacken.
+2. Den gesamten entpackten Ordner bei deiner bestehenden Netlify-Website
+   hochladen. index.html liegt direkt im Hauptordner; icons/ und ocr/ gehören dazu.
+3. Kein Build-Befehl, keine Datenbank, keine API-Schlüssel und keine Konten nötig.
+4. Verwende dieselbe Website-Adresse, denselben Browser und dasselbe Gerät,
+   damit dein bisheriger lokal gespeicherter Lernfortschritt erreichbar bleibt.
+Die Änderungen sind vorbereitet und wurden nicht öffentlich hochgeladen.
+
+Neue Navigation
+Startseite → Englisch → Vokabeln → Schulvokabeln oder Eigene Vokabeln.
+Schulvokabeln enthalten unverändert alle bisherigen Klassen, Units und Wörter.
+Mathematik enthält Kopfrechnen. Deutsch und Grammatik sind noch nicht verfügbar.
+Der Zurück-Button geht eine Ebene zurück. Startseite ist außerhalb laufender
+Übungen erreichbar. Dashboard und Vollbild findest du in den Einstellungen.
+Das Help Center erklärt dort die Speicherung deiner Daten. Update Sheets und
+Übung fortsetzen bleiben vorhanden. Alle bisherigen Updates
+stehen weiterhin im Update Sheet einschließlich der neuen eigenen Vokabeln.
+
+Eigene Liste erstellen
+1. Eigene Vokabeln → Neue Vokabelliste.
+2. Name eingeben; die Schulklasse ist freiwillig.
+3. Wörter von Hand eintragen oder Foto aufnehmen / Bild auswählen.
+4. Beim Foto prüfen, welche Sprache links steht. Bei einer Schulbuchseite mit
+   einer rechten Beispielspalte Drei Spalten auswählen; sonst Zwei Spalten.
+   Danach Vokabeln erkennen drücken.
+5. Alle Vorschläge und Übersetzungen prüfen und bei Bedarf bearbeiten,
+   entfernen oder ergänzen. Unklare Zeilen sind markiert. Der erkannte Originaltext
+   ist zusätzlich einsehbar. Die Reihenfolge folgt dem Foto von oben nach unten.
+6. Liste speichern oder Speichern und lernen bestätigt die Liste. Vorher wird
+   nichts gespeichert. Nur Zeilen mit Wort und Übersetzung können gespeichert
+   werden; völlig leere Zeilen werden weggelassen.
+7. Unter Öffnen & bearbeiten kannst du deine Liste später umbenennen, erweitern,
+   korrigieren oder Wörter entfernen. Löschen einer Liste erfordert Bestätigung.
+
+Fotoerkennung und Datenschutz
+Die kostenlose Open-Source-Bibliothek Tesseract.js 7.0.0 verarbeitet das Foto
+direkt im Browser auf deinem Gerät. Die Website lädt keine Fotos auf einen
+Server hoch und speichert keine Fotos. Es gibt keine kostenpflichtigen APIs,
+Abonnements, Benutzerkonten, externen Übersetzungsdienste oder zusätzlichen
+laufenden OCR-Kosten. Die Engine- und Sprachdateien liegen in diesem Paket.
+Beim ersten Fotoimport über Netlify werden ausschließlich diese statischen
+Dateien von deiner Website geladen. Es wird kein Laufzeit-CDN verwendet.
+Normale Netlify-Hostingbedingungen und deren Nutzungslimits gelten weiterhin.
+
+Gedruckte, gerade und gut lesbare Englisch-Deutsch-Listen mit zwei Spalten
+funktionieren am besten. JPG, PNG und WebP bis 30 MB werden unterstützt;
+das Foto wird lokal für die Erkennung verkleinert. Der Kamera-Button verwendet
+die Kameraauswahl deines Geräts; auf Computern kann stattdessen der Dateiöffner
+erscheinen. HEIC-Bilder gegebenenfalls zuerst als JPG/PNG speichern.
+Handschrift, schiefe oder unscharfe Fotos, mehrere Tabellen nebeneinander,
+kleine Schrift und mehrzeilige Übersetzungen können Korrekturen erfordern.
+Bei Drei Spalten werden die beiden linken Spalten anhand ihrer Zeilenpositionen
+zugeordnet, mehrzeilige Einträge nach Möglichkeit zusammengeführt und die rechte
+Beispielspalte ausgelassen. Alle Vorschläge müssen kontrolliert werden; einzelne
+Wörter können fehlen. Der vollständige OCR-Text bleibt einsehbar.
+Eine perfekte automatische Zuordnung bei beliebigen Fotos ist nicht garantiert.
+Die Übersetzungen müssen bereits auf dem Foto stehen; fehlende Übersetzungen
+werden nicht erfunden. Unsichere oder unvollständige Zeilen bleiben bearbeitbar.
+Du kannst die Erkennung abbrechen. Temporäre Bild-/Worker-Dateien werden danach
+freigegeben. Pro Liste sind bis zu 2000 Vokabeln möglich.
+
+Mit den vorhandenen Lernmodi üben
+Wähle bei einer eigenen Liste Lernen oder Speichern und lernen.
+Danach werden dieselben Lernkarten und derselbe Schreibmodus verwendet wie
+bei Schulvokabeln. Fehlerwörter, Antwortkontrolle, Auswertung, Dashboard,
+Rückgängig, schwierige Wörter, Übung fortsetzen und exakte Wiederholung
+verwenden die bestehenden Lernfunktionen. Es wurden keine neuen Modi gebaut.
+Eigene Listen können in Originalreihenfolge oder zufällig geübt werden.
+Die Schulvokabeln behalten ihre bisherige zufällige Reihenfolge.
+Gleiche Auswahl wiederholen wiederholt nur die tatsächlich geübte Auswahl.
+
+Lokale Speicherung
+Eigene Listen werden dauerhaft in localStorage im selben Browser auf demselben
+Gerät gespeichert. Es gibt keine neue Datenbank und keine Geräte-Synchronisierung.
+Die bisherige Speicherarchitektur und die bisherigen Fortschrittsschlüssel bleiben.
+Alte Wortfassungen bleiben intern erhalten, damit Bearbeiten oder Löschen einer
+Liste den Lernfortschritt und eine laufende Übung nicht beschädigt. Nach dem
+Bearbeiten eines Wortes wird dessen neue Fassung als neue Vokabel behandelt.
+Bei vollem oder gesperrtem Speicher bleibt der Entwurf offen und eine Fehlermeldung
+erscheint. Privates Surfen oder das Löschen von Website-Daten kann lokale Daten
+entfernen. Eine lokal geöffnete HTML-Datei verwendet einen anderen Speicherbereich
+als die Netlify-Adresse. Website-Updates löschen keine Lernfortschritte.
+
+Offline lernen und als App installieren
+1. Öffne deine Netlify-Adresse in Chrome mit Internet.
+2. Einstellungen → Offline & App → Offline speichern, bis „Bereit“ erscheint.
+3. Chrome-Menü ⋮ → Zum Startbildschirm hinzufügen → App installieren.
+4. Öffne die App einmal und prüfe danach im Flugmodus eine Lernkarte.
+5. Für Fotoerkennung ohne Internet zusätzlich im eigenen Listen-Editor
+   Fotoerkennung auch offline nutzen → Fotoerkennung offline speichern wählen.
+   Diese große Vorbereitung ist optional; manuelle Listen und das Lernen
+   benötigen sie nicht. Die einzelne Offline-HTML-Datei enthält die Engine bereits.
+Die installierte App heißt learnsth. Ihre zusätzlichen Vollbild-Schalter werden
+ausgeblendet. App-Fläche und Kameraaussparung hängen von Android und Chrome ab.
+Chromes eigener Vollbild-Hinweis lässt sich von einer Website nicht verkürzen.
+
+Design und Open Source
+Die neue Gestaltung verwendet ruhige helle Flächen, einen neutralen Dunkelmodus,
+Systemschrift und eigene CSS-Elemente. Deine Akzentfarbe bleibt wählbar.
+Auswahl, Einstellungen, Lernkarten, schriftlicher Test und Mathematik haben
+abgestimmte Abstände und Bedienelemente. Es werden keine neuen Bilder,
+Schriftarten oder externen Dienste benötigt.
+
+Oben stehen Zurück-Pfeil, Startseite und Einstellungen kompakt nebeneinander.
+Version und Made by tifo stehen klein oben in den Einstellungen. Unter Update
+Sheets klappst du Version 3.0, 2.1 oder 2.0 Beta und danach einzelne Neuerungen
+auf. Alle bisherigen Update-Texte bleiben erhalten; Große Ansicht öffnet sie
+bei Bedarf auf einer eigenen Leseseite.
+
+Das bestehende V-3.0-Design bleibt einheitlich: Tailwind CSS lokal kompiliert,
+Motion lokal eingebunden, Systemschrift, echtes Weiß im hellen Modus,
+Graphit im Dark Mode und deine Akzentfarbe. Die neuen Seiten passen dazu.
+Mobile Wortzeilen stehen untereinander, Buttons bleiben gut bedienbar,
+es gibt keinen schwebenden Speicherbereich über den Wörtern. Tastaturfokus,
+Formularbeschriftungen und reduzierte Bewegung werden berücksichtigt.
+Lizenztexte stehen in OPEN-SOURCE-LICENSES.txt und im Ordner ocr/.
+
+Prüfungen
+Die bisherigen Schulvokabeln und alten Speicher-Schlüssel wurden mit dem
+vorherigen Stand verglichen. Eigene Listen wurden mit isoliertem Speicher und
+simulierten Browser-Schnittstellen erstellt, bearbeitet, neu geladen und in
+beiden vorhandenen Modi getestet, einschließlich Fehlerwörtern, Rückgängig,
+exakter Wiederholung und Fortsetzen nach Listenänderungen. Die tatsächliche
+Tesseract-Engine erkannte gedruckte PNG-Testtabellen in beiden Sprachreihenfolgen.
+Auch der vollständige portable Blob-Worker-Ablauf wurde mit der echten Engine
+ohne externe Anfragen geprüft. Offline-Dateien, ZIP-Inhalt und Skripte wurden
+kontrolliert. Das sichtbare Layout und die echte Handy-Kamera sind hier noch
+nicht auf deinem Android-Gerät oder deiner öffentlichen Netlify-Seite geprüft.

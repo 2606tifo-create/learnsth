@@ -1,0 +1,5 @@
+# Archiv: Vokabel-Papiertest mit OCR
+
+Unveränderte Quellen vor der vom Betreiber beauftragten manuellen Selbstkontrolle,29.10.2026. Diese Dateien sind nicht als Appmodule registriert und werden nicht ausgeführt. Vollständiger geprüfter Vorzustand: outputs/sicherung-vor-papier-cloud-foto-20261029.zip.
+
+Für spätere Arbeit: Papiercontroller/View/Codec und die Papierabschnitte der archivierten baseline.html gemeinsam betrachten; alte Integrationstests sind als Forschungsreferenz erhalten. OCR selbst liegt weiter unter work/custom/ocr*.js und die geprüften Modelle/Worker unter work/v30/assets/ocr. Grammatik und gegebenenfalls eigene Listen nutzen dieselbe Brücke weiter; keine Dateien oder Caches löschen. Abhängigkeiten, Services/Moduleinbau und Speicherverträge in BUILD.md/AGENTS.md beachten. Nicht diese alten Dateien blind über aktuelle Quellen kopieren: spätere Fehlerkorrekturen (insbesondere Cloudliteral-Flag) sowie aktuelle Datenformate bewahren und Restore separat testen. Handschrift bleibt unzuverlässig; das Archiv verspricht keine funktionierende Handschrifterkennung.

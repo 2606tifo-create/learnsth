@@ -1,0 +1,87 @@
+"use strict";
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const ctx=vm.createContext({});for(const file of ['music-figure','tracing-catalog','tracing-rules'])vm.runInContext(fs.readFileSync('work/v30/app/'+file+'.js','utf8'),ctx);
+const catalog=vm.runInContext('createTracingCatalog()',ctx),rules=vm.runInContext('createTracingRules(createTracingCatalog())',ctx),plain=v=>JSON.parse(JSON.stringify(v));
+assert.equal(catalog.filter(e=>e.mode==='clefs').length,2);
+assert.deepEqual(plain(catalog.filter(e=>e.mode==='letters').map(e=>e.label)).sort(),'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyzÄÖÜäöüẞß'.split('').sort());
+for(const entry of catalog){
+ assert.ok(entry.strokes.length>0&&entry.strokes.length<=12,entry.id);assert.ok(entry.strokes.every(s=>s.length>1&&s.every(p=>p.every(Number.isFinite))));
+ const good=rules.evaluate(entry.id,entry.strokes);assert.equal(good.correct,true,entry.label+' exact trace');
+ assert.equal(rules.evaluate(entry.id,[]).correct,false,entry.label+' empty');
+ assert.equal(rules.evaluate(entry.id,[[[5,5],[230,230],[5,230],[230,5]]]).correct,false,entry.label+' unrelated scribble');
+ assert.equal(rules.evaluate(entry.id,entry.strokes.map(s=>s.map(([x,y])=>[x+30,y]))).correct,false,entry.label+' misplaced trace');
+}
+assert.equal(rules.evaluate('upper-A',[catalog.find(e=>e.id==='upper-A').strokes[0]]).correct,false,'Missing crossbar is incomplete');
+for(const strokes of [[[[NaN,2],[2,3]]],[[[241,2],[2,3]]],Array.from({length:65},()=>[[1,1],[2,2]]),[Array.from({length:2049},()=>[1,1])]])assert.throws(()=>rules.evaluate('upper-A',strokes));
+assert.throws(()=>rules.evaluate('unknown',[]));
+const s=rules.start('letters',['upper-A','lower-z']);assert.deepEqual(plain(s.ids),['upper-A','lower-z']);assert.ok(Object.isFrozen(s.ids));assert.throws(()=>rules.start('letters',['treble']));assert.throws(()=>rules.start('letters',[]));
+assert.equal(s.boards.length,3,'The established count remains the default');
+for(const count of [1,2,5,10]) {
+ const round=rules.start('letters',['upper-A','lower-z'],count);
+ assert.equal(round.boards.length,count,'A letter has exactly its chosen number of repetitions');
+ assert.equal(new Set(round.boards).size,count,'Each repetition has independent ink');
+}
+for(const count of [0,1.5,11,"2"])assert.throws(()=>rules.start('letters',['upper-A'],count));
+assert.equal(rules.start('clefs',['bass']).boards.length,3);
+const point=rules.point(150,200,{left:50,top:100,width:200,height:200});assert.deepEqual(plain(point),[120,120]);assert.throws(()=>rules.point(1,1,{left:0,top:0,width:0,height:100}));
+console.log('PASS 60 letters and two shared clefs, exact/empty/misplaced/scribbled/partial paths, bounded finite points, frozen exact selection and coordinate normalization');
+async function ui(){
+ const {loadSources,renderApplication}=require('./build-assembly.cjs'),{createApp}=require('./dom-harness.cjs'),path=require('node:path');
+ const html=renderApplication(loadSources(process.cwd()),{css:'',motion:'',version:'trace-test',readAsset:file=>fs.readFileSync(path.join('work/v30/assets',file))});
+ const stack=[null];let cursor=0,app;const history={get state(){return stack[cursor];},replaceState(s){stack[cursor]=structuredClone(s);},pushState(s){stack.splice(cursor+1);stack.push(structuredClone(s));cursor++;},go(delta){const n=cursor+delta;if(n<0||n>=stack.length)return;cursor=n;app.dispatchWindow('popstate',{state:stack[cursor]});},back(){this.go(-1);},forward(){this.go(1);}};
+ app=createApp(html,new Map(),'browser',{configureStorage(_raw,_ctx,win){win.history=history;}});const get=app.get,session=mode=>app.run('tracingController.session('+JSON.stringify(mode)+')'),before=app.run('JSON.stringify([ratingHistory,wordProgress,queue,resumableExercise])');
+ assert.ok(get('musicTraceButton')&&get('abcTraceButton'),'Both subjects have their own tracing entrance');
+ await get('abcTraceButton').click();assert.equal(get('tracingStartButton').disabled,true);const inputs=()=>get('tracingChoiceList').querySelectorAll('input');assert.equal(inputs().length,60);
+ const choice=id=>inputs().find(input=>input.value===id);
+ const list=get('tracingChoiceList');
+ const pointer=(target,buttons=1)=>({target,pointerType:'mouse',pointerId:7,isPrimary:true,button:0,buttons});
+ await list.dispatch('pointerdown',pointer(choice('upper-A')));
+ await list.dispatch('pointerover',pointer(choice('upper-B')));
+ await list.dispatch('pointerover',pointer(choice('upper-C')));
+ await list.dispatch('pointerover',pointer(choice('upper-A')));
+ app.dispatchWindow('pointerup',pointer(choice('upper-A'),0));
+ let prevented=false;
+ await list.dispatch('click',{target:choice('upper-A'),detail:1,preventDefault(){prevented=true;}});
+ assert.equal(prevented,true,'Releasing over the starting letter does not toggle it again');
+ assert.deepEqual(inputs().filter(input=>input.checked).map(input=>input.value),['upper-A','upper-B','upper-C'],'One drag paints each visited letter once');
+ await list.dispatch('pointerdown',pointer(choice('upper-A')));
+ await list.dispatch('pointerover',pointer(choice('upper-B')));
+ app.dispatchWindow('pointerup',pointer(choice('upper-B'),0));
+ await list.dispatch('pointerover',pointer(choice('upper-D')));
+ assert.deepEqual(inputs().filter(input=>input.checked).map(input=>input.value),['upper-C'],'Starting on a selected letter erases only during the drag');
+ await get('tracingClearSelection').click();
+ const select=async id=>{const input=inputs().find(i=>i.value===id);input.checked=true;await input.dispatch('change');};await select('upper-A');await select('lower-z');await get('tracingStartButton').click();
+ assert.equal(app.run('currentScreen.id'),'tracingPracticeScreen');assert.deepEqual(plain(session('letters').ids),['upper-A','lower-z']);assert.equal(get('tracingBoards').querySelectorAll('svg').length,3);
+ assert.equal(app.run('isActiveLearningScreen()'),true,'Tracing participates in existing learning-time tracking');
+ const stroke=async(board,points,cancel=false)=>{const svg=get('tracingBoards').querySelectorAll('svg')[board],event=p=>({pointerId:1,button:0,isPrimary:true,clientX:p[0]/240*320,clientY:p[1]/240*48});await svg.dispatch('pointerdown',event(points[0]));for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],steps=Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4);for(let n=1;n<=steps;n++)await svg.dispatch('pointermove',event(a.map((v,k)=>v+(b[k]-v)*n/steps)));}await svg.dispatch(cancel?'pointercancel':'pointerup',event(points.at(-1)));};
+ await stroke(0,[[45,190],[120,45]],true);assert.equal(session('letters').boards[0].length,0,'Canceled pointer does not save ink');
+ await get('tracingCheckButton').click();assert.equal(session('letters').checked,false);
+ const replaced=get('tracingBoards').querySelectorAll('svg')[0];await stroke(0,catalog.find(e=>e.id==='upper-A').strokes[0]);const ink=JSON.stringify(session('letters'));await replaced.dispatch('pointerdown',{pointerId:1,button:0,clientX:80,clientY:12});await replaced.dispatch('pointerup',{pointerId:1,button:0,clientX:100,clientY:24});assert.equal(JSON.stringify(session('letters')),ink,'Replaced same-letter canvas cannot append a stale stroke');
+ await get('tracingBoards').querySelectorAll('button').find(b=>b.dataset.traceClear==='0').click();
+ await stroke(0,catalog.find(e=>e.id==='upper-A').strokes[0]);
+ const drawing=JSON.stringify(session('letters'));history.back();assert.equal(app.run('currentScreen.id'),'tracingSettingsScreen');history.forward();assert.equal(app.run('currentScreen.id'),'tracingPracticeScreen');assert.equal(JSON.stringify(session('letters')),drawing,'History preserves exact ink');
+ await get('tracingBoards').querySelectorAll('button').find(b=>b.dataset.traceUndo==='0').click();assert.equal(session('letters').boards[0].length,0);
+ const completedBoards=session('letters').boards;let oldCanvas;
+ for(let board=0;board<3;board++)for(const line of catalog.find(e=>e.id==='upper-A').strokes){oldCanvas=get('tracingBoards').querySelectorAll('svg')[board];assert.equal(oldCanvas.closest('.trace-board').hidden,false,'Only current repetition can draw');await stroke(board,line);}
+ assert.equal(completedBoards[0].length,2);assert.equal(session('letters').complete,1);assert.equal(session('letters').ids[session('letters').index],'lower-z','Last stroke advances immediately');
+ const nextBefore=JSON.stringify(session('letters'));await oldCanvas.dispatch('pointerdown',{pointerId:1,button:0,clientX:10,clientY:10});await oldCanvas.dispatch('pointerup',{pointerId:1,button:0,clientX:20,clientY:20});assert.equal(JSON.stringify(session('letters')),nextBefore,'Detached canvas cannot write into next letter');
+ const frozen=JSON.stringify(session('letters'));await get('homeButton').click();await get('homeResumeButton').click();assert.equal(JSON.stringify(session('letters')),frozen);
+ await get('abcTraceButton').click();get('tracingRepetitions').value='5';await get('tracingRepetitions').dispatch('change');
+ await get('tracingStartButton').click();assert.equal(session('letters').boards.length,5);
+ for(let index=0;index<5;index++)for(const line of catalog.find(e=>e.id==='upper-A').strokes)await stroke(index,line);
+ assert.equal(session('letters').ids[session('letters').index],'lower-z');
+ assert.equal(session('letters').boards.length,5,'The next letter retains the chosen repetitions');
+ const adjusted=JSON.stringify(session('letters'));
+ await get('musicTraceButton').click();assert.equal(inputs().length,2);assert.equal(get('tracingRepetitionChoice').hidden,true);await select('bass');await get('tracingStartButton').click();assert.equal(session('clefs').ids[0],'bass');assert.equal(session('clefs').boards.length,3);assert.equal(JSON.stringify(session('letters')),adjusted,'Independent Music/ABC tab sessions');
+ const held=get('tracingBoards').querySelectorAll('svg')[0],heldBefore=JSON.stringify(session('clefs'));
+ app.run('cloudUser={uid:"foreign-tracing"};guardLocalTopicOwner()');assert.equal(app.run('currentScreen.id'),'tracingSettingsScreen');assert.equal(session('clefs'),null);assert.equal(get('tracingBoards').children.length,0,'No stale private ink left on foreign account page');
+ await held.dispatch('pointerdown',{pointerId:1,button:0,clientX:90,clientY:90});await held.dispatch('pointerup',{pointerId:1,button:0,clientX:100,clientY:100});app.run('cloudUser=null');assert.equal(JSON.stringify(session('clefs')),heldBefore);
+ assert.equal(app.run('JSON.stringify([ratingHistory,wordProgress,queue,resumableExercise])'),before,'Tracing does not write learner journals');
+ const workspace=require('./cloud-workspace.js'),raw=new Map(),accountSession=workspace.memory({}),uid='synthetic-tracing-owner';
+ const storage={get length(){return raw.size;},key:i=>[...raw.keys()][i]??null,getItem:k=>raw.get(k)??null,setItem:(k,v)=>raw.set(k,String(v))};
+ const seed=workspace.create(storage,accountSession,{uuid:()=> 'tracing-generation-one'});seed.adopt(uid,{},{});
+ const account=createApp(html,raw,'browser',{configureStorage(_raw,_ctx,win){win.sessionStorage=accountSession;}});account.run('cloudAwaiting=false;cloudUser={uid:"synthetic-tracing-owner"}');await account.get('musicTraceButton').click();const bass=account.get('tracingChoiceList').querySelectorAll('input').find(i=>i.value==='bass');bass.checked=true;await bass.dispatch('change');await account.get('tracingStartButton').click();
+ const owned=account.run('tracingController.session()'),ownedBefore=JSON.stringify(owned);assert.ok(owned);raw.set(seed.metaKey(uid).replace(/sync$/,'generation'),'tracing-generation-two');account.run('guardLocalTopicOwner()');assert.equal(account.run('tracingController.session()'),null);assert.equal(account.run('currentScreen.id'),'tracingSettingsScreen');assert.equal(JSON.stringify(owned),ownedBefore,'Foreign generation leaves original session intact');
+ console.log('PASS 60-letter selection, drag paint and erase, custom repetition counts, guided drawing, independent resume, owner and stale-stroke guards');
+}
+ui().catch(error=>{console.error(error);process.exitCode=1;});

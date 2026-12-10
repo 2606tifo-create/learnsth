@@ -1,0 +1,7 @@
+# Zurückgestellter Fotoimport eigener Vokabellisten
+
+Betreiberauftrag29./30.10.2026: für seine Fotos unzuverlässige Funktion sichern und aus der aktiven Bedienung nehmen. Browserdiagnose auf synthetischem60538: clean.png lieferte alle sechs Drucktextpaare korrekt, ohne Konsolenfehler. Das beweist keine Handschrift-/Kameraqualität. Ohne Betreiberfotos lässt sich deren konkreter Fehler nicht sicher nachstellen. Daher keine Behauptung einer drastisch besseren Erkennung.
+
+Hier unverändert gesichert: ursprünglicher Controller einschließlich lokaler Fotoauswahl/Abbruch/Zuordnung, seine Integrationsregressionen und HTML-Oberfläche. Vollständige vorherige Quellen: outputs/sicherung-vor-papier-cloud-foto-20261029.zip. Gemeinsame Engine/Bildaufbereitung/Parser/Assets/Lizenzen bleiben unter work/custom bzw. work/v30/assets erhalten und werden weiterhin für Grammatik benötigt. Keine Cache-/Listendaten löschen.
+
+Wiederaufnahme: einen getrennten getesteten Foto-Controller aus diesen Funktionen entwickeln, mit aktuellen Konto-/Entwurf- und Importgrenzen verbinden, anschließend eigene reale Druck-/Handschriftbilder mit Zustimmung prüfen. Nicht den ganzen alten Controller/HTML über aktuelle manuelle Eingabe, Textimport oder Cloudkorrektur kopieren. Vor Freigabe Abbruch, späte Ergebnisse, Offline, Datei-/Kameraformate, Reihenfolge und unklare Übersetzungen prüfen. Das Archiv wird nicht als App-Script geladen.

@@ -1,0 +1,113 @@
+/* The selected surface moves independently of the two stable touch targets. */
+:is(.subject-page-tabs, .task-mode-choice) {
+  position: relative;
+  isolation: isolate;
+  --segment-padding: 4px;
+  --segment-gap: 0px;
+  --segment-travel: calc(100% + var(--segment-gap));
+}
+.subject-page-tabs { --segment-gap: 6px; }
+:is(.subject-page-tabs, .task-mode-choice):dir(rtl) {
+  --segment-travel: calc(-100% - var(--segment-gap));
+}
+:is(.subject-page-tabs, .task-mode-choice)::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  box-sizing: border-box;
+  inset: var(--segment-padding) auto;
+  inset-inline-start: var(--segment-padding);
+  inline-size: calc(50% - var(--segment-padding) - var(--segment-gap) / 2);
+  border: 1px solid var(--accent-outline);
+  border-radius: inherit;
+  background: var(--feature);
+  transform: translateX(0);
+  pointer-events: none;
+  transition: none;
+}
+.subject-page-tabs:has(> .subject-page-tab:nth-child(2)[aria-pressed="true"])::before,
+.task-mode-choice:has(input[value="fixed"]:checked)::before {
+  transform: translateX(var(--segment-travel));
+}
+.subject-page-tabs .subject-page-tab[aria-pressed="true"] {
+  background: transparent;
+  border-color: transparent;
+}
+
+.subject-page-tabs .subject-page-tab:focus-visible {
+  outline: 2px solid var(--accent-strong);
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :is(.subject-page-tabs, .task-mode-choice)::before {
+    transition: transform 230ms var(--ui-ease);
+  }
+  .subject-page-tabs[data-slide-from]::before {
+    animation: segment-slide-in 230ms var(--ui-ease);
+  }
+  .subject-page-tabs[data-slide-from="start"] { --segment-start: 0%; }
+  .subject-page-tabs[data-slide-from="end"] { --segment-start: var(--segment-travel); }
+  @keyframes segment-slide-in {
+    from { transform: translateX(var(--segment-start)); }
+  }
+
+  /* Keep summary, open state and keyboard interaction native. */
+  #appContent details[open] > :not(summary) {
+    animation: disclosure-reveal 155ms ease-out;
+  }
+  @keyframes disclosure-reveal {
+    from { opacity: .64; }
+  }
+  @supports (interpolate-size: allow-keywords) and selector(details::details-content) {
+    #appContent details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      overflow-clip-margin: 4px;
+      transition: block-size 210ms var(--ui-ease), opacity 160ms ease-out, content-visibility 210ms allow-discrete;
+    }
+    #appContent details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+    #appContent details[open] > :not(summary) {
+      animation: none;
+    }
+  }
+
+  dialog:is(.cloud-dialog, .accent-color-dialog)[open]:not([hidden]) {
+    animation: navigation-dialog-in 250ms var(--ui-ease);
+  }
+  dialog:is(.cloud-dialog, .accent-color-dialog)[open]::backdrop {
+    animation: navigation-backdrop-in 200ms var(--ui-ease);
+  }
+  @keyframes navigation-dialog-in {
+    from { opacity: 0; transform: translateY(8px); }
+  }
+  @keyframes navigation-backdrop-in {
+    from { opacity: 0; }
+  }
+}
+
+@media (forced-colors: active) {
+  :is(.subject-page-tabs, .task-mode-choice)::before {
+    border-color: Highlight;
+  }
+}
+
+body:not(.home-zoomed, .math-zoomed) #appContent { overflow-x: hidden; }
+
+/* Selection icons respond without moving the card or its hit area. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.subject-card, .module-card, .settings-toggle) > :is(.subject-icon, .module-icon, .settings-category-icon) {
+    transition: scale 210ms var(--ui-ease), rotate 210ms var(--ui-ease),
+      border-radius 320ms var(--ui-ease), transform 320ms var(--ui-ease);
+  }
+  :is(.subject-card, .module-card, .settings-toggle):not(:disabled, .coming-later, [aria-disabled=true]):is(:active, [data-pressed])
+    > :is(.subject-icon, .module-icon, .settings-category-icon) {
+    scale: .9;
+    rotate: -4deg;
+  }
+}

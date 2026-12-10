@@ -1,0 +1,7 @@
+# Irregular-Verbs-Katalog
+
+300 lokale Verben mit beständigen IDs. Reihenfolge ist eine eigene didaktische Auswahl: zuerst grundlegende Alltagsverben, danach weitere Kernverben und Zusammensetzungen. Keine universelle Liste aller englischen unregelmäßigen Verben und keine belegte Rangstatistik behaupten. Presets sind verschachtelte erste50/100/200/300 dieser Reihenfolge. Nur Formdaten, keine fremden Beispielsätze oder Erklärtexte übernommen. Moderne britische und amerikanische Varianten werden ausdrücklich aufgeführt; bei Homonymen ohne Satzkontext gilt jede aufgeführte Form.
+
+Fachlicher Abgleich14.11.2026: [Cambridge, Irregular verbs](https://www.cambridge.org/core/services/aop-file-manager/file/5bd88a176431f1de07115e71/216-Irregular-verbs.pdf), [British Council](https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/irregular-verbs), ergänzend [Collins outwrite](https://www.collinsdictionary.com/dictionary/english/outwrite) und [Cambridge outswim](https://dictionary.cambridge.org/dictionary/english/outswim). Datenprüfungen prüfen300eindeutigeIDs/Grundformen, verschachtelteAuswahlen undbeispielhafteVarianten; sie ersetzenkeinexternesVolllektorat.
+
+EigeneListen: vorhandenerCustomStore mitGrundform imenglish-Feld undPastSimple | PastParticiple imgerman-Feld. Benennung mit[Irregular Verbs] isteineAnzeigehilfe. DieAuswahl erkennt auchumbenannteListen anderDreiformstruktur. KeinneuerSpeicherschlüssel, keineListewirdautomatischumgeschrieben/gelöscht. Eingabevariantenmit/; OriginalIDs/WordhistorienbleibenbeimStore.

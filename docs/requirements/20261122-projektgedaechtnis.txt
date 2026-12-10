@@ -1,0 +1,427 @@
+# learnsth – Zusätzliche Entwicklungsanforderungen und dauerhaftes Projektgedächtnis
+
+## Hauptziel
+
+Ergänze meine zuvor eingefügten Design- und Entwicklungsanforderungen um die folgenden Regeln.
+
+Ziel ist es, sämtliche wichtigen Projektentscheidungen, Entwicklungsstandards, Ideen und Arbeitsfortschritte dauerhaft im learnsth-Projekt zu speichern.
+
+Codex soll diese Informationen auch nach einem neuen Chat, einer Unterbrechung, einem Modellwechsel oder einem Kontingentreset wiederfinden können.
+
+**Wichtig: Meine zuvor eingefügte Anforderungsliste ist die Grundlage. Alle dort enthaltenen Anforderungen müssen erhalten bleiben.**
+
+Arbeite möglichst selbstständig und vermeide unnötige Rückfragen.
+
+---
+
+# 1. Dauerhaftes Projektgedächtnis
+
+Richte ein zuverlässiges, dateibasiertes Projektgedächtnis für learnsth ein.
+
+Dieses soll im bereits bestehenden learnsth-Quellprojekt gespeichert werden, das sich in meinem OneDrive-Ordner befindet.
+
+Verwende relative Dateipfade, damit das Projekt auch nach einem Verschieben weiterhin funktioniert.
+
+Speichere wichtige Informationen nicht ausschließlich im Codex-Chatverlauf.
+
+## Dauerhaft festhalten
+
+- Meine verbindlichen Designregeln
+- Meine verbindlichen Entwicklungsregeln
+- Meine ausdrücklichen Produktentscheidungen
+- Die vorhandenen Funktionen von learnsth
+- Bereits implementierte Aufgabentypen
+- Noch nicht implementierte Ideen
+- Offene Entscheidungen
+- Technische Architekturentscheidungen
+- Wichtige Sicherheitsanforderungen
+- Bekannte Fehler und Einschränkungen
+- Den aktuellen Entwicklungsstand
+- Ergebnisse relevanter Tests
+- Die zuletzt erfolgreich geprüfte Projektversion
+- Die nächsten geplanten Entwicklungsaufgaben
+
+Wichtige neue Informationen sollen bei zukünftigen Entwicklungsaufträgen automatisch in den passenden Projektdateien aktualisiert werden.
+
+Das bedeutet eine Aktualisierung während aktiver Codex-Arbeit, keine selbstständig laufende Hintergrundautomatisierung.
+
+---
+
+# 2. Projektgedächtnis sinnvoll strukturieren
+
+Verwende die vorhandene Dokumentation und ergänze nur tatsächlich fehlende Dateien.
+
+Mögliche Struktur:
+
+| Datei | Inhalt |
+|---|---|
+| AGENTS.md | Zentrale verbindliche Entwicklungsregeln |
+| docs/DESIGN-UX.md | Design- und UX-Standards |
+| docs/LEARNING-CONTENT.md | Lerninhalte und Aufgabentypen |
+| docs/TEST-STRATEGY.md | Teststrategie |
+| Bestehende ARCHITECTURE.md | Architektur und technische Zusammenhänge |
+| docs/PROJECT-DECISIONS.md | Dauerhafte Betreiberentscheidungen |
+| docs/IDEAS-BACKLOG.md | Geplante Funktionen und Ideen |
+| docs/REQUIREMENTS.md | Übersicht meiner persönlichen Anforderungen |
+| work/active/HANDOFF.md | Aktueller Arbeitsstand und Übergaben |
+
+Die Dateinamen sind Vorschläge.
+
+Prüfe vor dem Anlegen, ob bereits geeignete Dokumente existieren.
+
+Erstelle keine unnötigen doppelten Dateien.
+
+AGENTS.md soll kompakt bleiben und auf die jeweils passenden Dokumente verweisen.
+
+Historische Berichte sollen nicht bei jeder neuen Aufgabe vollständig eingelesen werden müssen.
+
+---
+
+# 3. Meine persönlichen Anforderungen vollständig übernehmen
+
+Ich habe zuvor eine umfangreiche Liste mit Design- und Entwicklungsanforderungen eingefügt.
+
+Diese muss vollständig berücksichtigt werden.
+
+## Anforderungen
+
+1. Speichere die ursprüngliche Liste unverändert im Projekt.
+2. Vergleiche alle Punkte mit den bestehenden Regelwerken.
+3. Identifiziere bereits vorhandene Regeln.
+4. Ergänze fehlende Regeln.
+5. Fasse doppelte Anforderungen sinnvoll zusammen.
+6. Verliere dabei keine inhaltlichen Details.
+7. Dokumentiere widersprüchliche Anforderungen.
+8. Verändere meine ausdrücklichen Entscheidungen nicht eigenmächtig.
+9. Berücksichtige neuere ausdrückliche Entscheidungen, wenn sie ältere tatsächlich ersetzen.
+10. Erstelle eine nachvollziehbare Zuordnung zwischen meiner ursprünglichen Liste und den übernommenen Regeln.
+
+Es muss jederzeit überprüfbar bleiben, wo eine bestimmte Anforderung berücksichtigt wurde.
+
+Unterscheide außerdem zwischen:
+
+- Verbindlichen Entwicklungsstandards
+- Verbindlichen Designstandards
+- Bereits getroffenen Produktentscheidungen
+- Geplanten Funktionen
+- Noch offenen Entscheidungen
+
+Geplante Funktionen dürfen nicht automatisch implementiert werden.
+
+---
+
+# 4. Weitere wichtige Entwicklungsanforderungen
+
+Zusätzlich zu meiner Liste gelten folgende Grundsätze.
+
+## 4.1 Datenschutz und Sicherheit
+
+- Benutzerkonten konsequent voneinander trennen.
+- Persönliche Daten schützen.
+- Keine fremden Lernfortschritte zugänglich machen.
+- Bestehende Sicherheitsprüfungen erhalten.
+- Keine unsicheren Änderungen an Firebase vornehmen.
+- Keine produktiven Daten ohne ausdrückliche Zustimmung verändern.
+- Keine Zugangsdaten, API-Schlüssel oder sonstigen Geheimnisse in Entwicklungsdokumentationen speichern.
+
+Bei späteren Schüler- und Lehrerkonten müssen Rollen, Berechtigungen und Datenschutz besonders sorgfältig berücksichtigt werden.
+
+## 4.2 Kosten
+
+learnsth darf für mich als Betreiber keine zusätzlichen Ausgaben verursachen, sofern ich diese nicht ausdrücklich genehmige.
+
+Mein bestehendes ChatGPT-Abonnement ist davon ausgenommen.
+
+Keine eigenmächtige Einführung von:
+
+- Kostenpflichtigen APIs
+- Kostenpflichtigen Cloud-Diensten
+- Zusätzlichen Abonnements
+- Kostenpflichtigen Datenbanken
+- Hosting-Upgrades
+- Nutzungsabhängigen Gebühren
+- Kostenpflichtigen KI-Funktionen
+
+Berücksichtige auch mögliche spätere Kosten bei steigender Nutzerzahl.
+
+Eine Funktion darf nur als garantiert kostenlos bezeichnet werden, wenn dies tatsächlich ausreichend belegt ist.
+
+Bei unklaren Kostenrisiken vorher nachfragen.
+
+## 4.3 Kompatibilität
+
+Neue Funktionen müssen die bestehenden Anforderungen berücksichtigen:
+
+- Netlify-Kompatibilität
+- Offline-Funktion
+- PWA-Funktionalität
+- Bestehende Benutzerkonten
+- Firebase-Synchronisierung
+- Lokale Lernfortschritte
+- Bestehende gespeicherte Daten
+- Bereits entwickelte Aufgaben
+- Vorhandene Statistiken
+- Bestehende Navigationssysteme
+
+Keine stillschweigenden Datenmigrationen.
+
+Keine unbeabsichtigten Funktionsverluste.
+
+---
+
+# 5. Bestehende Aufgabenformate dokumentieren
+
+Erstelle beziehungsweise verbessere eine übersichtliche Dokumentation aller tatsächlich vorhandenen Aufgabentypen.
+
+Für jeden Aufgabentyp sollen möglichst folgende Informationen auffindbar sein:
+
+- Name
+- Zugehörige Lernbereiche
+- Technische Implementierung
+- Verwendete Komponenten
+- Antwortüberprüfung
+- Fortschrittsberechnung
+- Speichern und Fortsetzen
+- Unterstützte Einstellungen
+- Vorhandene Tests
+- Möglichkeiten zur Wiederverwendung
+
+Wenn später ein neuer Lernbereich entwickelt wird, soll Codex zuerst prüfen, ob ein bestehender Aufgabentyp wiederverwendet werden kann.
+
+**Wenn kein geeigneter Aufgabentyp vorhanden ist, darf Codex nicht eigenmächtig ein völlig neues Aufgabenformat entwickeln.**
+
+Stattdessen sollen zunächst alle eindeutig umsetzbaren Aufgaben erledigt werden.
+
+Anschließend soll Codex die offenen Fragen in einem gemeinsamen Fragenkatalog stellen und nach Möglichkeit eigene Vorschläge anbieten.
+
+---
+
+# 6. Ideen und Entwicklungs-Backlog
+
+Führe eine dauerhafte Übersicht über geplante Funktionen.
+
+Berücksichtige dabei bereits dokumentierte Ideen, beispielsweise:
+
+- Verbesserungen der Fach- und Klassenauswahl
+- Weitere Mathematikthemen
+- Weitere Deutsch- und Englischübungen
+- Musiktheorie und Intervallerkennung
+- Verbesserungen der Vokabelabfrage
+- Normaler und zufälliger Aufgabenmodus
+- Verbesserungen der Smartphone-Bedienung
+- Benutzerdefinierte Hintergründe
+- Langfristig Lehrerkonten und Klassenfunktionen
+- Mögliche Stunden- und Prüfungsplaner
+
+Übernimm weitere bereits vorhandene Ideen aus der Projektdokumentation.
+
+Kennzeichne eindeutig:
+
+- Bereits umgesetzt
+- Geplant
+- Noch nicht entschieden
+- Zurückgestellt
+- Bewusst verworfen
+
+**Ideen sind keine automatische Implementierungsfreigabe.**
+
+Beginne nicht selbstständig mit der Umsetzung, solange kein entsprechender Entwicklungsauftrag vorliegt.
+
+---
+
+# 7. Österreichische Stoffliste erhalten
+
+Berücksichtige die bereits vorhandene österreichische Schulstoffstruktur.
+
+Wichtig:
+
+- Klassenstufen korrekt zuordnen.
+- Zusammengehörige Themen sinnvoll gruppieren.
+- Vorhandene Themen nicht unbeabsichtigt löschen.
+- Bereits getroffene Entscheidungen zur Themenstruktur erhalten.
+- Zurückgestellte Themen nicht als endgültig verworfen behandeln.
+- Ursprüngliche Positionen zurückgestellter Inhalte erhalten, soweit sie dokumentiert sind.
+- Neue Themen nicht ohne ausreichende Grundlage als offiziell vorgeschriebene Lehrplaninhalte darstellen.
+
+Wenn die dokumentierte Stoffliste unvollständig ist, kennzeichne die fehlenden Informationen.
+
+Erfinde keine bisherigen Betreiberentscheidungen.
+
+---
+
+# 8. Effiziente Codex-Arbeitsweise
+
+Die bereits eingeführte Kontingentoptimierung bleibt verbindlich.
+
+Insbesondere:
+
+- Nur benötigte Quellcodedateien lesen.
+- Große generierte Dateien nicht unnötig analysieren.
+- Bereits bekannte Informationen wiederverwenden.
+- Keine wiederholten identischen Suchvorgänge.
+- Keine unnötigen vollständigen Testläufe.
+- Kurze und aussagekräftige Werkzeugausgaben.
+- Bestehende Komponenten wiederverwenden.
+- Keine unnötigen Builds.
+- Kompakte Arbeitsübergaben.
+
+Die bestehende 48-Stunden-Testregel bleibt erhalten.
+
+Das Projektgedächtnis soll helfen, den Kontextverbrauch zukünftiger Aufgaben zu reduzieren.
+
+**Sicherheit, Codequalität und Datenintegrität haben Vorrang vor Kontingentersparnis.**
+
+---
+
+# 9. Selbstständiges Arbeiten bei großen Entwicklungsaufträgen
+
+Während der späteren großen Vibe-Coding-Phase möchte ich möglichst selten eingreifen müssen.
+
+Deshalb:
+
+1. Analysiere zunächst die gesamte beauftragte Aufgabe.
+2. Identifiziere eindeutig umsetzbare Teilaufgaben.
+3. Erledige diese selbstständig.
+4. Unterbrich nicht wegen jeder kleinen Entscheidung.
+5. Arbeite an anderen sicheren Aufgaben weiter, wenn einzelne Punkte unklar sind.
+6. Sammle offene Fragen möglichst am Ende.
+7. Erstelle einen übersichtlichen, nummerierten Fragenkatalog.
+8. Gib zu jeder Frage nach Möglichkeit eine eigene Empfehlung.
+9. Stelle keine Fragen, deren Antworten bereits in meinen Anforderungen stehen.
+10. Verändere keine grundlegenden Produktentscheidungen ohne meine Zustimmung.
+
+Bei länger laufenden Entwicklungsphasen soll ungefähr alle ein bis zwei Tage aktiver Entwicklungsarbeit ein lokal testbarer Zwischenstand bereitgestellt werden.
+
+Dieser kann beispielsweise als Website-ZIP vorliegen.
+
+Keine eigenständige Veröffentlichung.
+
+---
+
+# 10. Automatische Pflege des Projektgedächtnisses
+
+Codex soll bei zukünftigen Entwicklungsaufträgen prüfen, ob wichtige Projektdateien aktualisiert werden müssen.
+
+Beispiele:
+
+**Neue Funktion implementiert:**
+Funktionsübersicht und gegebenenfalls Architektur aktualisieren.
+
+**Neuer Aufgabentyp erstellt:**
+Aufgabentypendokumentation ergänzen.
+
+**Neue Entscheidung von mir:**
+Entscheidungsübersicht aktualisieren.
+
+**Neuer Fehler festgestellt:**
+Bekanntes Problem dokumentieren.
+
+**Fehler behoben:**
+Problemstatus und zugehörige Tests aktualisieren.
+
+**Neue Idee:**
+Ideen-Backlog ergänzen.
+
+**Größere Entwicklungsaufgabe abgeschlossen:**
+Aktuellen Arbeitsstand und relevante Testergebnisse dokumentieren.
+
+Dokumentiere keine belanglosen Zwischenschritte dauerhaft.
+
+Vermeide doppelte oder widersprüchliche Informationen.
+
+---
+
+# 11. Arbeitsübergaben und Wiederherstellung
+
+Bei größeren Entwicklungsarbeiten soll ein nachvollziehbarer Arbeitsstand gespeichert werden.
+
+Dieser enthält:
+
+1. Aktuelle Projektversion
+2. Letzte abgeschlossene Aufgaben
+3. Betroffene Dateien
+4. Letzten überprüften Wiederherstellungspunkt
+5. Durchgeführte Tests und Ergebnisse
+6. Offene Probleme
+7. Noch notwendige Entscheidungen
+8. Nächste konkrete Arbeitsschritte
+
+Ein neuer Codex-Chat soll diese Übersicht als Einstieg nutzen können.
+
+Dadurch sollen unnötige erneute Projektanalysen vermieden werden.
+
+Nach Sitzungsende oder Kontingentreset darf keine automatische Weiterarbeit versprochen werden, wenn diese technisch nicht eingerichtet ist.
+
+---
+
+# 12. Speicherung in OneDrive und Quellenexport
+
+Alle wichtigen Projektinformationen sollen im bestehenden learnsth-Projektordner gespeichert werden.
+
+Dieser befindet sich bereits in meinem OneDrive.
+
+Anforderungen:
+
+- Keine unnötigen zusätzlichen Speicherorte verwenden.
+- Keine OneDrive-Einstellungen verändern.
+- Keine wichtigen Dokumente nur in temporären Ordnern speichern.
+- Neue Regeldateien in den Quellenexport aufnehmen.
+- Bei Bedarf überprüfen, dass sie im Quellprojekt-ZIP enthalten sind.
+- Vor größeren Änderungen geeignete Wiederherstellungspunkte erstellen.
+
+Die erfolgreiche Speicherung einer Datei auf dem lokalen Datenträger ist nicht automatisch ein Nachweis für eine abgeschlossene OneDrive-Synchronisierung.
+
+Wenn der tatsächliche Synchronisierungsstatus nicht geprüft werden kann, muss dies entsprechend angegeben werden.
+
+---
+
+# 13. Umsetzung und Abschluss
+
+Bearbeite diese Anforderungen gemeinsam mit meiner zuvor eingefügten Liste.
+
+## Vorgehensweise
+
+1. Bestehende Projektregeln untersuchen.
+2. Meine Anforderungen vollständig abgleichen.
+3. Fehlende Regeln identifizieren.
+4. Doppelte Regeln sinnvoll zusammenführen.
+5. Vorhandene Projektentscheidungen berücksichtigen.
+6. Dauerhaftes Projektgedächtnis strukturieren.
+7. Fehlende Dokumentationen ergänzen.
+8. Verbindliche Regeln in die passenden Dateien übernehmen.
+9. Ideen und offene Entscheidungen getrennt dokumentieren.
+10. Alle Dokumentationsverweise überprüfen.
+11. Quellenexport bei Bedarf aktualisieren.
+12. Änderungen abschließend kontrollieren.
+
+## Abschlussbericht
+
+Berichte:
+
+- Welche Anforderungen bereits vorhanden waren.
+- Welche Anforderungen ergänzt wurden.
+- Welche Anforderungen zusammengefasst wurden.
+- Wo die ursprüngliche Anforderungsliste gespeichert ist.
+- Wo dauerhafte Projektentscheidungen gespeichert sind.
+- Wo das Ideen-Backlog gespeichert ist.
+- Wie das Projektgedächtnis bei zukünftigen Aufgaben verwendet wird.
+- Welche Entscheidungen noch offen sind.
+- Ob alle wichtigen Dokumente im Quellprojekt-ZIP enthalten sind.
+
+Erstelle außerdem einen einzigen gesammelten Fragenkatalog, falls wichtige Entscheidungen notwendig sind.
+
+## Verbindliche Einschränkungen
+
+- Keine Änderungen am Produktcode.
+- Keine Änderungen am Website-Design.
+- Keine neuen Lerninhalte implementieren.
+- Keine produktiven Firebase-Änderungen.
+- Keine Veröffentlichung auf Netlify.
+- Keine zusätzlichen Kosten.
+- Keine unnötigen Abhängigkeiten.
+- Keine vorhandenen Lernstände verändern.
+- Keine bestehenden verbindlichen Regeln verlieren.
+
+**Ziel: Ein vollständiges, langfristig wartbares Projektgedächtnis für learnsth, das meine persönlichen Anforderungen, bisherigen Entscheidungen, Ideen und Entwicklungsfortschritte zuverlässig erhält und zukünftige Codex-Aufträge effizienter macht.**
+
+Bearbeite alle eindeutig umsetzbaren Aufgaben selbstständig. Unterbrich die Arbeit nicht wegen einzelner Unklarheiten, sondern sammle notwendige Fragen am Ende.

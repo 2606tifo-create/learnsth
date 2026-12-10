@@ -1,0 +1,64 @@
+'use strict';
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const context=vm.createContext({});for(const n of ['irregular-catalog','irregular-rules','answer-rules'])vm.runInContext(fs.readFileSync('work/v30/app/'+n+'.js','utf8'),context);
+const c=vm.runInContext('createIrregularCatalog()',context),r=vm.runInContext('createIrregularRules(createAnswerRules([]))',context);
+assert.equal(c.length,300);assert.equal(new Set(c.map(v=>v.id)).size,300);assert.equal(new Set(c.map(v=>v.base)).size,300);
+for(const row of c){assert.match(row.id,/^irregular-[a-z-]+$/);assert.ok(row.past.length&&row.participle.length);assert.ok(row.past.every(Boolean)&&row.participle.every(Boolean));}
+for(const n of [1,50,100,200,300])assert.equal(r.select(c,String(n)).length,n);
+for(const n of ['0','301','-1','1.5','1e2','9007199254740992'])assert.throws(()=>r.select(c,n));
+assert.equal(c[0].base,'be');assert.ok(c.slice(0,50).some(v=>v.base==='teach'));assert.ok(!c.slice(0,50).some(v=>v.base==='miscast'));
+assert.equal(c.some(v=>v.base==='parttake'),false,'No invented compound spelling');assert.ok(c.some(v=>v.base==='partake'&&v.past.includes('partook')));
+assert.throws(()=>r.draft('bad',[{base:'go',past:'/',participle:'gone'}]));
+const get=b=>c.find(v=>v.base===b),check=(b,p,pp)=>r.grade(get(b),p,pp);
+assert.equal(check('go','went','gone').correct,true);assert.equal(check('go','gone','went').correct,false);
+assert.equal(check('be','were','been').correct,true);assert.equal(check('get','got','gotten').correct,true);
+assert.equal(check('learn','learned','learnt').correct,true);assert.equal(check('go','','gone').correct,false);
+assert.equal(r.fromList({id:'custom-list-test',name:'[Irregular Verbs] My verbs',entries:[{id:'custom-word-test',english:'go',german:'went | gone'}]})[0].id,'custom-word-test');
+assert.throws(()=>r.fromList({name:'ordinary',entries:[]}));
+assert.equal(r.fromList({id:'custom-list-test',name:'Renamed by user',entries:[{id:'custom-word-test',english:'go',german:'went | gone'}]})[0].id,'custom-word-test','Name-independent identities');
+console.log('PASS 300 stable verbs, ranked subsets, strict count bounds, exact existing answer engine and lossless custom-list adapter.');
+
+
+const {createApp}=require('./dom-harness.cjs');
+const {loadSources,renderApplication}=require('./build-assembly.cjs');
+const html=renderApplication(loadSources(process.cwd()),{css:'',motion:'',version:'irregular-test',readAsset:f=>fs.readFileSync('work/v30/assets/'+f)});
+async function ui(){
+ const app=createApp(html);app.run('cloudWelcomeClose()');
+ assert.ok(app.get('irregularStartButton'),'A dedicated table exercise exists');
+ app.run('irregularController.openTasks()');app.get('irregularCount').value='2';await app.get('irregularStartButton').click();
+ assert.equal(app.run('currentScreen.id'),'irregularPracticeScreen');assert.equal(app.get('irregularRows').children.length,2);
+ app.get('irregularPast-0').value='were';await app.get('irregularPast-0').dispatch('input');app.get('irregularParticiple-0').value='been';await app.get('irregularParticiple-0').dispatch('input');
+ const draftBeforeHome=app.run('JSON.stringify(irregularController.session().drafts)');app.run('openLearningScreen(subjectScreen)');await app.get('homeResumeButton').click();assert.equal(app.run('JSON.stringify(irregularController.session().drafts)'),draftBeforeHome,'Home resume retains table drafts');
+ app.get('irregularPast-1').value='wrong';await app.get('irregularPast-1').dispatch('input');app.get('irregularParticiple-1').value='had';await app.get('irregularParticiple-1').dispatch('input');
+ await app.get('irregularAnswerForm').dispatch('compositionstart');await app.get('irregularAnswerForm').dispatch('submit');assert.equal(app.run('irregularController.session().checked'),false,'IME composition must not grade');await app.get('irregularAnswerForm').dispatch('compositionend');
+ await app.get('irregularCheckButton').click();assert.equal(app.run('irregularController.session().correct'),1);
+ await app.get('irregularFinishButton').click();await app.get('irregularWrongButton').click();assert.equal(app.get('irregularRows').children.length,1);assert.equal(app.run('irregularController.session().items[0].base'),'have');
+ const old=app.get('irregularPast-0');app.run('openLearningScreen(subjectScreen)');old.value='stale';await old.dispatch('input');assert.equal(app.run('irregularController.session().drafts[0].past'),'');
+ app.run('irregularController.openTasks()');await app.get('irregularNewListButton').click();app.get('irregularListName').value='My verbs';
+ const editor=app.get('irregularListEditor'),methods=editor.querySelectorAll('.custom-entry-option');
+ assert.deepEqual(methods.map(m=>m.querySelector('summary').textContent.trim()),['Verben mit KI einfügen','Mit der Tastatur eingeben']);
+ assert.equal(app.get('irregularTaskOptions').hidden,true,'Learning options are hidden while editing');
+ assert.equal(methods[1].open,false);methods[1].open=true;
+ app.get('irregularEditBase-0').value='go';await app.get('irregularEditBase-0').dispatch('input');app.get('irregularEditPast-0').value='went';await app.get('irregularEditPast-0').dispatch('input');app.get('irregularEditParticiple-0').value='gone';await app.get('irregularEditParticiple-0').dispatch('input');
+ app.run('window.confirm=()=>false');await app.get('irregularPreset300').click();assert.equal(app.get('irregularListEditor').hidden,false,'Preset cannot silently discard a list draft');assert.equal(app.get('irregularEditBase-0').value,'go');await app.get('homeButton').click();assert.equal(app.run('currentScreen.id'),'irregularSettingsScreen','Unsaved list is protected');
+ await app.get('irregularSaveListButton').click();const saved=JSON.parse(app.run('JSON.stringify(customStore.snapshot().lists[0])'));assert.equal(saved.entries[0].english,'go');assert.equal(saved.entries[0].german,'went | gone');
+ app.run('irregularController.openTasks()');app.get('irregularSource').value=saved.id;await app.get('irregularSource').dispatch('change');await app.get('irregularEditListButton').click();
+ assert.equal(methods[1].open,false,'An existing list also opens with the keyboard collapsed');
+ assert.match(app.get('irregularAIPrompt').value,/Grundform \| Past Simple \| Past Participle/);
+ app.get('irregularTextInput').value='be | was / were | been\nwrite | wrote |';
+ await app.get('irregularTextPreviewButton').click();assert.equal(app.get('irregularTextApplyButton').disabled,true);
+ await app.get('irregularSaveListButton').click();assert.equal(editor.hidden,false,'Save keeps an unapplied import in the editor');
+ assert.equal(app.run('customStore.getList('+JSON.stringify(saved.id)+').entries.length'),1);
+ app.get('irregular-import-participle-1').value='written';await app.get('irregular-import-participle-1').dispatch('input');
+ await app.get('irregularTextApplyButton').click();assert.equal(methods[1].open,false);
+ await app.get('irregularTextApplyButton').click();await app.get('irregularSaveListButton').click();
+ const edited=JSON.parse(app.run('JSON.stringify(customStore.getList('+JSON.stringify(saved.id)+'))'));
+ assert.equal(edited.entries[0].id,saved.entries[0].id,'Unchanged edits retain word identity');
+ assert.deepEqual(edited.entries.map(row=>[row.english,row.german]),[['go','went | gone'],['be','was / were | been'],['write','wrote | written']]);
+ app.run('irregularController.openTasks()');app.get('irregularSource').value=saved.id;await app.get('irregularSource').dispatch('change');app.get('irregularCount').value='1';await app.get('irregularStartButton').click();assert.equal(app.run('irregularController.session().items[0].id'),saved.entries[0].id);
+ const held=app.run('irregularController.session()'),heldJSON=JSON.stringify(held);app.run('cloudUser={uid:"foreign-irregular"};openLearningScreen(document.getElementById("irregularPracticeScreen"))');assert.equal(app.run('currentScreen.id'),'irregularSettingsScreen');assert.equal(app.run('irregularController.session()'),null);assert.equal(JSON.stringify(held),heldJSON);app.run('cloudUser=null');
+ const workspace=require('./cloud-workspace.js'),raw=new Map(),session=workspace.memory({}),uid='synthetic-irregular-guard';const storage={get length(){return raw.size;},key:i=>[...raw.keys()][i]??null,getItem:k=>raw.get(k)??null,setItem:(k,v)=>raw.set(k,String(v))};const seed=workspace.create(storage,session,{uuid:()=> 'irregular-one'});seed.adopt(uid,{},{});
+ const account=createApp(html,raw,'browser',{configureStorage(_r,_c,w){w.sessionStorage=session;}});account.run('cloudAwaiting=false;cloudUser={uid:"synthetic-irregular-guard"};irregularController.openTasks()');account.get('irregularCount').value='1';await account.get('irregularStartButton').click();assert.ok(account.run('irregularController.session()'));const key=seed.metaKey(uid).replace(/sync$/,'generation');raw.set(key,'irregular-two');await account.dispatchWindow('storage',{key,newValue:'irregular-two'});assert.equal(account.get('irregularPracticeScreen').hidden,true);assert.equal(account.run('irregularController.session()'),null);
+ console.log('PASS table input, explicit grading, exact wrong subset, stale detached input guard and existing-store own-list roundtrip.');
+}
+ui().catch(e=>{console.error(e);process.exitCode=1;});

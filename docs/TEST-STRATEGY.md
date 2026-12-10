@@ -1,0 +1,47 @@
+# Automatisierte Tests: Bestand und Ausbau
+
+Prüfstrategie für künftige Änderungen. Die verbindliche 48-Stunden-Regel, Freigabegrenzen und Sicherheitsvorgaben stehen in [AGENTS.md](../AGENTS.md). Die [Testzuordnung](../work/v30/ARCHITECTURE.md#einstiegspunkte-und-gezielte-tests) hilft bei der Auswahl, [Design](DESIGN-UX.md) und [Lerninhalte](LEARNING-CONTENT.md) beschreiben die zu schützenden Fachverträge.
+
+## Bestandsnachweis
+
+`work/v30/run-checks.cjs` registriert **85 Suiten**. Die neu registrierte Suite `check-privacy.cjs` prüft das Verzeichnis, Zustimmungszustände, Sperren, Widerruf und Website-/Offline-Einbindung mit synthetischen Testdaten. Die Bestandsaufnahme unten bezieht sich auf die vorherigen 84 Suiten. Alle registrierten Dateien wurden für diese Bestandsaufnahme auf Ziel und verwendete Prüfhilfen gesichtet; kritische Nachweise wurden über konkrete Quellstellen und vorhandene Protokolle eingeordnet. 84 Suiten sind keine Anzahl einzelner Fälle und kein Prozentwert für Abdeckung. Die Suiten wurden in diesem Dokumentationsauftrag nicht vollständig ausgeführt. Letzter hier vorliegender vollständiger Nachweis: **20.11.2026, 20:27:53 UTC, 84 Suiten, Exit 0** (lokal: `work/20261120-startup/TEST-RESULT.json`; neuere Nachweise haben Vorrang).
+
+| Bereich | Vorhandene Belege | Was daraus nicht folgt |
+| --- | --- | --- |
+| Anmeldung, Kontowechsel, Datenschutz | `check-cloud.cjs` testet u. a. Neuladen ohne History, passende SDK-ID, Sperre nach Wechsel-/Abmeldefehler und verspätete Antwort; `check-storage-login.cjs`, `check-blocked-storage-app.cjs` prüfen Speicherfehler. Firestore-Regeltext und Sicherheitsgrenzen werden lokal geprüft. | Kein echter Google-Login, keine ausgeführten Firestore-Regeln und kein Nachweis des produktiven Regelstands. Authentifizierung, Kontowechsel und isolierter Zugriff mit Firebase-Emulator bzw. getrennten Testkonten bleiben Lücken. |
+| Datenintegrität, Migration und Mehrtab | `check-progress-tabs.cjs`, `check-progress-tabs-app.cjs`, `check-storage-iteration.cjs`, `check-vocabulary-ids.cjs`, `check-learning-packs.cjs` prüfen echte Logik und Controller mit synthetischen Speichern/Altbeständen. | Echte Speicherereignisse, mehrere Browserfenster, Browserquoten und Gerätekündigungen sind nicht durch die Simulation bewiesen. |
+| Cloud, Unicode, Fehler | `check-cloud.cjs` deckt Byte-Grenzen, U+FEFF, Zeichen außerhalb der BMP, Ersatzzeichen, beschädigte Blöcke, Synchronisierung und Konflikte ab. `check-cloud-local-first.cjs` prüft Zusammenführung; `check-cloud-scheduler.cjs` verwendet eine steuerbare Uhr. | Kein echter Netzwechsel und kein gemessener Last- oder Quotenverbrauch. |
+| Offline, OCR, PWA | `check-offline.cjs`, `work/custom/check-offline-custom.cjs` und `work/custom/check-ocr-cache.cjs` simulieren Worker/Cache und verwenden erzeugte Dateien bzw. reale lokale Assets. Build-/Export-Suiten prüfen echte ZIP-Daten. | Kein realer Installationsablauf, Neustart ohne Netz, Browser-Cache-Update oder Touch-/OCR-Gerätetest. |
+| Lernfunktionen und Wertung | Fachsuiten u. a. für Mathe, Grammatik, Rechtschreibung, Musik, ABC/Nachziehen, Irregular Verbs, Vokabeln und Lernpakete; `check-paper-self.cjs`, `check-paper-flow.cjs`, `check-writing.cjs` schützen bestehende Antwortfolgen. | Isolierte Fälle beweisen weder fachliche Vollständigkeit noch sämtliche Generator-Kombinationen, alternative Lösungen oder UI-Ereignisfolgen. |
+| Navigation, Suche, UX | `check-home-search.cjs`, `check-search-scaling.cjs`, `check-subject-hubs.cjs`, `check-subject-resume.cjs`, `check-launch.cjs`, `check-layout.cjs` und `check-design.cjs` prüfen Regeln, DOM-Verträge und Kaskade. | Keine vollständige visuelle Abdeckung: reale Fokus-/Tabreihenfolge, IME, Tastatur, Querformat, Touch und Pixel bleiben separat zu prüfen. |
+
+Reine Regeln laufen als lokale Unit-Tests oder in einer VM; DOM- und Cloud-Harnesses koppeln echte Anwendungslogik an simulierte Browser-, Speicher- und Netzwerkgrenzen. Build- und Quellenexport-Prüfungen integrieren echte Werkzeuge und Dateiformate, sind aber keine Browser-End-to-End-Tests. Überschneidungen zwischen Controller-, Regel- und Buildtests sind oft absichtlich. Es ist kein redundant entfernbarer Test belegt.
+
+### Stabilität
+
+Die frühere Zeitüberschreitung am Offline-Rückfall ist dokumentiert. Beide Offline-Suiten prüfen den 3,5-Sekunden-Navigationsrückfall jetzt mit steuerbarer Zeit. Die Custom-Suite überprüft dabei, dass die Antwort vorher aussteht, der Abruf abgebrochen wird, die geprüfte alte Seite zurückkommt und der Timer entfernt wird. Die UI-Simulation in `check-offline.cjs` hat noch ein kurzes Wartefenster. Zeitschranken künftig reproduzierbar steuern; Timeout-Erhöhungen sind kein Ersatz für Ursachenklärung.
+
+### Erweiterung 21.11.2026
+
+Sechs zusätzliche Fälle innerhalb bestehender Suiten, plus erweiterte Unicode- und Timeout-Regressionsfälle; weiterhin 84 registrierte Suiten.
+
+- `check-cloud.cjs`: mehrere Kontoereignisse während einer ausstehenden Antwort, Offline-Freigabe nur für die letzte bestätigte ID, Abbruch mitten im Upload, Wiederverwendung akzeptierter Blöcke, fehlerhafte Reihenfolge gültiger Blöcke und erneuter Netzwechsel nach einem Schreibfehler mit unveränderter Einzelwertung. Lange Texte enthalten wiederholte Umlaute, Emoji, U+FEFF und kombinierende Zeichen zusätzlich zu den bestehenden Blockgrenzen und Surrogatfällen.
+- `work/custom/check-offline-custom.cjs`: wiederholte Netzwechsel dürfen aktualisierte Online-Seiten anzeigen, die verifizierte Offline-Kopie aber nicht überschreiben. Testzeit ist optional über den vorhandenen Worker-Harness steuerbar.
+- `check-writing.cjs`: unterschiedliche kontrollierte Zufallsquellen produzieren unterschiedliche Reihenfolgen; beim Fortsetzen bleiben Kartenreihenfolge, Position, offener Entwurf und Einzelwertung identisch. Rückgängig stellt die Ausgangsposition wieder her.
+
+Die Erweiterung verwendet ausschließlich synthetische Daten und vorhandene Werkzeuge. Echte Google-Anmeldung, Emulatorregeln, physische Mehrtab-/Geräteprüfung und installierte PWA bleiben offen.
+
+## Priorisierter Umsetzungsplan
+
+Aufwand grob: klein = in einer vorhandenen Suite; mittel = mehrere zusammenhängende Fälle oder Testumgebung; groß = reproduzierbarer Browser-/Emulatorpfad. Vor neuen Tools Verfügbarkeit, Genehmigung, Kostenfreiheit und Wartbarkeit prüfen. Keine produktiven Zugangsdaten verwenden.
+
+| Priorität | Ziel / Risiko ohne Nachweis | Geplante Prüfungen | Aufwand und Voraussetzung |
+| --- | --- | --- | --- |
+| 1 · Sicherheit/Kontentrennung | Fremde Daten könnten bei echter Auth-/Browser-Ereignisfolge sichtbar oder beschreibbar sein. | Regression: unterschiedliche Reihenfolgen von Auth, Wechsel, Reload und verspätetem Callback. Lokale Integration: Regeln im Emulator ausführen, eigener/fremder/fehlender Nutzer, erlaubte und unerlaubte Operationen. Browser-End-to-End: Sperrdialog und Fokus mit synthetischer Anmeldung. | Mittel bis groß; bestehender Harness zuerst, Emulator/isolierter Browser nur wenn verfügbar und genehmigt. Kein Produktionszugriff. |
+| 2 · Datenintegrität | Migration, Journale oder parallele Tabs könnten Daten verlieren oder doppelt zählen. | Altdaten unverändert importieren; gezielte Kombinationen aus Quota-Fehler, Retry, Undo und Tabwechsel. Bei verfügbarer Browserumgebung zwei echte Tabs gegen synthetischen Speicherstand testen. | Mittel; vorhandene Fixtures, stabile IDs, Browserprofil ohne echte Daten. |
+| 3 · Cloud/Offline/PWA | Updates, Netzwerkwechsel oder Last können Wiederherstellung verzögern oder Cache und Start brechen. | Die Zeit- und Netzwechselregressionen laufen lokal; als Nächstes alte/neue Worker-Version, Offline-Start, unvollständige Aktualisierung und Wiederanlauf im Browser prüfen. Installierten Neustart auf einem realen Gerät separat einplanen. | Mittel bis groß; vorhandene lokale Artefakte und sichere Testadresse. |
+| 4 · Bestehende Lernfunktionen | Fehlbewertungen und unlösbare Generatorfälle fallen bei wenigen Beispielen nicht auf. | Deterministische Grenzfalltabellen für korrekte Alternativen, eindeutig falsche Antworten und erzeugte Aufgaben; auf Fachvertrag zugeschnittene Integrationsfälle für Abbruch, exakte Wiederholung und einmalige Bewertung. | Klein bis mittel; vorhandene Fachsuiten und injizierbarer Zufall. |
+| 5 · Navigation/UX | Kleine Displays, Fokus und gleiche Aktionen können sich in echten Browsern anders verhalten. | Wenige Browser-Pfade für Home → Fach → Thema → Theorie/Aufgabe → Zurück/Fortsetzen. Schmale Hoch-/Queransicht, Tastatur und Touch/Tablet nur soweit messbar; echte Geräte getrennt berichten. | Mittel; vorhandener Browser und stabile IDs. |
+| 6 · Erweiterungsstabilität | Neue Fachmodule können ohne Registry-, Such- oder Exportintegration unauffindbar bleiben. | Kleine Integrationsprobe je neuer Funktion und explizite Registrierung; keine universelle neue Test-Engine. Laufzeiten und Flakes erst aufzeichnen, wenn sie wiederholt Arbeit verursachen. | Klein; bestehende Runner und Quelleninventarliste. |
+
+Kleine Änderungen gezielt prüfen; kritische zusätzlich an angrenzenden Daten- und Kontogrenzen. Gefilterte Ausführung muss die erwarteten Fälle enthalten, null ist Fehler. Volltests nur gemäß 48-Stunden-Regel bzw. notwendiger Freigabeprüfung. Ergebnisse mit Version, Namen, Fallzahl, Exitcode, Umgebung und Logpfad dokumentieren; fehlende Browser-/Firebase-/Geräteprüfungen ausdrücklich nennen. Für neue Themen zuerst vorhandene Harnesses und Bausteine nutzen. Keine Tests abschwächen, entfernen oder durch reine Textsuche ersetzen.

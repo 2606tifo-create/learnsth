@@ -1,0 +1,40 @@
+/* Press feedback leaves hit areas in place. The piano keeps its own key press. */
+:is(#quizScreen, #paperScreen, #mathPracticeScreen, #theoryQuizScreen,
+    #factorPracticeScreen, #pythagorasPracticeScreen, #grammarExerciseScreen,
+    #abcPracticeScreen, #stylePracticeScreen, #wordClassPracticeScreen,
+    #spellingPracticeScreen, #irregularPracticeScreen, #tracingPracticeScreen)
+  :is(.primary-button, .secondary-button, .rating-button, .answer-button, .geometry-choice, .spelling-gap):enabled:is(:active, [data-pressed]),
+#musicAnswers .music-answer:enabled:is(:active, [data-pressed]) {
+  filter: brightness(.92);
+}
+#musicAnswers .music-answer:enabled:is(:active, [data-pressed]) { translate: none; }
+
+#musicFeedback:is(.correct, .incorrect):not(:empty) { animation: none; }
+.music-verdict-mark { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .answer-verdict.is-correct > .verdict-symbol,
+  #musicFeedback.correct > .music-verdict-mark {
+    animation: practice-confirmed 240ms var(--ui-ease);
+  }
+  .answer-verdict:is(.is-incorrect, .is-solution, .is-uncertain) > .verdict-symbol,
+  #musicFeedback.incorrect > .music-verdict-mark {
+    animation: practice-verdict-in 150ms ease-out;
+  }
+
+  #spellingFixedProgress > span,
+  [id$="PracticeScreen"] .german-fixed-round-info .spelling-segments > span {
+    transition: background-color 240ms var(--ui-ease), color 180ms ease-out;
+  }
+}
+
+@keyframes practice-confirmed {
+  0% { opacity: .48; transform: scale(.88); }
+  62% { opacity: 1; transform: scale(1.09); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes practice-verdict-in {
+  from { opacity: .55; }
+  to { opacity: 1; }
+}

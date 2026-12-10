@@ -1,0 +1,85 @@
+.settings-switch-control,.settings-switch-track {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+}
+
+.settings-switch-control > input[role="switch"] {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+}
+
+.settings-switch-track {
+  --switch-travel: 20px;
+  --switch-position: 0px;
+  box-sizing: border-box;
+  inline-size: 46px;
+  block-size: 26px;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  background-color: var(--secondary);
+  pointer-events: none;
+}
+
+.settings-switch-track::before {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 3px;
+  inline-size: 18px;
+  block-size: 18px;
+  margin-block: auto;
+  border-radius: 50%;
+  background-color: var(--muted);
+  transform: translateX(var(--switch-position)) scale(var(--switch-scale, 1));
+  content: "";
+}
+
+.settings-switch-control > input:checked + .settings-switch-track,
+.settings-switch-button[aria-pressed="true"] > .settings-switch-track {
+  --switch-position: var(--switch-travel);
+  border-color: var(--accent-strong);
+  background-color: var(--accent-strong);
+}
+
+.settings-switch-track:dir(rtl) { --switch-travel: -20px; }
+.settings-switch-control > input:checked + .settings-switch-track::before,
+.settings-switch-button[aria-pressed="true"] > .settings-switch-track::before { background-color: var(--on-control); }
+
+.settings-switch-control > input:focus-visible + .settings-switch-track {
+  outline: 2px solid var(--accent-outline);
+  outline-offset: 3px;
+}
+
+.settings-switch-control > input:disabled + .settings-switch-track,
+.settings-switch-button:disabled > .settings-switch-track { opacity: .48; }
+
+.practice-option.settings-switch-option,.secondary-button.settings-switch-button {
+  justify-content: space-between;
+  text-align: start;
+}
+.practice-option.settings-switch-option > .settings-switch-control { flex: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .settings-switch-track {
+    transition: background-color 150ms var(--ui-ease, ease), border-color 150ms var(--ui-ease, ease);
+  }
+  .settings-switch-track::before {
+    transition: transform 230ms cubic-bezier(.27, 1.36, .55, 1), background-color 150ms var(--ui-ease, ease);
+  }
+  .settings-switch-option:active input:not(:disabled) + .settings-switch-track,
+  .settings-switch-button:not(:disabled):active > .settings-switch-track { --switch-scale: .86; }
+}
+
+@media (forced-colors: active) {
+  .settings-switch-track { forced-color-adjust: none; border-color: ButtonText; background-color: ButtonFace; }
+  .settings-switch-track::before { background-color: ButtonText; }
+  .settings-switch-control > input:checked + .settings-switch-track,
+  .settings-switch-button[aria-pressed="true"] > .settings-switch-track { background-color: Highlight; border-color: Highlight; }
+  .settings-switch-control > input:checked + .settings-switch-track::before,
+  .settings-switch-button[aria-pressed="true"] > .settings-switch-track::before { background-color: HighlightText; }
+  .settings-switch-control > input:focus-visible + .settings-switch-track { outline-color: Highlight; }
+}

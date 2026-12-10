@@ -1,0 +1,193 @@
+:is(#settingsCategoryRows, #settingsSearchResults, #subjectSettingsList, #subjectSettingsOptions),
+#appContent .settings-section-screen > .settings-group-panel {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--menu-radius);
+  background: var(--secondary);
+}
+
+:is(#settingsCategoryRows, #settingsSearchResults, #subjectSettingsList, #subjectSettingsOptions) > .module-card,
+#settingsSubjectsScreen .subject-settings-categories > button {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 16px;
+  min-height: 72px;
+  margin: 0;
+  padding-block: 12px;
+  padding-inline: 20px 46px;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+  color: var(--ink);
+  text-align: start;
+  line-height: 1.25;
+}
+
+:is(#settingsCategoryRows, #settingsSearchResults, #subjectSettingsList, #subjectSettingsOptions) > .module-card:first-child,
+#settingsSubjectsScreen .subject-settings-categories > button:first-child {
+  border-start-start-radius: var(--menu-radius);
+  border-start-end-radius: var(--menu-radius);
+}
+
+:is(#settingsCategoryRows, #settingsSearchResults, #subjectSettingsList, #subjectSettingsOptions) > .module-card:last-child,
+#settingsSubjectsScreen .subject-settings-categories > button:last-child {
+  border-end-start-radius: var(--menu-radius);
+  border-end-end-radius: var(--menu-radius);
+}
+
+:is(#settingsCategoryRows, #settingsSearchResults, #subjectSettingsList, #subjectSettingsOptions) > .module-card + .module-card,
+#appContent .settings-section-screen .settings-group-panel > * + * {
+  border-block-start: 1px solid var(--line);
+}
+
+:is(#settingsCategoryRows, #settingsSearchResults, #subjectSettingsList, #subjectSettingsOptions) > .module-card strong {
+  min-width: 0;
+  margin: 0;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+:is(#settingsCategoryRows, #subjectSettingsList, #subjectSettingsOptions) :is(.settings-category-icon, .subject-icon) {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+
+:is(#settingsCategoryRows, #subjectSettingsList, #subjectSettingsOptions) :is(.settings-category-icon, .subject-icon) > .material-icon {
+  width: 22px;
+  height: 22px;
+}
+
+:is(#settingsCategoryRows, #settingsSearchResults, #subjectSettingsList, #subjectSettingsOptions) > .module-card::after,
+#settingsSubjectsScreen .subject-settings-categories > button::after {
+  content: "";
+  position: absolute;
+  inset-inline: auto 21px;
+  inset-block: 0;
+  width: 8px;
+  height: 8px;
+  margin-block: auto;
+  border: 0;
+  border-block-start: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+:is(#settingsCategoryRows, #settingsSearchResults, #subjectSettingsList, #subjectSettingsOptions) > .module-card:dir(rtl)::after,
+#settingsSubjectsScreen .subject-settings-categories > button:dir(rtl)::after { transform: rotate(-45deg); }
+
+#settingsSearchResults > .settings-search-result {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+}
+
+#settingsSearchResults > .settings-search-result > span {
+  color: var(--muted);
+  font-size: .86em;
+  overflow-wrap: anywhere;
+}
+
+#appContent .settings-section-screen .settings-group-panel > .settings-card,
+#appContent .settings-section-screen .settings-group-panel > .settings-card:is(:first-child, :last-of-type, [open]) {
+  margin: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: none;
+}
+
+#appContent .settings-section-screen .settings-group-panel > .settings-card:first-child {
+  border-start-start-radius: var(--menu-radius);
+  border-start-end-radius: var(--menu-radius);
+}
+
+#appContent .settings-section-screen .settings-group-panel > .settings-card:last-child {
+  border-end-start-radius: var(--menu-radius);
+  border-end-end-radius: var(--menu-radius);
+}
+
+#appContent .settings-section-screen .settings-group-panel > .settings-card > .settings-toggle,
+#appContent .settings-section-screen #fullscreenSettingsButton {
+  min-height: 72px;
+  padding-block: 10px;
+  padding-inline: 20px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  font-size: 1rem;
+}
+
+#appContent .settings-section-screen .settings-group-panel > .settings-direct { margin: 0; }
+
+#appContent .settings-section-screen .settings-group-panel .settings-panel {
+  margin: 0;
+  padding: 10px 16px 14px;
+  border-radius: 0;
+  background: transparent;
+}
+
+#appContent .settings-section-screen #themeSettings > .settings-panel { margin: 0; padding: 0; }
+
+:is(#settingsCategoryRows, #settingsSearchResults, #subjectSettingsList, #subjectSettingsOptions) > .module-card:active,
+#appContent .settings-section-screen :is(.settings-toggle, #fullscreenSettingsButton, .subject-settings-categories > button):active {
+  background: var(--icon-surface);
+}
+
+:is(#settingsCategoryRows, #settingsSearchResults, #subjectSettingsList, #subjectSettingsOptions) > .module-card:focus-visible,
+#appContent .settings-section-screen :is(.settings-toggle, #fullscreenSettingsButton, .subject-settings-categories > button):focus-visible {
+  outline: 2px solid var(--accent-outline);
+  outline-offset: -3px;
+}
+
+
+
+#appContent #themeSettings .settings-theme-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  width: 100%;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: var(--menu-radius);
+  background: transparent;
+  cursor: pointer;
+}
+
+#settingsAppearanceScreen #accentGrid .color-option,
+#settingsAppearanceScreen #accentCustomButton {
+  border: 2px solid var(--accent-outline);
+  border-radius: var(--menu-radius);
+}
+
+#settingsAppearanceScreen :is(#accentGrid .color-option, #accentCustomButton)[aria-pressed="true"] {
+  background: var(--feature);
+  box-shadow: inset 0 0 0 2px var(--accent-outline);
+}
+
+#settingsAppearanceScreen #accentColorWheel {
+  box-shadow: 0 0 0 2px var(--accent-outline);
+}
+
+#settingsAppearanceScreen :is(#accentGrid .color-option, #accentCustomButton, #accentColorWheel):focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  #settingsAppearanceScreen :is(#accentGrid .color-option, #accentCustomButton)[aria-pressed="true"] {
+    border-style: double;
+    border-color: Highlight;
+  }
+}

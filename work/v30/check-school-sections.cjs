@@ -1,0 +1,51 @@
+"use strict";
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const {createApp}=require('./dom-harness.cjs');
+const plain=x=>JSON.parse(JSON.stringify(x));
+async function run(){
+  const source=fs.readFileSync('work/v30/app/school-section-rules.js','utf8');
+  const create=vm.runInNewContext(source+';createSchoolSectionRules',{});
+  const sample=[{id:'unit',grade:1,entries:[{id:'first'},{id:'boundary'},{id:'last'}]}, {id:'extra',grade:1,entries:[{id:'extra-word'}]}];
+  const rules=create(sample,{unit:'boundary'}),chosen=new Set(['unit']);
+  assert.deepEqual(plain(rules.cards(sample[0],chosen)),sample[0].entries,'Old combined id still means all exact original cards');
+  rules.toggle(chosen,sample[0],'B',false);
+  assert.deepEqual([...chosen],['unit#A']);assert.deepEqual(plain(rules.cards(sample[0],chosen)),[{id:'first'}]);
+  rules.toggle(chosen,sample[0],'B',true);assert.deepEqual([...chosen],['unit']);
+  rules.toggle(chosen,sample[0],'A',false);assert.deepEqual([...chosen],['unit#B']);
+  assert.deepEqual(plain(rules.cards(sample[0],chosen)),[{id:'boundary'},{id:'last'}]);
+  assert.equal(rules.groupFor('unit#A').id,'unit');assert.equal(rules.groupFor('extra#A'),null);assert.equal(rules.groupFor('unit#C'),null);
+  assert.throws(()=>create(sample,{unit:'missing'}),/boundary/i);assert.throws(()=>create(sample,{unit:'first'}),/boundary/i);
+  const html=fs.readFileSync('outputs/index.html','utf8'),app=createApp(html);
+  assert.equal(app.run('groups.filter(g=>schoolSections.hasParts(g)).length'),59);
+  assert.equal(app.run('groups.filter(g=>g.kicker.includes("A + B")).every(g=>schoolSections.hasParts(g))'),true);
+  assert.equal(app.run('groups.every(g=>{if(!schoolSections.hasParts(g))return true;const a=schoolSections.cards(g,new Set([g.id+"#A"])),b=schoolSections.cards(g,new Set([g.id+"#B"]));return a.length>0&&b.length>0&&new Set(a.concat(b).map(c=>c.id)).size===g.entries.length&&a.concat(b).every((c,i)=>c===g.entries[i]);})'),true,'Every actual A+B topic partitions exactly once, without replacing catalog cards');
+  app.run('selectedGrades.add(1);updateGradeView()');
+  const first=plain(app.run('groups[0]')),a=app.get('setGrid').querySelector('[data-section="A"]'),b=app.get('setGrid').querySelector('[data-section="B"]');
+  assert.ok(a&&b,'Both independently selectable A/B controls render');
+  a.checked=true;await a.dispatch('change');
+  const aIds=plain(app.run('startSelected();availableCards.map(c=>c.id)'));
+  assert.ok(aIds.length>0&&aIds.length<first.entries.length);
+  assert.ok(!aIds.includes('g1-unit-1-29'));
+  app.run('openLearningScreen(selectionScreen)');b.checked=true;await b.dispatch('change');
+  const bothIds=plain(app.run('startSelected();availableCards.map(c=>c.id)'));
+  assert.deepEqual(bothIds,first.entries.map(c=>c.id),'A+B has no duplicates and preserves original order');
+  app.run('openLearningScreen(selectionScreen)');a.checked=false;await a.dispatch('change');
+  const expected=plain(app.run('startSelected();startModeSession("write");typedAnswer.value="draft";saveProgress();({ids:availableCards.map(c=>c.id),groups:Array.from(selectedGroups)})'));
+  assert.equal(expected.ids[0],'g1-unit-1-29');
+  const reopened=createApp(html,app.stored);
+  assert.deepEqual(plain(reopened.run('Array.from(selectedGroups)')),expected.groups);
+  assert.deepEqual(plain(reopened.run('availableCards.map(c=>c.id)')),expected.ids);
+  assert.equal(reopened.run('typedAnswer.value'),'draft');
+  for(const mode of ['cards','write','paper']){
+    app.run(`startModeSession(${JSON.stringify(mode)})`);
+    assert.deepEqual(plain(app.run('studyCards.map(c=>c.id)')).sort(),expected.ids.slice().sort());
+  }
+  app.run('chooseLearningMode(availableCards.slice(0,2));startModeSession("cards");var sectionLessonIds=studyCards.map(c=>c.id);var sectionFirst=queue[0].id;revealed=true;rateCard(false);undoLastRating()');
+  assert.equal(app.run('queueIndex'),0);assert.equal(app.run('queue[0].id'),app.run('sectionFirst'));
+  app.run('revealed=true;rateCard(false);revealed=true;rateCard(true)');
+  assert.deepEqual(plain(app.run('queue.map(c=>c.id)')),[app.run('sectionFirst')],'Error round contains exactly the missed selected B word');
+  app.run('revealed=true;rateCard(true);repeatCompletedSelection()');
+  assert.deepEqual(plain(app.run('studyCards.map(c=>c.id)')).sort(),plain(app.run('sectionLessonIds')).sort(),'Repeat returns the exact selected section lesson');
+  console.log('PASS School sections: independent A/B, legacy combined selection, exact ids/order and three modes/reload.');
+}
+run().catch(e=>{console.error(e);process.exitCode=1;});

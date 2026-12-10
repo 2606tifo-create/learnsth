@@ -1,0 +1,10 @@
+{
+  "note": "Exact pre-self-control sources, synthetic original tests and the original HTML section. Not loaded by the active app.",
+  "files": {
+    "app/grammar-paper-rules.js": "bd52f8c2bac2fa61d0aa69edfa8d577f72206663e684554445031304f6d2c996",
+    "app/grammar-paper-view.js": "edae291d04ddb79445173f7b047f480ece1d14b682919ebd009c1631baaf74ad",
+    "app/grammar-paper-controller.js": "955a9528397ff602e0a0c10989fa1760f1830ff7c31c12d4fe78021e094416d1",
+    "check-grammar-paper.cjs": "42df2cf047f5ce64ab51cf7728309678464551c0f6cd7dc44a8cbf6f5f5c96bb",
+    "baseline.html": "a92016f78be8433f70640518c8bfe44fb9e273171e9230a7f6f7c290545fd15b"
+  }
+}

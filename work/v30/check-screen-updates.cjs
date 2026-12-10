@@ -1,0 +1,24 @@
+"use strict";
+const fs=require("node:fs"),vm=require("node:vm"),assert=require("node:assert/strict");
+let writes=0;const nodes=[];
+function node(){let hidden=false;const item={get hidden(){return hidden;},set hidden(value){hidden=value;writes++;}};nodes.push(item);return item;}
+const names=["vocabularyHubScreen","customListsScreen","customEditorScreen","subjectScreen","englishScreen","futureScreen","selectionScreen","newsScreen","settingsScreen","dashboardScreen","modeScreen","quizScreen","paperScreen","paperResultScreen","primeScreen"];
+const scope=Object.fromEntries(names.map(name=>[name,node()]));
+scope.practiceExplanation={screen:node()};
+scope.settingsView={pages:[node(),node(),node(),node()]};
+for(const name of ["mathScreens","theoryScreens","arithmeticTheoryScreens","grammarScreens","pythagorasScreens","factorScreens","spellingScreens","learningPackScreens","subjectSettingsScreens"])scope[name]=[node(),node()];
+scope.mathScreens.push(scope.subjectScreen);scope.subjectSettingsScreens.push(scope.quizScreen);
+const local=[node(),node()],classList={toggle(){}};
+const profile=node();
+scope.document={getElementById:id=>id==="profileScreen"?profile:null,querySelectorAll:()=>local,documentElement:{classList},body:{classList}};
+vm.runInNewContext(fs.readFileSync("work/v30/app/screen-view.js","utf8")+";globalThis.render=renderScreenVisibility;",scope);
+scope.render(scope.subjectScreen,false);
+for(const item of nodes)assert.equal(item.hidden,item!==scope.subjectScreen);
+writes=0;for(let i=0;i<100;i++)scope.render(scope.subjectScreen,false);
+console.log("MEASURE 100 unchanged visibility renders: hidden writes="+writes);
+assert.equal(writes,0,"An unchanged screen must not rewrite every hidden attribute");
+scope.render(scope.quizScreen,true);assert.equal(writes,2,"A transition changes only the previous and next visible screen");
+for(const item of nodes)assert.equal(item.hidden,item!==scope.quizScreen);
+writes=0;scope.render({},false);assert.equal(writes,1);assert.ok(nodes.every(item=>item.hidden));
+const added=node();scope.mathScreens.push(added);scope.render({},false);assert.equal(added.hidden,true,"Do not cache a stale screen list");
+console.log("PASS Exact visibility, overlapping screen groups, two writes per transition and fresh group contents; simulated DOM setters only.");

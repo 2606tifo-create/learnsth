@@ -1,0 +1,548 @@
+{
+  "entries": [
+    {
+      "id": "learning",
+      "title": "Lernstand, Lernlisten und Verlauf",
+      "category": "Lokales Lernen",
+      "provider": "learnsth",
+      "technology": "Local Storage",
+      "purpose": "Antworten und Listen sichern und Übungen auf diesem Gerät fortsetzen.",
+      "data": "Fortschritt, Antworten, eigene Listen, Lernzeit und lokale Journale. Eigene Eingaben können personenbezogen sein.",
+      "retention": "Bis der Stand ersetzt oder die Website-Daten im Browser gelöscht werden. Manche Journale bleiben als Wiederherstellung erhalten.",
+      "identifiers": "vokabelkarten-progress-v1, vokabelkarten-resumable-exercise-v1, learnnovas-custom-vocabulary-v1 und fachbezogene Speicherfamilien. learnsth-german-fixed-v1 enthält Stufe, Zeitpunkt und Richtig/Falsch pro gewerteter Aufgabe. Diese Durchläufe bleiben pro Konto auf diesem Gerät.",
+      "mode": "essential",
+      "necessity": "Für die dauerhafte lokale Speicherung und Wiederaufnahme.",
+      "personalData": "möglich"
+    },
+    {
+      "id": "preferences",
+      "title": "Darstellung, Auswahl und Lernziele",
+      "category": "Lokales Lernen",
+      "provider": "learnsth",
+      "technology": "Local Storage",
+      "purpose": "Gewählte Einstellungen, Lernziele und gesehene Hinweise wiederherstellen.",
+      "data": "Akzent, Theme, Auswahl, Tagesziel, Lernstunden und Hinweismarker.",
+      "retention": "Bis zur Änderung oder Löschung der Website-Daten.",
+      "identifiers": "vokabelkarten-accent, vokabelkarten-theme-v1, vokabelkarten-daily-goal-v1, learnsth-launch-v1 und Gerätepräferenzen",
+      "mode": "requested",
+      "necessity": "Dient den persönlichen Einstellungen und der gespeicherten Auswahl.",
+      "personalData": "möglich"
+    },
+    {
+      "id": "account-local",
+      "title": "Lokaler Kontobereich und Kontosicherung",
+      "category": "Google-Anmeldung und Cloud",
+      "provider": "learnsth",
+      "technology": "Local Storage",
+      "purpose": "Getrennte Lernstände pro Konto halten und ausstehende Änderungen vor Verlust schützen.",
+      "data": "Kontokennung, getrennter Lernstand, Sicherungsstände, Synchronisierungszeiger und Status.",
+      "retention": "Bis die Website-Daten gelöscht werden. Abmelden kann lokale Kontosicherungen für die spätere Wiederherstellung behalten.",
+      "identifiers": "learnnovas-cloud-v1:* einschließlich Konto-, Generations- und Sicherungsschlüssel",
+      "mode": "requested",
+      "necessity": "Für Kontentrennung und zuverlässige Wiederherstellung nach gewählter Anmeldung.",
+      "personalData": "ja"
+    },
+    {
+      "id": "account-tab",
+      "title": "Kontositzung und Isolation im Tab",
+      "category": "Google-Anmeldung und Cloud",
+      "provider": "learnsth",
+      "technology": "Session Storage und Verlauf des Browser-Tabs",
+      "purpose": "Den aktiven lokalen Kontobereich vor dem Anzeigen prüfen und Navigation wiederherstellen.",
+      "data": "Aktive Kontokennung und Navigationszustand des Tabs.",
+      "retention": "Normalerweise bis zum Ende der Tabsitzung. Der Browser kann Sitzungen wiederherstellen.",
+      "identifiers": "learnnovas-cloud-v1:active und Zustand über die History API",
+      "mode": "requested",
+      "necessity": "Für sicheren Kontowechsel und Navigation im aktuellen Tab.",
+      "personalData": "ja"
+    },
+    {
+      "id": "firebase-auth",
+      "title": "Google-Anmeldung und wiederhergestellte Sitzung",
+      "category": "Google-Anmeldung und Cloud",
+      "provider": "Google Firebase Authentication und Google-Konto",
+      "technology": "IndexedDB, Local Storage oder Session Storage des SDK und ggf. Anbieter-Cookies im Anmeldefenster",
+      "purpose": "Die gewählte Anmeldung öffnen, die Sitzung wiederherstellen und das Konto von anderen Konten trennen.",
+      "data": "Kontokennung, Anzeigename, E-Mail, Anmeldestatus und Sitzungsdaten. Im Google-Fenster gelten die Einstellungen des Google-Kontos.",
+      "retention": "SDK-Sitzungsdaten bis zur Abmeldung, Erneuerung oder Browser-Löschung. Laufzeiten möglicher Google-Cookies können sich beim Anbieter unterscheiden.",
+      "identifiers": "firebaseLocalStorageDb, firebaseLocalStorage, firebase:authUser und Google-Anmeldeursprung",
+      "mode": "requested",
+      "necessity": "Für die gewählte Google-Anmeldung. Die Nutzung des lokalen Lernbereichs ist auch ohne Anmeldung möglich.",
+      "personalData": "ja"
+    },
+    {
+      "id": "firestore",
+      "title": "Cloud-Lernstand",
+      "category": "Google-Anmeldung und Cloud",
+      "provider": "Google Cloud Firestore",
+      "technology": "Cloud-Datenbank und SDK-Arbeitsspeicher",
+      "purpose": "Lernstände des gewählten Kontos synchronisieren. Firestore verwendet auf dem Gerät einen Arbeitsspeicher-Cache.",
+      "data": "Firebase-Kontokennung, Lernstände, eigene Lerninhalte, Synchronisierungsstände, Datenblöcke und Änderungen.",
+      "retention": "Arbeitsspeicher bis zum Schließen. Cloud-Aufbewahrung und Löschabläufe sind beim Betreiber zu prüfen.",
+      "identifiers": "learnnovasUsers mit state, revisions und chunks",
+      "mode": "requested",
+      "necessity": "Für die vom Nutzer gewählte Synchronisierung nach Anmeldung.",
+      "personalData": "ja"
+    },
+    {
+      "id": "offline",
+      "title": "Dateien der installierten Offline-App",
+      "category": "Offline-App",
+      "provider": "learnsth",
+      "technology": "Service Worker und Cache Storage",
+      "purpose": "App-Dateien speichern und die installierte App offline starten oder aktualisieren.",
+      "data": "App-Dateien, Versions- und Integritätsinformationen. Diese Caches speichern keinen privaten Lernstand.",
+      "retention": "Bis zur Ablösung durch einen gültigen Cache, einem Entzug durch den Browser oder zur Löschung der Website-Daten.",
+      "identifiers": "learnnovas-vokabeln-* und Service-Worker-Registrierung für die App",
+      "mode": "requested",
+      "necessity": "Für die vorab gewählte Offline-Nutzung und Updates.",
+      "personalData": "nein"
+    },
+    {
+      "id": "ocr",
+      "title": "Lokale Texterkennung für Fotos",
+      "category": "Offline-App und Fotos",
+      "provider": "learnsth mit Tesseract.js",
+      "technology": "Arbeitsspeicher und Cache Storage",
+      "purpose": "Gewählte Fotos im Browser erkennen und dafür lokale Sprachdateien laden oder offline verfügbar halten.",
+      "data": "Bild und erkannter Text während der Verarbeitung. Im Cache liegen Erkennungsdateien. Übernommene Wörter landen in der Lernliste.",
+      "retention": "Bilddaten während der Verarbeitung. Offline-Sprachdateien bis zur Ablösung oder Browser-Löschung.",
+      "identifiers": "learnnovas-ocr-assets-v1* und mitgelieferte Tesseract-Dateien",
+      "mode": "requested",
+      "necessity": "Für die ausdrücklich verwendete Fotoerkennung beziehungsweise die gewählte Offline-Verfügbarkeit.",
+      "personalData": "möglich"
+    },
+    {
+      "id": "hosting",
+      "title": "Auslieferung der Website",
+      "category": "Hosting",
+      "provider": "Netlify",
+      "technology": "HTTPS und normaler Browsercache",
+      "purpose": "Die angeforderten Seiten und Ressourcen ausliefern.",
+      "data": "Bei HTTPS werden Verbindungsdaten wie IP-Adresse und Browseranfrage übertragen. Netlify kann Betriebsprotokolle führen.",
+      "retention": "Cache nach HTTP-Vorgaben und Browser. Die tatsächliche Protokollaufbewahrung ist separat zu klären.",
+      "identifiers": "learnsth.netlify.app, statische Website und Paketressourcen",
+      "mode": "hosting",
+      "necessity": "Auslieferung der gewünschten Website.",
+      "personalData": "ja"
+    },
+    {
+      "id": "consent",
+      "title": "Auswahl für optionale Verarbeitung",
+      "category": "Einwilligung",
+      "provider": "learnsth",
+      "technology": "Local Storage und bei Speicherfehlern Session Storage",
+      "purpose": "Die Auswahl pro Zweck und seine Fassung merken, wenn optionale Dienste angeboten werden.",
+      "data": "Zweckkennung, Fassung und Ja/Nein pro Zweck ohne Nutzerkennung.",
+      "retention": "Bis zum Ändern der Entscheidung oder Löschen von Website-Daten. Änderungen eines Zwecks machen die frühere Entscheidung dafür ungültig.",
+      "identifiers": "learnsth-privacy-choices-v1 und learnsth-privacy-choices-v1-blocked",
+      "mode": "essential",
+      "necessity": "Für das Merken der Datenschutzentscheidung, falls optionale Dienste verfügbar sind. Derzeit ungenutzt.",
+      "personalData": "nein"
+    }
+  ],
+  "reviewed": {
+    "package-lock.json": {
+      "hash": "0456a59293363c6aaf49d7d563029f463119eb68b5e158fc6cd5b4e7bf0a84c9",
+      "entries": [
+        "hosting",
+        "firebase-auth",
+        "firestore",
+        "ocr"
+      ]
+    },
+    "package.json": {
+      "hash": "10889d4bc528ff7ff71ca28fc30a14b03fe13fdb1a7e2d27cb6bfb7e3fd7d9b8",
+      "entries": [
+        "hosting",
+        "firebase-auth",
+        "firestore"
+      ]
+    },
+    "work/custom/custom-controller.js": {
+      "hash": "8198438b32b2a012d9351116c7ca7066334ddffb7d4a4c4753563e8143421853",
+      "entries": [
+        "learning",
+        "ocr"
+      ]
+    },
+    "work/custom/custom-store.js": {
+      "hash": "c5ec617715f696625daeef06504c9073ebb9a4ae36bc6324fe59a4b57d5b9d96",
+      "entries": [
+        "learning"
+      ]
+    },
+    "work/custom/ocr.js": {
+      "hash": "6c0460d89d3d3a1883629052c45de16f8eaa1ba28c65ed0f2ea8e531a277c7d6",
+      "entries": [
+        "ocr"
+      ]
+    },
+    "work/custom/sw-custom.js": {
+      "hash": "f2cb34f123a66e4476a88b41fe744c085617d32ccc33c4ec5af6c1a884e28799",
+      "entries": [
+        "offline",
+        "ocr"
+      ]
+    },
+    "work/v30/_headers": {
+      "hash": "d32bc959eaff5376fc6aae1acaeecca68292d7e998707afff19e74889eb939e9",
+      "entries": [
+        "hosting",
+        "offline",
+        "ocr"
+      ]
+    },
+    "work/v30/app/app-state.js": {
+      "hash": "2944693caa43d4cd2f79fd88ea0d942f13e1873516e859bb0c1539393e93f217",
+      "entries": [
+        "learning",
+        "preferences"
+      ]
+    },
+    "work/v30/app/appearance.js": {
+      "hash": "c7e6ef3e9b5b645ba3df42d0a3d518b8af0ba3ff10717ad93d46b5ead6e8e366",
+      "entries": [
+        "preferences"
+      ]
+    },
+    "work/v30/app/cloud-account-controller.js": {
+      "hash": "a429cfeb75c04dd85c7c6ebe5850f4fa5c6dc6e0de7a761e91228be05c68046f",
+      "entries": [
+        "account-local",
+        "account-tab",
+        "firebase-auth",
+        "firestore"
+      ]
+    },
+    "work/v30/app/cloud-controller.js": {
+      "hash": "5cd09ac0a311a890a165b9b52ce1718559519dd36562d635a9f2211bb9dc135e",
+      "entries": [
+        "account-local",
+        "firestore"
+      ]
+    },
+    "work/v30/app/cloud-transfer.js": {
+      "hash": "70ebe98df6e7096aa129436aa262cd51f4a08fb148d14230ea0ffa74b38cb015",
+      "entries": [
+        "account-local",
+        "firestore"
+      ]
+    },
+    "work/v30/app/cloud-welcome.js": {
+      "hash": "c992f5e1403e08fc67ab7a443c274f314708c191565ccc257489ec1b8df737c8",
+      "entries": [
+        "preferences",
+        "firebase-auth"
+      ]
+    },
+    "work/v30/app/error-context.js": {
+      "hash": "f9eab85a99232cf2c3674f6dc26166376d2e3fe3bcd28c0c61cf2290bc2c6b23",
+      "entries": [
+        "preferences",
+        "learning"
+      ]
+    },
+    "work/v30/app/events.js": {
+      "hash": "c0292fc66a42640f7c828cc8c95705e168f2575badd3a29e7c04960fe6b0214a",
+      "entries": [
+        "account-local",
+        "learning"
+      ]
+    },
+    "work/v30/app/geometry-figure.js": {
+      "hash": "9fceeb4af620fc647263f3f5e148a03b3cdc818f1e2189600204201911775a5c",
+      "entries": [
+        "hosting"
+      ]
+    },
+    "work/v30/app/german-fixed-stages.js": {
+      "hash": "7c4ceb3e30fe53cd3bd543b3cd40203f80adfbf4d05940f441fd43e5f363ce5b",
+      "entries": [
+        "learning"
+      ]
+    },
+    "work/v30/app/grammar-cloud-rules.js": {
+      "hash": "d7c50348fc35425aea6118468e7e4cf5dd59e1dda8b6194cc2b7354aa42b4ce5",
+      "entries": [
+        "learning",
+        "account-local"
+      ]
+    },
+    "work/v30/app/grammar-cloud.js": {
+      "hash": "1c2e889c87482e3e3548d74c7668de49c2c7de0172da5dfe7068058dd77b5da6",
+      "entries": [
+        "learning",
+        "account-local"
+      ]
+    },
+    "work/v30/app/grammar-controller.js": {
+      "hash": "ff1dcd394f302a10e7477ea2ab1b094c018a8ce4d35baa013872ee6bbf3ca606",
+      "entries": [
+        "learning"
+      ]
+    },
+    "work/v30/app/grammar-progress.js": {
+      "hash": "ed803c804c0cd294321c2b1b2d0a0f7af150b52effb8d340a65ef464184de6ad",
+      "entries": [
+        "learning"
+      ]
+    },
+    "work/v30/app/launch-flow.js": {
+      "hash": "221dc9ac94d3273549165561487716ffb9b3967a721b93c8bdb073eff3746587",
+      "entries": [
+        "preferences"
+      ]
+    },
+    "work/v30/app/learning-pack-controller.js": {
+      "hash": "87c78a75a4d988585ea4baf86f0de76c9ec4eb0476314a7debdfb15b7ab070b6",
+      "entries": [
+        "learning"
+      ]
+    },
+    "work/v30/app/learning-pack-rules.js": {
+      "hash": "8cefd8c110cf3296e12adca8d7b3935c877acc65063608990541661d5e41449c",
+      "entries": [
+        "learning"
+      ]
+    },
+    "work/v30/app/learning-pack-store.js": {
+      "hash": "c4a64253ca46ca10ef951e8a69611ebad69e9ae385ce6131dd381a0f55e74567",
+      "entries": [
+        "learning"
+      ]
+    },
+    "work/v30/app/math-controller.js": {
+      "hash": "2879aa786eb55e42739a00745b2db8f7f6cfd156619be61b0f167aee3f1f4f59",
+      "entries": [
+        "preferences"
+      ]
+    },
+    "work/v30/app/math-view.js": {
+      "hash": "1257357f85a58c46aead7dd1e677e90cbb8c423715c143f5eb9f3fd2201e977f",
+      "entries": [
+        "hosting"
+      ]
+    },
+    "work/v30/app/music-figure.js": {
+      "hash": "362f5901b434bf4b7ae922abb88ea9d51f95d69b55f94318cf8c2784198dbe5c",
+      "entries": [
+        "hosting",
+        "preferences"
+      ]
+    },
+    "work/v30/app/paper-controller.js": {
+      "hash": "9e370cda6df368395430d39d5af0237efa6ff949c53e5411268a12ba519f3f44",
+      "entries": [
+        "preferences",
+        "ocr"
+      ]
+    },
+    "work/v30/app/privacy-view.js": {
+      "hash": "19a2e4ee2aa5532349a09a370d749005c3f7acf2216431ad38229bcc533db631",
+      "entries": [
+        "consent"
+      ]
+    },
+    "work/v30/app/progress-and-resume.js": {
+      "hash": "c5b9e1167a84cedeac7c0a4b3a90b9954581ac43bc6cbbc4332a12c4b0999668",
+      "entries": [
+        "learning"
+      ]
+    },
+    "work/v30/app/pythagoras-figure.js": {
+      "hash": "9fceeb4af620fc647263f3f5e148a03b3cdc818f1e2189600204201911775a5c",
+      "entries": [
+        "hosting"
+      ]
+    },
+    "work/v30/app/search-filters-view.js": {
+      "hash": "665b1d83ea213628df917568713b7a1c1b8be2e18a91ab3a090f4515a576f3ea",
+      "entries": [
+        "hosting"
+      ]
+    },
+    "work/v30/app/spelling-case-catalog.js": {
+      "hash": "621a46866e278c9d45bfe90d39c616b5de6396c6bf9c95d95865802f12841915",
+      "entries": [
+        "hosting"
+      ]
+    },
+    "work/v30/app/spelling-catalog.js": {
+      "hash": "d7990426679dd9568f74cb99bb366d4caa40428ecd47bb8eb15cbfc3584569ad",
+      "entries": [
+        "hosting"
+      ]
+    },
+    "work/v30/app/spelling-controller.js": {
+      "hash": "41a27c63f56b94aef63c4b8f1c0d7109ee6123c4e310848e091d1c9a5a0bc808",
+      "entries": [
+        "learning"
+      ]
+    },
+    "work/v30/app/spelling-progress-rules.js": {
+      "hash": "ab5eaffcdbfc9447e8be843a7c7dcfb4e8ecab131c486deccb54feed0e7ddc77",
+      "entries": [
+        "learning"
+      ]
+    },
+    "work/v30/app/spelling-progress.js": {
+      "hash": "d2b3bed71a47c749b4097d770c8dd4ce1a3a3e1664b5bf713bf9030ac304ab1c",
+      "entries": [
+        "learning"
+      ]
+    },
+    "work/v30/app/startup.js": {
+      "hash": "a4c7aa04ee1d95e3dbca032547a855a62b2185146242151d37f86675071bce88",
+      "entries": [
+        "preferences",
+        "learning"
+      ]
+    },
+    "work/v30/app/storage-access.js": {
+      "hash": "c058c4634e9a06e2e3cdbc88c9ab43dc6cb7d8cee45f84ffb1aaecd11717d833",
+      "entries": [
+        "learning",
+        "preferences",
+        "account-local",
+        "account-tab"
+      ]
+    },
+    "work/v30/app/time-and-goals.js": {
+      "hash": "2537d644971518fda163989dbeef2635917844296e2944d568ed3d427841725d",
+      "entries": [
+        "preferences",
+        "learning"
+      ]
+    },
+    "work/v30/app/tracing-view.js": {
+      "hash": "465c3a659e9b62dd8243c25cb52d79c42cec6dd3bfad492536cbaf9eca53ed2d",
+      "entries": [
+        "hosting"
+      ]
+    },
+    "work/v30/app/update-content.js": {
+      "hash": "2753d7b91325d3787dd02c97879c20f12efbcb6204781a72e9833f6424573eca",
+      "entries": [
+        "hosting"
+      ]
+    },
+    "work/v30/app/update-sheets.js": {
+      "hash": "beb94b76f376d581f52c05333f0c890b7aba148d90531722320596ceb295164d",
+      "entries": [
+        "preferences"
+      ]
+    },
+    "work/v30/assets-manifest.json": {
+      "hash": "b94b9e8a9c589eaad19ff431a6b9f2bf2ae81997f42029d41d3c857f72f6d035",
+      "entries": [
+        "hosting",
+        "offline",
+        "ocr"
+      ]
+    },
+    "work/v30/baseline.html": {
+      "hash": "19092e4715b474444d52243da1111ed32383da8ae875c56c0a330c00ee766b54",
+      "entries": [
+        "hosting",
+        "firebase-auth",
+        "offline",
+        "ocr",
+        "consent"
+      ]
+    },
+    "work/v30/browser-storage.js": {
+      "hash": "d4d569b0c328fabebd5bdaa23f6497a2158c46c2157adba7dba0266196e5a9d0",
+      "entries": [
+        "learning",
+        "preferences",
+        "account-local",
+        "account-tab"
+      ]
+    },
+    "work/v30/build-assembly.cjs": {
+      "hash": "7d50851566d64c9f9221000d6bd4f6c2a30319a49ddd8b15f0856baa857beaaf",
+      "entries": [
+        "hosting",
+        "firebase-auth",
+        "offline",
+        "ocr",
+        "consent"
+      ]
+    },
+    "work/v30/build-package.cjs": {
+      "hash": "850b2fa66cc6c81957ee7d64e2ee1d240e532e67bf3c81449db6ee3468b885c7",
+      "entries": [
+        "hosting",
+        "offline",
+        "ocr"
+      ]
+    },
+    "work/v30/cloud-merge.js": {
+      "hash": "0acbacd11b5fe8dac9a5bea0b2795fdcff733abb51c74f604f7f406c18ebdbaa",
+      "entries": [
+        "firestore",
+        "learning"
+      ]
+    },
+    "work/v30/cloud-workspace.js": {
+      "hash": "d91e2578a593df6e1ae48e54032cd5c46bc5897c1a499841a8e00a10f287ad10",
+      "entries": [
+        "account-local",
+        "account-tab"
+      ]
+    },
+    "work/v30/design.css": {
+      "hash": "eeb34198a0423a8f363ca643a44628c5596a70e98dbf10d376bf8e2254bbc6ba",
+      "entries": [
+        "hosting"
+      ]
+    },
+    "work/v30/firebase-config.json": {
+      "hash": "7cd316292341fb85b4f05324626529081dacadc52a26fef063fdc03cc0df4469",
+      "entries": [
+        "firebase-auth",
+        "firestore"
+      ]
+    },
+    "work/v30/firebase-entry.js": {
+      "hash": "9aa8b2e598b95baa16f838b71aa8e1f6b44431ffbf341e0b9a66b5ff91e92e3b",
+      "entries": [
+        "firebase-auth",
+        "firestore"
+      ]
+    },
+    "work/v30/interface.css": {
+      "hash": "92554e151a0866b6e00e700bf8c03c7d4617d92755f5726f263ef58d7ccc2a63",
+      "entries": [
+        "hosting"
+      ]
+    },
+    "work/v30/manifest.webmanifest": {
+      "hash": "43bf72ba7570b2a401267660c12a30d3fa3fcb2c63fd324fffab5c8112fda025",
+      "entries": [
+        "hosting",
+        "offline"
+      ]
+    },
+    "work/v30/offline-app.js": {
+      "hash": "2060c762703a81c4b6bec86dc4f37e1c06301e59c5c91da776817be62058e9ae",
+      "entries": [
+        "offline",
+        "ocr"
+      ]
+    },
+    "work/v30/privacy-consent.js": {
+      "hash": "1e94a8e203b5a852d37197cdb97536dbcee5b50e8540251072b1751e514345e3",
+      "entries": [
+        "consent"
+      ]
+    },
+    "work/v30/progress-store.js": {
+      "hash": "8c18e1c80d8ce4bbf4186a6f87cfc7b5708bf3462239e04be95b6a4c4b1424c9",
+      "entries": [
+        "learning"
+      ]
+    }
+  }
+}
